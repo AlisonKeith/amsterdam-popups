@@ -1,0 +1,263 @@
+# Amsterdam Pop-ups — regular scan list
+
+This is a working file for the daily scan. It is not a published page.
+
+**New sources are added to this list only after Alison approves them.** Suggested new sources go in the weekly Sunday report as a separate list. Rejected suggestions should be recorded so they are not proposed again.
+
+The list combines:
+- the core scan sources named for this work;
+- every venue, shop, brand, festival and aggregator found in `index.html` EVENTS on `main` (all weeks, including the archive), using venue names, addresses and link domains;
+- names that appear in the git history.
+
+Venues are deduplicated: one row per place or organiser. Separate halls of the same theatre or buildings on the same campus are grouped. URLs were checked on 15 November 2026 (Europe/Amsterdam). Only URLs that actually loaded are listed; anything that could not be confirmed is marked `URL unverified`. Instagram handles are included only where the official site linked to them.
+
+At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops or brands, 162 venues). 27 are on the core list (12 core-only), 209 appear in the archive (194 archive-only, not on the core list), 28 are also named in git history. **18 URLs could not be verified.**
+
+## Aggregators
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| AllEvents.in (Amsterdam) | Citywide | https://allevents.in/amsterdam | — | archive | — |
+| Amsterdam Art | Citywide | https://amsterdamart.com/en/programme/ | — | archive | — |
+| BASH | Citywide | https://bash.social/bash | — | core list | — |
+| Eventbrite (Amsterdam) | Citywide | https://www.eventbrite.nl/d/netherlands--amsterdam/events/ | — | core list, archive | — |
+| Fever (Amsterdam) | Citywide | https://feverup.com/nl/amsterdam | — | core list | — |
+| I Amsterdam uitagenda | Citywide | https://www.iamsterdam.com/uit/agenda | — | archive | — |
+| Kalender Amsterdam (gemeente) | Citywide | https://activiteiten.amsterdam.nl/ | — | core list | — |
+| Luma (Amsterdam) | Citywide | https://luma.com/amsterdam | — | core list, archive | — |
+| Offbeat Amsterdam | Citywide | https://offbeat.amsterdam/ | — | archive | — |
+| Queer Kalender | Citywide | https://queer-kalender.nl/nl/ | — | core list, archive | — |
+| Resident Advisor (Amsterdam clubs) | Citywide | URL unverified | — | archive | — |
+| SOMO | Citywide | https://somo.social/ | — | archive | Used in the archive as a listings platform. The public homepage is geo-located and did not show an Amsterdam index. |
+
+## Festivals and recurring markets
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Bersama Film Festival | Various | https://bersamafilmfestival.nl/ | — | archive, git history | — |
+| Curiosamarkt / Van Aerle | Amstelveld, Centrum | https://www.vanaerlebv.nl/ | — | archive, git history | — |
+| Grachtenfestival | Citywide | https://www.grachtenfestival.nl/ | — | core list, archive | — |
+| Het Amsterdamse Winterterras | Museumplein / various | https://hetamsterdamsewinterterras.nl/ | — | archive | — |
+| IDFA | Vondelpark / citywide | https://festival.idfa.nl/en/ | — | archive | — |
+| IJ-Hallen | NDSM, Noord | https://ijhallen.nl/ | @ijhallen | archive | — |
+| IJsbaan Museumplein | Museumplein, Zuid | https://www.ijsbaan.amsterdam/ | — | archive | — |
+| Le Foodwalk | Centrum | https://lefoodwalk.nl/ | — | archive | — |
+| Minervamarkt | Oud-Zuid | https://www.iamsterdam.com/uit/agenda/winkelen/markten/minervamarkt | — | archive | — |
+| Museum Market | Museumplein, Zuid | https://www.museummarket.nl/ | — | archive, git history | — |
+| Olympic Stadium flea market (Don Events) | Stadionbuurt, Zuid | https://donevents.nl/marktkalender/ | — | archive, git history | — |
+| Pluk de Nacht | Westelijk Havengebied / Nieuwe Hemweg | https://plukdenacht.nl/ | — | core list, archive | — |
+| Prinsengrachtconcert | Grachtengordel | https://prinsengrachtconcert.nl/ | — | archive | — |
+| Pure Markt | Amsterdamse Bos (and other sites) | https://puremarkt.nl/ | — | archive, git history | — |
+| Reggae Lake Festival | Gaasperpark, Zuidoost | https://reggaelake.nl/ | — | archive | — |
+| Sunday Market | Westergas / Oostenburg | https://www.sundaymarket.nl/ | — | archive | — |
+| Zuidermrkt | Oud-Zuid | https://www.zuidermrkt.nl/ | — | archive, git history | — |
+
+## Shops, brands and shopping centres
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Amsterdamse Poort | Zuidoost | https://amsterdamsepoort.nl/wat-is-er-te-doen/ | — | core list | — |
+| ARMA | Museumkwartier, Zuid (pop-ups) | https://armastore.com/pages/the-arma-apartment-pop-up | — | archive, git history | — |
+| Bart's Pop-up Store (Prinsengracht) | Negen Straatjes, Centrum | https://www.prinsengrachtpopup.nl/ | — | archive | — |
+| Bijou's Vintage (At Our Vintage) | Negen Straatjes, Centrum | URL unverified | — | archive, git history | — |
+| Chiara's Food / La Bottega | De Pijp | https://chiarasfood.nl/ | — | archive | — |
+| de Bijenkorf Amsterdam (Dam) | Centrum | https://www.debijenkorf.nl/evenementen | — | core list | Events page lists all stores; filter for Amsterdam / Dam. |
+| ENJJOIN | Negen Straatjes, Centrum | URL unverified | — | archive, git history | Archive listing used Instagram only; the profile redirected to a login wall, so the handle could not be verified and no website loaded. |
+| Fashian | Negen Straatjes, Centrum | https://www.fashian.nl/ | — | archive, git history | — |
+| Junk Amsterdam | West | https://www.junkamsterdam.com/ | — | archive, git history | — |
+| Kalverpassage (formerly Kalvertoren) | Centrum | https://www.kalverpassage.nl/ | — | core list | The former Kalvertoren shopping centre now operates as Kalverpassage. |
+| LABFRESH | Museumkwartier, Zuid | https://labfresh.eu/ | — | archive | — |
+| Laura Dols | Negen Straatjes, Centrum | https://lauradols.nl/ | — | archive, git history | — |
+| Leica Store Amsterdam | Museumkwartier, Zuid | https://www.leicastoreamsterdam.nl/events/ | — | core list | Van Baerlestraat 74 (not P.C. Hooftstraat). Van Baerlestraat 74 (not P.C. Hooftstraat). Workshops also at /akademie/workshops/. |
+| Millesime Vintage | Centrum | https://www.millesimecollection.com/en | @millesimecollection.nl | archive | millesimevintage.com is a domain-for-sale page, not the shop. |
+| P.C. Hooftstraat | Museumkwartier, Zuid | URL unverified | — | core list | pchooftstraat.nl exists but did not load (TLS error from this network). No organiser-owned events calendar found. I amsterdam has a street page, but that is not the street association’s own agenda. |
+| PAUW (Van Baerlestraat, Curated Space) | Museumkwartier, Zuid | https://pauw.com/pages/amsterdam-van-baerlestraat-70 | — | core list, archive | Curated Space at Van Baerlestraat 70. PAUW also has other Van Baerlestraat stores and shops at Gelderlandplein 2 and 8. |
+| SMEG Showroom | Oostelijk Havengebied | https://www.smeg.com/nl | — | archive | — |
+| Sous (Vleck Sous) | Oud-West | https://www.sous.nl/ | — | archive | — |
+| Stadscentrum Osdorpplein | Nieuw-West | https://stadscentrum-osdorpplein.nl/events/ | — | core list | — |
+| The Hand Boutique | Museumkwartier, Zuid | https://meetthehand.com/ | — | archive, git history | — |
+| The Jollof Club | Various | URL unverified | — | archive | Archive listing used Instagram only; the profile redirected to a login wall. |
+| The Swap Club | Oud-West | https://theswapclub.nl/ | @theswapclub.nl | archive, git history | — |
+| Villa ArenA | Zuidoost | https://www.villaarena.nl/informatie/activiteiten-in-villa-arena/ | — | core list | — |
+| Vintage Jewelry (Gasthuismolensteeg) | Negen Straatjes, Centrum | https://www.vintagejewellery.com/ | — | archive, git history | — |
+| Wa Table | West (World Fashion Centre) | https://watable-amsterdam.carrd.co/ | @watable.amsterdam | archive, git history | — |
+| Winkelcentrum Boven 't Y | Noord | https://boventy.nl/evenementen/ | — | core list, archive | — |
+| Winkelcentrum Gelderlandplein | Buitenveldert, Zuid | https://www.gelderlandplein.nl/winkelcentrum/nieuws-evenementen/ | — | core list, archive | Scan the centre news/events page for pop-ups and shop-hosted events, including PAUW at Gelderlandplein. |
+| Winkelcentrum Oostpoort | Oost | https://www.winkeleninoostpoort.nl/ | — | core list | — |
+| Zipper Vintage Clothing | Negen Straatjes, Centrum | https://zippervintageclothing.com/ | — | archive, git history | — |
+| Étoile Luxury Vintage (The Star of Saint Honoré) | Negen Straatjes, Centrum | https://etoile-luxuryvintage.com/ | — | archive, git history | — |
+
+## Venues
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| 3xNYX | Centrum | https://3xnyx.nl/ | — | archive | — |
+| AABC (American Amsterdam Business Club) | Various | https://aabc.nl/ | — | archive, git history | — |
+| Amstel1 / De Lichtstraat | Waterlooplein, Centrum | https://amstel1.nl/agenda/ | — | archive | — |
+| Anthony Gallery | Grachtengordel, Centrum | https://anthonygallery.com/ | — | archive | — |
+| Arti et Amicitiae | Centrum | https://arti.nl/ | — | archive | — |
+| Athenaeum Nieuwscentrum | Centrum | https://athenaeumscheltema.nl/ | — | archive | — |
+| Badhuis Amsterdam (Javaplein) | Oost | https://www.badhuisamsterdam.nl/ | — | archive | — |
+| Badhus Sauna | West | https://badhus.nl/ | — | archive | — |
+| Bar Gui | Grachtengordel, Centrum | URL unverified | — | archive | No official website loaded; Instagram redirected to a login wall. |
+| Beeldend Gesproken | Oud-West (De Hallen) | https://www.beeldendgesproken.nl/ | — | archive | — |
+| Benelux Bar | Noord | https://be-ne-lux.bar/ | — | archive | — |
+| Beurs van Berlage | Centrum | https://beursvanberlage.com/ | — | archive | — |
+| Bij Barba | Oud-West | https://www.bijbarba.com/ | — | archive | — |
+| Bijlmer Parktheater | Zuidoost | https://www.bijlmerparktheater.nl/ | — | archive | — |
+| BIMHUIS | Oostelijk Havengebied | https://www.bimhuis.nl/agenda | — | archive | — |
+| Bitterzoet | Centrum | https://www.bitterzoet.com/ | — | archive | — |
+| Boekhandel Scheltema | Centrum | https://athenaeumscheltema.nl/ | — | archive | — |
+| Boom Chicago | Jordaan, Centrum | https://boomchicago.nl/shows/ | — | archive | — |
+| Bosbaan | Amsterdamse Bos, Amstelveen | URL unverified | — | archive | — |
+| BounceSpace | Oud-West | https://bouncespace.co/ | — | archive | — |
+| Breugem Meeting Point | Westpoort | https://www.breugemmeetingpoint.nl/agenda | — | archive | — |
+| Brouwerij Troost (De Pijp) | De Pijp | https://www.brouwerijtroost.nl/ | — | archive | Agenda is on the homepage (De Pijp and Westergas). |
+| Buurthuis De Archipel | Indische Buurt, Oost | https://civicamsterdam.nl/ | — | archive, git history | — |
+| Café De Knoop | Jordaan, Centrum | https://www.cafedeknoop.com/ | — | archive | — |
+| Capital C | Weesperbuurt, Centrum | https://capitalc.amsterdam/ | — | archive | — |
+| CBK Zuidoost | Zuidoost | https://www.cbkzuidoost.nl/ | — | archive | — |
+| Centrale Markthal | West | https://centralemarkthal.nl/ | — | archive | — |
+| Cinema The Pulse | IJburg, Oost | https://www.cinemathepulse.com/ | — | archive | — |
+| Cinetol | De Pijp | https://www.cinetol.nl/ | — | archive | — |
+| CIVIC Amsterdam | Noord / Oost | https://civicamsterdam.nl/agenda/ | — | archive | — |
+| ClinkNOORD | Noord | https://www.clinkhostels.com/amsterdam/clinknoord/ | — | archive | — |
+| Club Panama | Oostelijk Havengebied | https://panama.nl/ | — | archive | — |
+| Contra | Centrum | https://contra-amsterdam.nl/ | — | archive | — |
+| CREA | Centrum | https://www.crea.nl/ | — | archive | — |
+| Culi Amsterdam / Seventh Ward Supper Club | Various | https://culi-amsterdam.nl/ | — | archive | — |
+| de Appel | De Pijp | https://www.deappel.nl/nl/ | — | archive | — |
+| De Brakke Grond | Centrum | https://brakkegrond.nl/agenda | — | archive | — |
+| De Ceuvel | Noord | https://deceuvel.nl/nl/events/ | — | archive | — |
+| De Hallen | Oud-West | https://www.dehallen-amsterdam.nl/agenda | — | core list, archive | Complex including De Passage, Kanarie Club, Nature Bar and Beeldend Gesproken; also check the centre agenda for in-house events. |
+| De Kinderboekwinkel | Jordaan, Centrum | https://kinderboekwinkel.nl/ | — | archive | — |
+| De Meervaart | Nieuw-West | https://meervaart.nl/agenda | — | archive | — |
+| De Nederlandsche Bank | Centrum | URL unverified | — | archive | — |
+| De Nieuwe Anita | Oud-West | https://denieuweanita.nl/agenda/ | — | archive | — |
+| De Trut | Oud-West | https://www.trutfonds.nl/en/agenda-and-line-up.html | — | archive | — |
+| De Vlug — Artist's Incubator | Westerpark | URL unverified | — | archive | No official website loaded; Instagram redirected to a login wall. |
+| De Vondeltuin | Vondelpark, Zuid | https://devondeltuin.nl/ | — | archive | — |
+| De Willem | Haarlemmerbuurt, Centrum | https://de-willem.nl/agenda/ | — | archive | — |
+| Dokhuis (Plantage Dok) | Plantage, Centrum | https://plantagedok.nl/ | — | archive | — |
+| Dominicuskerk | Centrum | https://dominicusamsterdam.nl/ | — | archive | — |
+| Felix Meritis | Grachtengordel, Centrum | https://felixmeritis.nl/programma/ | — | archive, git history | — |
+| Filmhuis Cavia | West | https://filmhuiscavia.nl/programma | — | archive | — |
+| Filmtheater De Uitkijk | Grachtengordel, Centrum | https://www.uitkijk.nl/ | — | archive | — |
+| Fosbury & Sons Amsterdam | Grachtengordel, Centrum | https://www.fosburyandsons.com/ | — | archive | — |
+| Framer Framed | Oost | https://framerframed.nl/agenda/ | — | archive | — |
+| Frascati | Centrum | https://www.frascatitheater.nl/nl/agenda | — | archive, git history | — |
+| Galerie Ron Mandos | Grachtengordel, Centrum | https://www.ronmandos.nl/ | — | archive | — |
+| Grachtenmuseum | Grachtengordel, Centrum | https://grachten.museum/agenda/ | — | archive | — |
+| H'ART Museum | Centrum | https://www.hartmuseum.nl/activiteiten/ | — | archive | — |
+| Harmony | Various / Melkweg and others | https://harmony.now/ | — | archive, git history | Series/organiser that appeared across several dates in the archive; also split from Super-Sonic in git history. |
+| Hartwig Proxy | Zuidas, Zuid | https://hartwigproxy.nl/programme | — | archive, git history | — |
+| Hearth Amsterdam | Oost | https://www.hearthamsterdam.com/ | — | archive | — |
+| Heineken Hoek Grand Café | Leidseplein, Centrum | https://heinekenhoek.amsterdam/nl/agenda/ | @heinekenhoek.amsterdam | archive, git history | — |
+| Het Amsterdamse Bostheater | Amsterdamse Bos, Amstelveen | https://bostheater.nl/ | — | archive | — |
+| Het Concertgebouw | Museumkwartier, Zuid | https://www.concertgebouw.nl/ | — | archive | — |
+| Het Dorp | Noord | URL unverified | — | archive | — |
+| Het Fort van Sjakoo | Centrum | https://sjakoo.nl/ | — | archive | — |
+| Het Groene Veld (incl. Machinegebouw, Strandhuisje, Poortgebouw) | Noord | https://hetgroeneveld.amsterdam/ | — | archive | Campus at Buikslotermeerdijk / Scheurleerweg. |
+| Het Sieraad | West | https://hetsieraad.nl/ | — | archive | — |
+| Het Stenen Hoofd | Westerdok, Centrum | https://www.hetstenenhoofd.nl/ | — | archive | — |
+| Hortus Botanicus | Plantage, Centrum | https://www.dehortus.nl/ | — | archive | — |
+| Huis Marseille | Grachtengordel, Centrum | https://huismarseille.nl/ | — | archive | — |
+| Internationaal Theater Amsterdam (ITA / Stadsschouwburg) | Leidseplein, Centrum | https://ita.nl/nl/agenda-stadsschouwburg | — | archive | — |
+| Intimidation Tactics | Jordaan, Centrum | URL unverified | — | archive | intimidationtactics.nl did not load; Instagram redirected to a login wall. |
+| Jimmy Woo | Leidseplein, Centrum | https://www.jimmywoo.com/ | — | archive | — |
+| Joe's Garage | Oost | https://joesgarage.nl/ | — | archive | — |
+| Johan Cruyff Arena | Zuidoost | https://www.johancruijffarena.nl/kalender/ | @johancruijffarena | archive | Official site uses the Dutch spelling Johan Cruijff ArenA. |
+| Join The Wave | Oost | https://www.jointhewave.nl/ | — | archive | — |
+| Kanarie Club | Oud-West (De Hallen) | https://kanarieclub.nl/ | — | archive | — |
+| Kriterion | Weesperbuurt, Centrum | https://www.kriterion.nl/ | — | archive | — |
+| LAB111 | Oud-West | https://www.lab111.nl/programma/ | — | core list, archive | — |
+| Lellebel | Centrum | https://www.lellebel.nl/ | — | archive | — |
+| Lycka Buurtkamer | Oud-West | https://lycka.nl/ | — | archive | — |
+| Madam (A'DAM Toren) | Noord | URL unverified | — | archive | Guessed domains were empty or did not load; URL unverified. |
+| Maloe Melo | Jordaan, Centrum | https://www.maloemelo.com/nl/home-nl/ | — | archive | — |
+| Marina I-Dock | Centrum / IJ | https://idock.nl/ | — | archive | — |
+| Mediamatic | Oostelijk Havengebied | https://www.mediamatic.net/ | — | archive | — |
+| Meet Berlage / Brokers Bar | Centrum | https://meetberlage.com/ | — | archive | — |
+| Melkweg | Leidseplein, Centrum | https://www.melkweg.nl/nl/agenda/ | — | archive | — |
+| Mezrab | Oostelijk Havengebied | https://mezrab.nl/ | — | core list, archive | — |
+| Mike's Badhuistheater | Oost | https://www.badhuistheater.nl/ | — | archive | — |
+| MONTY'S Toasties | Jordaan, Centrum | https://www.montysamsterdam.com/ | @montys_amsterdam | archive | montys.nl currently points at a domain marketplace, not the café. |
+| Motherhood Amsterdam | Various | https://motherhood.amsterdam/ | — | archive | — |
+| Move Amsterdam | West | https://move.amsterdam/nl | @move.amsterdam | archive | — |
+| Murmur | Noord | https://murmurmur.nl/ | — | archive | — |
+| Muziekgebouw aan 't IJ | Oostelijk Havengebied | https://www.muziekgebouw.nl/nl/agenda | — | archive | — |
+| Nature Bar | Oud-West (De Hallen) | https://www.naturebar.nl/ | — | archive | — |
+| NDSM-loods / NDSM | NDSM, Noord | https://www.ndsm.nl/ | — | archive | — |
+| NEMO Science Museum | Oosterdok, Centrum | https://www.nemosciencemuseum.nl/doen | — | core list | — |
+| Nieuwe Yoga School | Jordaan, Centrum | https://denieuweyogaschool.nl/ | — | archive | — |
+| Nieuwland | Oost | https://nieuwland.nl/ | — | archive | — |
+| Norrsken House / Doka | Oost | https://www.norrsken.com/houses/amsterdam | — | archive | — |
+| OBA Centrale Bibliotheek | Oosterdok, Centrum | URL unverified | — | archive | — |
+| OCCII | Oud-West | https://occii.org/events/ | — | core list, archive | — |
+| Oedipus Craft Space | Noord | https://oedipus.com/ | — | archive | — |
+| Olympic Stadium | Stadionbuurt, Zuid | https://www.olympischstadion.nl/ | — | archive | — |
+| OOSTerBAR | Oost | URL unverified | — | archive | — |
+| OT301 | Oud-West | https://ot301.nl/ | — | core list, archive | Includes Café Gilde, Ventilator Cinema and the studios. |
+| Pakhuis de Zwijger | Oostelijk Havengebied | https://dezwijger.nl/agenda | — | archive | — |
+| Paradiso | Weteringschans, Centrum | https://www.paradiso.nl/ | — | archive | — |
+| Pastilla Club | Nieuw-West | https://www.pastillaclub.com/password | — | archive | — |
+| Perdu | Centrum | https://perdu.nl/ | — | archive | — |
+| Plein Theater | Oost | https://plein-theater.nl/ | — | archive | — |
+| Pllek | NDSM, Noord | https://pllek.nl/ | — | archive | — |
+| Posthoornkerk (Stadsherstel) | Haarlemmerbuurt, Centrum | https://stadsherstel.nl/culturele-activiteiten/cultuuragenda/ | — | archive | — |
+| QRU | Oost | https://qru.amsterdam/ | — | archive | — |
+| QueerHub Nieuw-West (Pink Nieuw-West) | Nieuw-West | https://www.pinknieuwwest.org/ | — | archive | — |
+| raam art space | Oosterdok, Centrum | https://www.raamartspace.com/ | — | archive | — |
+| Radion | Nieuw-West | https://radion.amsterdam/ | — | archive | — |
+| Rebel Wines | Noord | https://rebelwines.nl/ | — | archive | — |
+| Revelator Gallery | Centrum | URL unverified | — | archive | No official website loaded; Instagram redirected to a login wall. |
+| Rhone Events & Congrescentrum | Various | https://rhone.nl/ | — | archive | — |
+| Rijksakademie | Oost | https://rijksakademie.nl/ | — | archive | — |
+| Rijksmuseum | Museumplein, Zuid | https://www.rijksmuseum.nl/nl/zien-en-doen | — | archive | — |
+| Sanctuary Atelier | Spaarndammerbuurt, West | https://sanctuaryatelier.com/ | — | archive | — |
+| Scala Foodbar & Theater | Various | https://www.scala-amsterdam.nl/ | — | archive | — |
+| Skatecafe | Noord | https://www.skatecafe.nl/ | — | archive | — |
+| Sociëteit De Kring | Leidseplein, Centrum | https://kring.nl/ | — | archive | — |
+| Space for Dance Art | Oud-West | https://spacefordanceart.nl/ | — | archive | — |
+| Stichting De Bonte Zwaan | Westpoort / Houthavens | https://www.bontezwaan.nl/ | — | archive | — |
+| STRAAT Museum | NDSM, Noord | https://www.straatmuseum.com/ | — | archive, git history | — |
+| Stretch & Fold | Nieuw-West / various | https://www.stretchandfold.nl/ | — | archive | — |
+| Studio 150 Bethlehemkerk | West | https://studio150.nl/ | — | archive | — |
+| Studio K | Indische Buurt, Oost | https://studio-k.nu/ | — | archive | — |
+| Sukha Yoga | De Pijp | https://www.sukhayoga.com/ | — | archive | — |
+| Supper Dining & Club | Centrum | URL unverified | — | archive | supper.amsterdam did not load; Instagram redirected to a login wall. |
+| TBD Camp (Het Machinegebouw) | Noord | https://tbd.camp/ | — | archive | — |
+| The 5th Amsterdam Oost | Oost | https://www.the5th.nl/ | — | archive | — |
+| The Book Nook | Jordaan, Centrum | URL unverified | — | archive | No official website loaded; Instagram redirected to a login wall. |
+| The Hoxton Lloyd | Oostelijk Havengebied | https://thehoxton.com/nl/amsterdam-lloyd-gallery/ | — | archive, git history | — |
+| The Space Choir / IJzaal events | Noord | https://thespacechoir.com/ | — | archive | — |
+| Theater Bellevue | Leidseplein, Centrum | https://www.theaterbellevue.nl/agenda | — | archive | — |
+| Theater De Richel | Centrum | https://theaterderichel.nl/ | — | archive | — |
+| Tilla Tec | West | https://www.tillatec.com/ | — | archive | — |
+| Toekomstmuziek | Houthavens | https://www.toekomstmuziek.nl/ | — | archive | — |
+| Tolhuistuin (incl. IJzaal) | Noord | https://tolhuistuin.nl/agenda/ | — | archive | — |
+| TomTom Amsterdam | Centrum | https://www.tomtom.com/ | — | archive | Appeared once as a host venue in the archive; not a regular public events space. |
+| Treehouse NDSM / Art Studio Amsterdam | NDSM, Noord | https://www.treehousendsm.com/ | — | archive | — |
+| Van Gendt Hallen | Oostelijk Havengebied | https://vangendthallen.nl/ | — | archive | — |
+| Van Gogh Museum | Museumplein, Zuid | https://www.vangoghmuseum.nl/nl | — | archive | — |
+| Ventilator Cinema (OT301) | Oud-West | https://ot301.nl/ | — | archive | Covered by the OT301 agenda; listed because it appears as a named hall in the archive. |
+| Vondelpark Openluchttheater | Vondelpark, Zuid | https://www.openluchttheater.nl/agenda/ | — | core list, archive | — |
+| Vrankrijk | Centrum | https://vrankrijk.org/ | — | archive | — |
+| Vrij Paleis | Centrum | https://www.vrijpaleis.nl/program/ | — | archive | — |
+| W139 | Centrum | https://w139.nl/ | — | archive | — |
+| Wagener Stadion | Amsterdamse Bos, Amstelveen | https://www.visitamstelveen.nl/nl | — | archive | — |
+| Wanakam | Oost | https://wanakam.club/ | — | archive | — |
+| Waterhouse Studios | Houthavens | https://waterhousestudios.nl/ | — | archive, git history | — |
+| Westergas (incl. Gashouder, Westergasfabriek) | Westerpark, West | https://www.westergas.nl/agenda/ | — | archive | — |
+| Westerkerk | Jordaan, Centrum | https://westerkerk.nl/ | — | archive | — |
+| World Fashion Centre | West | URL unverified | — | archive | worldfashioncentre.nl returned an empty 202 response; no usable agenda page loaded. |
+| Zoku Amsterdam | Weesperbuurt, Centrum | https://livezoku.com/amsterdam/ | — | core list, archive | — |
+| Zuiderkerk | Centrum | https://zuiderkerkamsterdam.nl/ | — | archive | — |
+
+## Notes on this first build
+
+- The former Kalvertoren shopping centre now operates as **Kalverpassage**. The big Amsterdam centres included here (core list) are Gelderlandplein, Amsterdamse Poort, Villa ArenA, Oostpoort, Boven ’t Y, Kalverpassage and Osdorpplein. Shop-level pop-ups at Gelderlandplein are checked via the centre’s news/events page; PAUW also has stores at Gelderlandplein 2 and 8.
+- **Leica Store Amsterdam** is at Van Baerlestraat 74, not on P.C. Hooftstraat.
+- Some archive venues sit just outside the municipal boundary (Amsterdamse Bos / Bostheater, Wagener Stadion, Bosbaan, Pure Markt in the Bos). They stay on the list because they already appear in the archive; new listings still have to pass the city’s boundary rule.
+- A few official sites blocked or broke a direct download but did load through a second fetch (de Bijenkorf events, Galerie Ron Mandos, Brouwerij Troost, Felix Meritis). Frascati, Theater Bellevue, Muziekgebouw and Bijlmer Parktheater sit behind a BunnyCDN check; their agenda URLs do load once that check is completed.
+
