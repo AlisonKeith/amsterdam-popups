@@ -255,6 +255,23 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Zoku Amsterdam | Weesperbuurt, Centrum | https://livezoku.com/amsterdam/ | — | core list, archive | — |
 | Zuiderkerk | Centrum | https://zuiderkerkamsterdam.nl/ | — | archive | — |
 
+## Sport (approved 15 Nov 2026)
+
+Regular or weekly events from these sources are never added or excluded automatically; flag each one for Alison.
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Amsterdamse Bos parkrun | Amsterdamse Bos | https://www.parkrun.co.nl/amsterdamsebos/ | — | approved by Alison 15 Nov 2026; weekly Saturday 5 km is a regular event, never add it automatically, flag specials only for Alison | — |
+| Beest Boulders | Noord-West (Willem de Zwijgerlaan 338B) and Het Lab (Transformatorweg 32) | https://beestboulders.com/evenementen/ | — | approved by Alison 15 Nov 2026; open evenings, comps | — |
+| Hardlopen Amsterdam | Amsterdamse Bos / Bosbaan | https://hardlopenamsterdam.nl/nl/trailrunclinic | — | approved by Alison 15 Nov 2026; trail clinics | — |
+| Midnight Runners Amsterdam | Citywide | https://www.midnightrunners.com/cities/amsterdam (events on https://www.heylo.com/g/84565173-4abe-4b6b-bc88-596717211e27) | — | approved by Alison 15 Nov 2026; mostly regular runs, flag for Alison | — |
+| House of Urban Sports | Nieuw-West (Willinklaan 5) | https://www.houseofurbansports.nl/agenda/ | — | approved by Alison 15 Nov 2026; skate, scooter, urban sports | — |
+| Jaap Eden IJsbanen | Oost (Radioweg 64) | https://www.jaapeden.nl/agenda/ | — | approved by Alison 15 Nov 2026; themed skating evenings, G-sport | — |
+| Lola Lieven | West (Rodenrijsstraat 43) | https://lolalieven.nl/events/regular-events/ | — | approved by Alison 15 Nov 2026; queer community sessions, mostly regular, flag for Alison | — |
+| Aangepast Schaatsen Amsterdam | Oost (Jaap Eden) | https://aangepastschaatsenamsterdam.nl/index.php/agenda/ | — | approved by Alison 15 Nov 2026; inclusive skating | — |
+| Monk Bouldering Amsterdam | Amsterdam | https://monk.nl/amsterdam/agenda/ | — | approved by Alison 15 Nov 2026; comps and courses | — |
+| Bandeja Padel (NDSM Padel) | Noord (Internetstraat 3) | https://padelspijkers.nl/en/ | — | approved by Alison 15 Nov 2026; social tournaments | — |
+
 ## Notes on this first build
 
 - The former Kalvertoren shopping centre now operates as **Kalverpassage**. The big Amsterdam centres included here (core list) are Gelderlandplein, Amsterdamse Poort, Villa ArenA, Oostpoort, Boven ’t Y, Kalverpassage and Osdorpplein. Shop-level pop-ups at Gelderlandplein are checked via the centre’s news/events page; PAUW also has stores at Gelderlandplein 2 and 8.
