@@ -56,6 +56,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 
 | Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
 | --- | --- | --- | --- | --- | --- |
+| ALO (PC Hooftstraat store, ALO Runners Club) | Museumkwartier, Zuid; P.C. Hooftstraat 43 | https://luma.com/user/alo (also calendar https://luma.com/aloevents; brand events page https://www.aloyoga.com/pages/events needs JS) | — | approved by Alison 15 Nov 2026; Amsterdam events only, most listings are other cities | — |
 | Amsterdamse Poort | Zuidoost | https://amsterdamsepoort.nl/wat-is-er-te-doen/ | — | core list | — |
 | ARMA | Museumkwartier, Zuid (pop-ups) | https://armastore.com/pages/the-arma-apartment-pop-up | — | archive, git history | — |
 | Bart's Pop-up Store (Prinsengracht) | Negen Straatjes, Centrum | https://www.prinsengrachtpopup.nl/ | — | archive | — |
