@@ -272,6 +272,18 @@ Regular or weekly events from these sources are never added or excluded automati
 | Monk Bouldering Amsterdam | Amsterdam | https://monk.nl/amsterdam/agenda/ | — | approved by Alison 15 Nov 2026; comps and courses | — |
 | Bandeja Padel (NDSM Padel) | Noord (Internetstraat 3) | https://padelspijkers.nl/en/ | — | approved by Alison 15 Nov 2026; social tournaments | — |
 
+## Watched venues (approved 16 Nov 2026)
+
+Spaces found via GoPopup, which itself stays off the list (Alison, 16 Nov 2026). Check these venues' own pages for dated, public events.
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| De Laurier / Ruimte 59-61 | Jordaan (Laurierstraat 59-61) | https://delaurier.nl/pop-up-galerie-ruimte-59-61/ | — | approved by Alison 16 Nov 2026 | pop-up gallery; recheck Boronski expo 27-29 Nov, 12:00-18:00, price unconfirmed |
+| Amsterdam House of Arts & Crafts (AHAC) | Centrum (Oudeschans 21) | https://amsterdamhouseofartsandcrafts.com/nl/events | — | approved by Alison 16 Nov 2026 | workshops/events; Seasons with Cézanne 18 Dec, 18:00-22:00, €89 |
+| So Studio | West (Admiraal de Ruijterweg 21) | https://so-studio.amsterdam/en/so-studio-news-2/ | — | approved by Alison 16 Nov 2026 | exhibitions; Jan Kuhlemeier show has no end date, hours or price yet |
+
+Recheck on Wednesday 18 Nov: Rhea x Rarity Embassy sample sale, 28-29 Nov, 11:00-17:00 per the Eventbrite title, free; house number unclear (50 vs 54); may count as a plain sale, so flag it for Alison. https://www.eventbrite.nl/e/rhea-sample-sale-vintage-designer-pop-up-jordaan-amsterdam-tickets-2004699428957
+
 ## Notes on this first build
 
 - The former Kalvertoren shopping centre now operates as **Kalverpassage**. The big Amsterdam centres included here (core list) are Gelderlandplein, Amsterdamse Poort, Villa ArenA, Oostpoort, Boven ’t Y, Kalverpassage and Osdorpplein. Shop-level pop-ups at Gelderlandplein are checked via the centre’s news/events page; PAUW also has stores at Gelderlandplein 2 and 8.
