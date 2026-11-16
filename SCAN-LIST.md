@@ -29,7 +29,6 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Queer Kalender | Citywide | https://queer-kalender.nl/nl/ | — | core list, archive | — |
 | Resident Advisor (Amsterdam clubs) | Citywide | URL unverified | — | archive | — |
 | SOMO | Citywide | https://somo.social/ | — | archive | Used in the archive as a listings platform. The public homepage is geo-located and did not show an Amsterdam index. |
-| Amsterdam Art (agenda) | Citywide | https://amsterdamart.com/ | — | approved by Alison 16 Nov 2026 | gallery openings and exhibitions aggregator; verify each event on the venue's own page |
 
 ## Festivals and recurring markets
 
