@@ -119,6 +119,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Capital C | Weesperbuurt, Centrum | https://capitalc.amsterdam/ | — | archive | — |
 | CBK Zuidoost | Zuidoost | https://www.cbkzuidoost.nl/ | — | archive | — |
 | Centrale Markthal | West | https://centralemarkthal.nl/ | — | archive | — |
+| Cinema Culinair (at Tolhuis) | Noord (Buiksloterweg 7) | https://cinemaculinair.nl/agenda/ | — | approved by Alison 16 Nov 2026; Amsterdam shows at Tolhuis | film & dinner/brunch nights; tickets via cinemaculinair.stager.co; site has a bot check, so read it in a browser; skip shows in other cities |
 | Cinema The Pulse | IJburg, Oost | https://www.cinemathepulse.com/ | — | archive | — |
 | Cinetol | De Pijp | https://www.cinetol.nl/ | — | archive | — |
 | CIVIC Amsterdam | Noord / Oost | https://civicamsterdam.nl/agenda/ | — | archive | — |
