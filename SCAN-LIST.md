@@ -18,7 +18,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
 | --- | --- | --- | --- | --- | --- |
 | AllEvents.in (Amsterdam) | Citywide | https://allevents.in/amsterdam | — | archive | — |
-| Amsterdam Art | Citywide | https://amsterdamart.com/en/programme/ | — | archive | — |
+| Amsterdam Art | Citywide | https://amsterdamart.com/en/programme/ | — | archive; reconfirmed by Alison 16 Nov 2026 | gallery openings aggregator; verify each event on the venue's own page |
 | BASH | Citywide | https://bash.social/bash | — | core list | — |
 | Eventbrite (Amsterdam) | Citywide | https://www.eventbrite.nl/d/netherlands--amsterdam/events/ | — | core list, archive | — |
 | Fever (Amsterdam) | Citywide | https://feverup.com/nl/amsterdam | — | core list | — |
