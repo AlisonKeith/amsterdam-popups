@@ -284,6 +284,7 @@ Spaces found via GoPopup, which itself stays off the list (Alison, 16 Nov 2026).
 | So Studio | West (Admiraal de Ruijterweg 21) | https://so-studio.amsterdam/en/so-studio-news-2/ | — | approved by Alison 16 Nov 2026 | exhibitions; Jan Kuhlemeier show has no end date, hours or price yet |
 | Parnassus 212 (Hartwig Art Foundation project space) | Zuid (Parnassusweg) | https://parnassus212.nl/ | — | approved by Alison 16 Nov 2026 | exhibitions; Fri-Sun 12:00-17:00; Amsterdam Art listing https://amsterdamart.com/locations/pernassus-212/ |
 | TG Spaces (Studio M and studios) | Oost (Zeeburgerpad 22) | https://tg-spaces.com/activities/events | — | approved by Alison 17 Nov 2026 | workshops, classes, small events by outside organisers; first find Live Nude Painting by Crazyjuuls, 20 Nov |
+| BAUT (roaming pop-up restaurant) | various (Backstage: De Passage 92, Zuidoost) | https://www.baut.amsterdam/en | — | approved by Alison 19 Nov 2026 | watch for their next pop-up and BAUT Events (e.g. Oesterfest); no pop-up running as of 19 Nov; Backstage is a bar, not an event |
 
 Recheck on Wednesday 18 Nov: Rhea x Rarity Embassy sample sale, 28-29 Nov, 11:00-17:00 per the Eventbrite title, free; house number unclear (50 vs 54); may count as a plain sale, so flag it for Alison. https://www.eventbrite.nl/e/rhea-sample-sale-vintage-designer-pop-up-jordaan-amsterdam-tickets-2004699428957
 
