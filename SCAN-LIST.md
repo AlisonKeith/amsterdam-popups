@@ -289,6 +289,24 @@ Spaces found via GoPopup, which itself stays off the list (Alison, 16 Nov 2026).
 
 Recheck on Wednesday 18 Nov: Rhea x Rarity Embassy sample sale, 28-29 Nov, 11:00-17:00 per the Eventbrite title, free; house number unclear (50 vs 54); may count as a plain sale, so flag it for Alison. https://www.eventbrite.nl/e/rhea-sample-sale-vintage-designer-pop-up-jordaan-amsterdam-tickets-2004699428957
 
+## TikTok searches (approved 20 Nov 2026)
+
+Leads only. An event found on TikTok is never listed until it has been verified on the organiser's own page, or on a post from the organiser's own account, with the full details (date, time, venue and price). Without a TikTok account, pages sometimes error (click 'Try again') and some tag pages show a captcha. Use the browser, not a plain page fetch.
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| TikTok (Amsterdam pop-up searches) | Citywide | https://www.tiktok.com/search?q=popup%20amsterdam | — | approved by Alison 20 Nov 2026 | weekly scan; leads only, as above |
+
+Search terms (use the current month in the dated one):
+- `popup amsterdam`
+- `pop up amsterdam`
+- `amsterdam pop-up store`
+- `pop up amsterdam november` (rolling month)
+- `free pop up amsterdam`
+- `kerstmarkt amsterdam`
+
+Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
+
 ## Notes on this first build
 
 - The former Kalvertoren shopping centre now operates as **Kalverpassage**. The big Amsterdam centres included here (core list) are Gelderlandplein, Amsterdamse Poort, Villa ArenA, Oostpoort, Boven ’t Y, Kalverpassage and Osdorpplein. Shop-level pop-ups at Gelderlandplein are checked via the centre’s news/events page; PAUW also has stores at Gelderlandplein 2 and 8.

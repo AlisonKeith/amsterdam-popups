@@ -4,7 +4,7 @@ This is a working file for verified upcoming events, up to three weeks ahead. It
 
 When Alison asks mid-week for next week’s events, answer from this bank first, then top it up.
 
-**Status** values: `verified` · `needs recheck` · `needs Alison`
+**Status** values: `verified` · `needs recheck` · `needs Alison` · `UNVERIFIED-pending-review`
 
 | Event | Dates | Times | Venue and address | Price | Organiser URL verified | Date verified | Category | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -52,3 +52,12 @@ Not listed on the season page (flagged or unverified) — see the 20 Nov editor 
 - Seasons with Cézanne: Winter Edition at AHAC, 18 Dec, €89: still needs Alison (already banked).
 - Regular Sunday Market / Museum Market / Pure Markt dates not branded as Christmas on the organiser page: flag as regular.
 - Kerst op het Plein (12 Dec, Purmerplein) and UrbanBloom wreath workshop (27 Nov): no organiser page found.
+
+## TikTok leads (20 Nov 2026)
+
+Leads from the approved TikTok scan. Not verified on an organiser page. Do not list until checked.
+
+| Event | Dates | Times | Venue and address | Price | Organiser URL verified | Date verified | Category | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| KEPT Amsterdam vintage fur pop-up | 28 Nov 2026 | 10:00–19:00 | Sarphatipark 116, Amsterdam | unknown | not yet; TikTok lead: https://www.tiktok.com/@keptamsterdam/video/7710185558332476705 | 20 Nov (TikTok only) | Fashion / pop-up shop | UNVERIFIED-pending-review (fur: needs Alison; price unknown) |
+| Stuk voor Stuk pop-up at Eme Studios | unknown | unknown | Eme Studios, Eerste van der Helststraat 15A, Amsterdam | unknown | not yet; TikTok lead: https://www.tiktok.com/@stukvoorstuk/video/7706551446111538465 | 20 Nov (TikTok only) | Fashion / pop-up shop | UNVERIFIED-pending-review (dates unknown) |
