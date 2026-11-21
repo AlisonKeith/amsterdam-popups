@@ -361,3 +361,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 
 - Zuidoost&Meer (https://www.zuidoostenmeer.nl/): monthly door-to-door paper for Amsterdam Zuidoost with open agenda. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 - Zuidoost.nl (https://zuidoost.nl/): Zuidoost City visitor site, agenda fed via I amsterdam. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+- Wijkkrant Jordaan & Gouden Reael (https://jordaangoudenreael.nl/): 5x a year PDF for Jordaan, Haarlemmerbuurt, Westelijke Eilanden; use the Cultuurpagina. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
