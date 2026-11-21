@@ -326,3 +326,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Sea Palace Café (Oosterdokskade 8; seapalace.nl, Instagram @seapalacecafe, Eventbrite organiser "Seapalace Café"): list only dated events (pop-ups, workshops, classes), not the café itself. Added 21 Nov 2026 at Alison's yes.
 
 - Olives & More (olivesandmore.nl; shop Olives & More West, Overtoom 179; Zuidermrkt stall): public olive-oil and wine tastings. Added 21 Nov 2026 at Alison's yes.
+
+- Vleck Wijnen (vleck.nl/berichten; shop Eerste Helmersstraat 63; Zuidermrkt stall): public tastings and wine dinners. Added 21 Nov 2026 at Alison's yes.

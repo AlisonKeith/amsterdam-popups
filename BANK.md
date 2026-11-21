@@ -157,3 +157,5 @@ Notes on the list vs the organiser pages:
 - Sea Palace Café x Pilates with Amy, Sun 6 Dec 2026 11:00–12:30, Oosterdokskade 8, €48.38 incl. drink, pastry, goodie bag. https://www.eventbrite.nl/e/amsterdam-pilates-above-the-water-sea-palace-cafe-x-pilates-with-amy-tickets-2004284044531 — for 30 Nov–6 Dec edition.
 
 - Olives & More olive-oil & wine tasting, Thu 27 Nov 2026 19:30–21:30, Overtoom 179, borrelplank incl., price TBC (12 Nov was €49). https://olivesandmore.nl/ — for 23–29 Nov, verify price.
+
+- Vleck x De Ceuvel wine tasting + 5-course walking dinner, Sun 23 Nov 2026 18:00–23:00, Café de Ceuvel (Noord), €75. https://deceuvel.nl/nl/event/5-gangen-diner-wijnproeverij-van-vleck/ — for 23–29 Nov edition.
