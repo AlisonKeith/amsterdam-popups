@@ -332,3 +332,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - The Nuthouse (thenuthouse.nl; stalls at Siermarkt Wed, Zuidasmarkt Thu, Minervamarkt Fri, Zuidermrkt Sat): watch for dated tastings only. Added 21 Nov 2026 at Alison's yes.
 
 - Cornelis Schuytstraat winkeliersvereniging (cornelisschuytstraat.com, incl. /nieuws and shop pages): street-level shop events (e.g. French Connection Sip & Shop, nr 36). Added 21 Nov 2026 at Alison's yes.
+
+- Boekhandel Mulder (Cornelis Schuytstraat 14; libris.nl/boekhandel-mulder/agenda, boekhandelmulder.nl): author signings and talks. Added 21 Nov 2026 at Alison's yes.
