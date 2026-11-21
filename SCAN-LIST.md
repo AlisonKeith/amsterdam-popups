@@ -363,3 +363,12 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Zuidoost.nl (https://zuidoost.nl/): Zuidoost City visitor site, agenda fed via I amsterdam. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 
 - Wijkkrant Jordaan & Gouden Reael (https://jordaangoudenreael.nl/): 5x a year PDF for Jordaan, Haarlemmerbuurt, Westelijke Eilanden; use the Cultuurpagina. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+## LATER: papers to check (noted 21 Nov 2026, not yet active sources; check again and ask Alison before activating)
+- De Binnenk®ant (oudestadt.nl/buurtkranten): quarterly, Groot Waterloo, Amstelveld, Leidse/Wetering; relaunching with a new team.
+- Buurtkrant d'Oude Binnenstad (oudestadt.nl/buurtkranten): quarterly, Burgwallen.
+- Rodi Amsterdam-Noord (rodi.nl/amsterdam-noord): weekly Noord paper.
+- Hey Amsterdam Noord (heyamsterdamnoord.substack.com): monthly newsletter and Instagram.
+- Uittips van Astrid (uittips-van-astrid.nl): monthly uittips list that includes Amsterdam.
+- De Hallen agenda (dehallen-amsterdam.nl/agenda) and Hal West (halwest.amsterdam/agenda): venue agendas found via De Westkrant.
+- Krant Amsterdam (gemeente, 8 district editions, 6x a year; next 14-21 Dec 2026).
