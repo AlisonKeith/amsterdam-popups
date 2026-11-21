@@ -328,3 +328,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Olives & More (olivesandmore.nl; shop Olives & More West, Overtoom 179; Zuidermrkt stall): public olive-oil and wine tastings. Added 21 Nov 2026 at Alison's yes.
 
 - Vleck Wijnen (vleck.nl/berichten; shop Eerste Helmersstraat 63; Zuidermrkt stall): public tastings and wine dinners. Added 21 Nov 2026 at Alison's yes.
+
+- The Nuthouse (thenuthouse.nl; stalls at Siermarkt Wed, Zuidasmarkt Thu, Minervamarkt Fri, Zuidermrkt Sat): watch for dated tastings only. Added 21 Nov 2026 at Alison's yes.
