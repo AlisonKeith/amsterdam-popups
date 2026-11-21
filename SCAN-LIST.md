@@ -340,3 +340,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Gemeente Amsterdam "Vier de feestdagen anders" (Nov–Jan free sustainable holiday activities by district): https://www.amsterdam.nl/stad-ontwikkeling/afvalvrij/vier-feestdagen-anders/ (leads only; verify each on the organiser's own page; seasonal, recheck each Nov). Approved by Alison 21 Nov 2026.
 
 - Culturele Wallen agenda (arts venues in the old centre): https://culturelewallen.nl/ (leads only; verify each on the organiser's own page). Approved by Alison 21 Nov 2026.
+
+- Hoppa (charity kringloop, Van Woustraat 234-h, De Pijp; profits to Voedselbank): https://www.hoppakringloop.nl/ (no agenda yet; watch for dated sales, parties or events only, not the regular shop). Approved by Alison 21 Nov 2026.
