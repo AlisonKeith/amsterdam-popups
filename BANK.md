@@ -150,3 +150,8 @@ Notes on the list vs the organiser pages:
 ## Patagonia leads (21 Nov 2026)
 - Patagonia Worn Wear weekend, Singel 465, Fri 27 – Sun 29 Nov: limited second-hand Patagonia selection (1 item per person), free expert repairs, upcycling workshop. Source: groenezaken.com + FashionUnited (20 Nov). Times/per-store details "announced locally"; NOT yet on Patagonia's own page. Verify before listing (store page / Instagram @patagonia_amsterdam?).
 - Repair Café, Kathmandu Amsterdam, Sat 28 Nov 10:00–18:00, free, Patagonia + Atelier Fiks doing small outdoor-clothing repairs (any brand, 1 per person). Organiser page: https://www.kathmandu.nl/blog/events/repair-caf (address to confirm).
+
+## Added 21 Nov 2026 (Alison approved small weekly markets)
+- Siermarkt, Sierplein 1 (Slotervaart), every Wed 09:00–16:30, free. https://www.siermarkt.nl/ — for 25 Nov edition (weekly, no cancellation found).
+- Zuidasmarkt, George Gershwinplein (Zuidas), every Thu 09:00–16:00 (organiser; iamsterdam says 17:00), free. https://www.zuidasmarkt.nl/ — for 26 Nov. Winter market in Dec: dates conflict on https://www.zuidasmarkt.nl/nieuws/wintermarkt, recheck.
+- Sea Palace Café x Pilates with Amy, Sun 6 Dec 2026 11:00–12:30, Oosterdokskade 8, €48.38 incl. drink, pastry, goodie bag. https://www.eventbrite.nl/e/amsterdam-pilates-above-the-water-sea-palace-cafe-x-pilates-with-amy-tickets-2004284044531 — for 30 Nov–6 Dec edition.
