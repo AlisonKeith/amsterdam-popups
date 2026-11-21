@@ -358,3 +358,6 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - UpNoord (https://upnoord.nl/): aggregated agenda for Amsterdam-Noord (NDSM, EYE, Tolhuistuin, De Ceuvel, Noorderpark etc.). LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 
 - De Westkrant (https://www.dewestkrant.nl/): independent news site for Amsterdam-West; no agenda page, scan articles for event tips. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+- Zuidoost&Meer (https://www.zuidoostenmeer.nl/): monthly door-to-door paper for Amsterdam Zuidoost with open agenda. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+- Zuidoost.nl (https://zuidoost.nl/): Zuidoost City visitor site, agenda fed via I amsterdam. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
