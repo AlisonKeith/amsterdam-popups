@@ -346,3 +346,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Pasteuning Wines & Spirits (Willemsparkweg 11, Zuid): https://www.pasteuning.nl/wijn/wijnproeverijen/ (tastings and wine dinners; Amsterdam venues only). Approved by Alison 21 Nov 2026.
 
 - Wijkkrant Zuid (https://wijkkrantzuid.nl/): local paper for Amsterdam-Zuid, including its agenda pages. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+- Oost-online (https://oost-online.nl/): local news and tips site for Amsterdam-Oost. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
