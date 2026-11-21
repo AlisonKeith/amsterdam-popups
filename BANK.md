@@ -159,3 +159,5 @@ Notes on the list vs the organiser pages:
 - Olives & More olive-oil & wine tasting, Thu 27 Nov 2026 19:30–21:30, Overtoom 179, borrelplank incl., price TBC (12 Nov was €49). https://olivesandmore.nl/ — for 23–29 Nov, verify price.
 
 - Vleck x De Ceuvel wine tasting + 5-course walking dinner, Sun 23 Nov 2026 18:00–23:00, Café de Ceuvel (Noord), €75. https://deceuvel.nl/nl/event/5-gangen-diner-wijnproeverij-van-vleck/ — for 23–29 Nov edition.
+
+- Doorkijkspiegel (Studio 52nd), CC Amstel, Wed 9 + Thu 10 Dec 2026, free, booking required via studio52nd.nl. Kids' play about AI (six kids from Amsterdam-Zuid). Alison said yes 21 Nov for the 7–13 Dec edition. Times TBC: https://www.studio52nd.nl/voorstellingen/
