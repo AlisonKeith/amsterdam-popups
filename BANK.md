@@ -169,3 +169,5 @@ Notes on the list vs the organiser pages:
 - Kerstmatinee, Buurthuis Lydia (Roelof Hartplein 2A), Sun 13 Dec 2026 15:00–16:00, €7 / Stadspas €2.50 at the door. Youngin Lee & Femke Hulsman (mezzos, piano): Christmas, opera duets, Korean songs, musicals; glühwein after. https://buurthuislydia.nl/podium-lydia-zondagmatinee-3/ (13 Dec not yet listed there; recheck). Alison yes 21 Nov for 7–13 Dec edition.
 
 - Festive vintage market, Vreugdehof (Amstelring care home), De Klencke 111, Buitenveldert, Tue 24 Nov 2026 13:00–15:00, free. Christmas decor, party clothes, jewellery, tableware, gifts; proceeds to residents' activities. https://www.meukisleuk.nl/119457/vintage-markt-met-veel-leuke-items-voor-de-feestdagen.html (posted by Vreugdehof itself). Alison yes 21 Nov for 23–29 Nov edition.
+
+- Dichtbij concert: Duo Verloop-Oostdam (Menno Verloop violin, Daan Oostdam piano; Medtner, Ravel, Boulanger, Verloop). Theaterzaal Huis van de Wijk Buitenveldert, A.J. Ernststraat 112. Sun 6 Dec 2026 14:30. Free, hat collection. https://www.dichtbij.online/agenda (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov.
