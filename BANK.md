@@ -127,3 +127,12 @@ Notes on the list vs the organiser pages:
 - Okura 2026 is 24 Nov–24 Dec, Tuesday–Sunday, not daily from 28 Nov.
 - Popopmarkten's own homepage card disagrees with Eventbrite on opening time (12:00 vs 10:00); visitor FAQ on Eventbrite is 10:00–18:00.
 - Rechecked Five Seasons on 21 Nov: https://fiveseasonsrestaurant.com/amsterdam still says Amsterdam has moved to spring 2027; there is no 22 Nov last night.
+
+## Sinterklaas leads verified 21 Nov 2026 (for 23–29 Nov edition)
+- Mega Sint Show, AFAS Live, Wed 25 Nov 13:45 & 16:45, from €22 — https://www.megasintshow.nl/sinterklaasshow-amsterdam/ (touring family show; include as touring show at big venue)
+- Mega Sint Show, RAI Theater, Fri 27 Nov 14:15, 16:45, 19:15, from €22 — same organiser page
+- Sinterklaas in Oostpoort, Sat 28 Nov 14:00–16:00, Oranje-Vrijstaatplein 2, free — https://www.winkeleninoostpoort.nl/2026/11/10/sinterklaas-in-oostpoort-ontmoet-zing-en-dans-mee/
+- Sint op IJburg, Sat 28 Nov 12:00–16:00, Haven van IJburg (Jonas), free, reserve timeslot — https://www.sintopijburg.nl/
+- Wereldmuseum Feest op zondag Sinterklaas, Sun 29 Nov 12:00–16:00, free with museum ticket (adult €18 online) — approved series by Alison 21 Nov
+- NEEDS REVIEW (religious angle): Ontdek Sint op Solder, Museum Ons' Lieve Heer op Solder — tour Wed 25 Nov 15:30, Sat 28 Nov 11:00 & 13:00, €12.50, ages 4–8, Dutch — https://opsolder.nl/ontdek-sint-op-solder-2026/
+- OUT (unverifiable): shoe-setting at 't Blauwe Theehuis
