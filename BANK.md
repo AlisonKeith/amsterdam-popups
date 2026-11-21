@@ -173,3 +173,5 @@ Notes on the list vs the organiser pages:
 - Dichtbij concert: Duo Verloop-Oostdam (Menno Verloop violin, Daan Oostdam piano; Medtner, Ravel, Boulanger, Verloop). Theaterzaal Huis van de Wijk Buitenveldert, A.J. Ernststraat 112. Sun 6 Dec 2026 14:30. Free, hat collection. https://www.dichtbij.online/agenda (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov.
 
 - Hoofdstadkoor Christmas concert. Dominicuskerk, Spuistraat 12. Sun 13 Dec 2026 15:30-17:30. EUR 32 / 29 early bird / 16 under-19. https://www.ticketkantoor.nl/shop/Hoofdstadkoor . Edition 7-13 Dec. Alison yes 21 Nov (carols in a church, approved). Re-verify the ticket page before publishing.
+
+- De Thomas lunch concert: Paulina Łaszczuk (classical guitar; Bach, Regondi, Brotons, Ponce, Jappelli). De Thomas, Prinses Irenestraat 36. Tue 1 Dec 2026 12:30-13:00, doors 12:15. Free, walk in. https://dethomas.nl/activiteiten/lunchconcert-0112/ (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov. Fortnightly series; other dates need her yes per event.
