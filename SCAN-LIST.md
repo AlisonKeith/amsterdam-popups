@@ -356,3 +356,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Wij Zijn Nieuw-West (https://wijzijnnieuwwest.nl/): resident-posted calendar for Nieuw-West (Kracht van Nieuw West). LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 
 - UpNoord (https://upnoord.nl/): aggregated agenda for Amsterdam-Noord (NDSM, EYE, Tolhuistuin, De Ceuvel, Noorderpark etc.). LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+- De Westkrant (https://www.dewestkrant.nl/): independent news site for Amsterdam-West; no agenda page, scan articles for event tips. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
