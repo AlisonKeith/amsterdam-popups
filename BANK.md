@@ -163,3 +163,5 @@ Notes on the list vs the organiser pages:
 - Doorkijkspiegel (Studio 52nd), CC Amstel, Wed 9 + Thu 10 Dec 2026, free, booking required via studio52nd.nl. Kids' play about AI (six kids from Amsterdam-Zuid). Alison said yes 21 Nov for the 7–13 Dec edition. Times TBC: https://www.studio52nd.nl/voorstellingen/
 
 - LATER (Jan): Gluren bij de Buren, living-room festival, Sun 31 Jan 2027, free, 1,500+ homes nationwide. Check Amsterdam addresses on their site nearer the time (from Alison's newspaper, 21 Nov).
+
+- Short-track clinic, Amsterdamse IJsclub (AYC), Museumplein ice rink, Sun 6 Dec 2026 09:00–10:30, price not stated (watch likely free; sign-up form). https://www.shorttrack-amsterdam-ayc.nl/agenda/clinic-museumplein — Alison said yes 21 Nov for the 30 Nov–6 Dec edition.
