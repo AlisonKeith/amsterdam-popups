@@ -175,3 +175,5 @@ Notes on the list vs the organiser pages:
 - Hoofdstadkoor Christmas concert. Dominicuskerk, Spuistraat 12. Sun 13 Dec 2026 15:30-17:30. EUR 32 / 29 early bird / 16 under-19. https://www.ticketkantoor.nl/shop/Hoofdstadkoor . Edition 7-13 Dec. Alison yes 21 Nov (carols in a church, approved). Re-verify the ticket page before publishing.
 
 - De Thomas lunch concert: Paulina Łaszczuk (classical guitar; Bach, Regondi, Brotons, Ponce, Jappelli). De Thomas, Prinses Irenestraat 36. Tue 1 Dec 2026 12:30-13:00, doors 12:15. Free, walk in. https://dethomas.nl/activiteiten/lunchconcert-0112/ (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov. Fortnightly series; other dates need her yes per event.
+
+- Holiday on Ice: Cinema of Dreams. RAI Theater (Europaplein 24). 23-27 Dec 2026, 8 shows (23 Dec 15:00 with Emma Kok and 19:30; 24 and 25 Dec 14:00; 26 and 27 Dec 12:30 and 16:00). From EUR 34.95. https://www.rai.nl/agenda/holiday-on-ice-cinema-of-dreams-2026 (verified 21 Nov). For the 21-27 Dec edition and the Christmas page. Alison yes 21 Nov.
