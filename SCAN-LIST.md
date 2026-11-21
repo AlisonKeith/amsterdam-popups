@@ -350,3 +350,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Oost-online (https://oost-online.nl/): local news and tips site for Amsterdam-Oost. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 
 - Hello Zuidas agenda (https://m-en.hellozuidas.com/agenda): Zuidas Publishers, free magazine 6x a year plus online agenda. LEADS ONLY: verify each event on the organiser's own page; skip members-only items. Added at Alison's yes, 21 Nov 2026.
+
+- De Westerpost / Rodi Nieuw-West agenda (https://www.rodi.nl/amsterdam-nieuw-west/agenda): weekly paper for Nieuw-West. LEADS ONLY: Nieuw-West (Amsterdam) items only, skip regional filler; verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
