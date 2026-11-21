@@ -354,3 +354,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - De Westerpost / Rodi Nieuw-West agenda (https://www.rodi.nl/amsterdam-nieuw-west/agenda): weekly paper for Nieuw-West. LEADS ONLY: Nieuw-West (Amsterdam) items only, skip regional filler; verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 
 - Wij Zijn Nieuw-West (https://wijzijnnieuwwest.nl/): resident-posted calendar for Nieuw-West (Kracht van Nieuw West). LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+- UpNoord (https://upnoord.nl/): aggregated agenda for Amsterdam-Noord (NDSM, EYE, Tolhuistuin, De Ceuvel, Noorderpark etc.). LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
