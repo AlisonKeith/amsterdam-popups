@@ -69,6 +69,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Kalverpassage (formerly Kalvertoren) | Centrum | https://www.kalverpassage.nl/ | — | core list | The former Kalvertoren shopping centre now operates as Kalverpassage. |
 | LABFRESH | Museumkwartier, Zuid | https://labfresh.eu/ | — | archive | — |
 | Laura Dols | Negen Straatjes, Centrum | https://lauradols.nl/ | — | archive, git history | — |
+| LEGO Store Amsterdam | Centrum; Kalverstraat 57 | https://www.lego.com/nl-nl/stores/store/amsterdam | — | approved by Alison 21 Nov 2026 | Store page lists in-store events; list only builds/activities with a public date, never plain sales (Insiders Weekend, Black Friday). Christmas event usually Nov-Dec. |
 | Leica Store Amsterdam | Museumkwartier, Zuid | https://www.leicastoreamsterdam.nl/events/ | — | core list | Van Baerlestraat 74 (not P.C. Hooftstraat). Van Baerlestraat 74 (not P.C. Hooftstraat). Workshops also at /akademie/workshops/. |
 | Millesime Vintage | Centrum | https://www.millesimecollection.com/en | @millesimecollection.nl | archive | millesimevintage.com is a domain-for-sale page, not the shop. |
 | P.C. Hooftstraat | Museumkwartier, Zuid | URL unverified | — | core list | pchooftstraat.nl exists but did not load (TLS error from this network). No organiser-owned events calendar found. I amsterdam has a street page, but that is not the street association’s own agenda. |
