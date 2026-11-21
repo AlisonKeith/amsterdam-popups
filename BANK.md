@@ -136,3 +136,13 @@ Notes on the list vs the organiser pages:
 - Wereldmuseum Feest op zondag Sinterklaas, Sun 29 Nov 12:00–16:00, free with museum ticket (adult €18 online) — approved series by Alison 21 Nov
 - NEEDS REVIEW (religious angle): Ontdek Sint op Solder, Museum Ons' Lieve Heer op Solder — tour Wed 25 Nov 15:30, Sat 28 Nov 11:00 & 13:00, €12.50, ages 4–8, Dutch — https://opsolder.nl/ontdek-sint-op-solder-2026/
 - OUT (unverifiable): shoe-setting at 't Blauwe Theehuis
+
+## Stadsarchief Amsterdam (Vijzelstraat 32), verified 21 Nov 2026 in browser
+- Meesterwerk Amsterdam exhibition (17th-c cityscapes, with Amsterdam Museum), 6 Nov 2026 – 7 Mar 2027, tickets. https://www.amsterdam.nl/stadsarchief/agenda/meesterwerk-amsterdam-tentoonstelling/
+- Free curator lectures 15:00, Bodeplein 2nd floor, no booking: Thu 26 Nov (Erik Schmitz, "De stad verbeeld op papier"), Wed 9 Dec (Norbert Middelkoop, "olieverf"). .../meesterwerk-amsterdam/lezingen/
+- De conservator vertelt 15:00, €5 + exhibition ticket: 25 Nov, 3 Dec, 15 Dec. .../meesterwerk-amsterdam/conservator-vertelt/
+- Exhibition tours Saturdays 12:15, €20 (under-18s free): 28 Nov, 12 Dec, 19 Dec. .../meesterwerk-amsterdam/tentoonstellingsrondleidingen/
+- Family tour Sun 29 Nov 12:15, under-18s free, adults €20. .../meesterwerk-amsterdam/families/
+- Drawing workshop De stad aan het werk, Sun 6 Dec (time and price to check). .../meesterwerk-amsterdam/tekenworkshops/
+- Delpher workshop Thu 10 Dec 14:00–16:00, €30 (check sold out). .../workshop-delpher/
+- Claim Your Space: Kewang (Moluccan presentation), free, until 31 Dec. Check before listing (colonial-history theme). .../claim-your-space-kewang/
