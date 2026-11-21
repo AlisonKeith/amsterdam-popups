@@ -322,3 +322,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 | Patagonia Amsterdam | Singel 465 | https://eu.patagonia.com/nl/en/stores/nl/amsterdam/singel-465/store_amsterdam.html (plus press/Instagram for dates) | | approved by Alison 21 Nov 2026 | Store page lists no dates; look for Worn Wear pop-ups, repair days, talks and film screenings. Verify times on Patagonia's own page or post. Skip plain sales. |
 
 - Marco's Lista (marcoslista.nl, Instagram link in bio): Italian food & wine supplier, Amsterdam. Public tastings/events mostly in summer; list only dated public events. Added 21 Nov 2026 at Alison's yes.
+
+- Sea Palace Café (Oosterdokskade 8; seapalace.nl, Instagram @seapalacecafe, Eventbrite organiser "Seapalace Café"): list only dated events (pop-ups, workshops, classes), not the café itself. Added 21 Nov 2026 at Alison's yes.
