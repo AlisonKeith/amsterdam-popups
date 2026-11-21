@@ -334,3 +334,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Cornelis Schuytstraat winkeliersvereniging (cornelisschuytstraat.com, incl. /nieuws and shop pages): street-level shop events (e.g. French Connection Sip & Shop, nr 36). Added 21 Nov 2026 at Alison's yes.
 
 - Boekhandel Mulder (Cornelis Schuytstraat 14; libris.nl/boekhandel-mulder/agenda, boekhandelmulder.nl): author signings and talks. Added 21 Nov 2026 at Alison's yes.
+
+- De Gouden Ton (wine shop, Willemsparkweg 158, Zuid; degoudenton.nl/evenementen): public tastings calendar. Added 21 Nov 2026 at Alison's yes.
