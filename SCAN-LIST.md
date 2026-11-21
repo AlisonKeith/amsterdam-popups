@@ -83,6 +83,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Villa ArenA | Zuidoost | https://www.villaarena.nl/informatie/activiteiten-in-villa-arena/ | — | core list | — |
 | Vintage Jewelry (Gasthuismolensteeg) | Negen Straatjes, Centrum | https://www.vintagejewellery.com/ | — | archive, git history | — |
 | Wa Table | West (World Fashion Centre) | https://watable-amsterdam.carrd.co/ | @watable.amsterdam | archive, git history | — |
+| American Book Center (ABC) | Centrum; Spui 12 | https://abc.nl/events | | approved by Alison 21 Nov 2026 | Events load by JavaScript (use Playwright). Amsterdam store only; list author talks, signings, photo-book evenings and workshops. Skip Thanksgiving discount day (plain sale), Comic Con pop-ups outside Amsterdam, and The Hague/Leidschendam events. |
 | Waterstones Amsterdam | Centrum; Kalverstraat 152 | https://www.waterstones.com/events/search/shop/amsterdam | @waterstones_yareaders (YA club) | approved by Alison 21 Nov 2026 | Captcha for scripts; read via browser. List author talks, signings and one-off events; skip the regular monthly YA book club. |
 | Winkelcentrum Boven 't Y | Noord | https://boventy.nl/evenementen/ | — | core list, archive | — |
 | Winkelcentrum Gelderlandplein | Buitenveldert, Zuid | https://www.gelderlandplein.nl/winkelcentrum/nieuws-evenementen/ | — | core list, archive | Scan the centre news/events page for pop-ups and shop-hosted events, including PAUW at Gelderlandplein. |
