@@ -336,3 +336,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Boekhandel Mulder (Cornelis Schuytstraat 14; libris.nl/boekhandel-mulder/agenda, boekhandelmulder.nl): author signings and talks. Added 21 Nov 2026 at Alison's yes.
 
 - De Gouden Ton (wine shop, Willemsparkweg 158, Zuid; degoudenton.nl/evenementen): public tastings calendar. Added 21 Nov 2026 at Alison's yes.
+
+- Gemeente Amsterdam "Vier de feestdagen anders" (Nov–Jan free sustainable holiday activities by district): https://www.amsterdam.nl/stad-ontwikkeling/afvalvrij/vier-feestdagen-anders/ (leads only; verify each on the organiser's own page; seasonal, recheck each Nov). Approved by Alison 21 Nov 2026.
