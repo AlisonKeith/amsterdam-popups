@@ -320,3 +320,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 
 | Stadsarchief Amsterdam | Vijzelstraat 32 | https://www.amsterdam.nl/stadsarchief/agenda/ | | approved by Alison 21 Nov 2026 | Cloudflare blocks scripts; use the browser. Temporary exhibitions (Meesterwerk Amsterdam until 7 Mar 2027), dated talks, curator sessions, drawing workshops, family tours and one-off afternoons. Skip weekly Sunday building tours, the permanent Schatkamer, volunteer afternoons and sold-out courses. |
 | Patagonia Amsterdam | Singel 465 | https://eu.patagonia.com/nl/en/stores/nl/amsterdam/singel-465/store_amsterdam.html (plus press/Instagram for dates) | | approved by Alison 21 Nov 2026 | Store page lists no dates; look for Worn Wear pop-ups, repair days, talks and film screenings. Verify times on Patagonia's own page or post. Skip plain sales. |
+
+- Marco's Lista (marcoslista.nl, Instagram link in bio): Italian food & wine supplier, Amsterdam. Public tastings/events mostly in summer; list only dated public events. Added 21 Nov 2026 at Alison's yes.
