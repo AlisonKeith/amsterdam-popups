@@ -167,3 +167,5 @@ Notes on the list vs the organiser pages:
 - Short-track clinic, Amsterdamse IJsclub (AYC), Museumplein ice rink, Sun 6 Dec 2026 09:00–10:30, price not stated (watch likely free; sign-up form). https://www.shorttrack-amsterdam-ayc.nl/agenda/clinic-museumplein — Alison said yes 21 Nov for the 30 Nov–6 Dec edition. No age range stated anywhere: say so or check before publishing.
 
 - Kerstmatinee, Buurthuis Lydia (Roelof Hartplein 2A), Sun 13 Dec 2026 15:00–16:00, €7 / Stadspas €2.50 at the door. Youngin Lee & Femke Hulsman (mezzos, piano): Christmas, opera duets, Korean songs, musicals; glühwein after. https://buurthuislydia.nl/podium-lydia-zondagmatinee-3/ (13 Dec not yet listed there; recheck). Alison yes 21 Nov for 7–13 Dec edition.
+
+- Festive vintage market, Vreugdehof (Amstelring care home), De Klencke 111, Buitenveldert, Tue 24 Nov 2026 13:00–15:00, free. Christmas decor, party clothes, jewellery, tableware, gifts; proceeds to residents' activities. https://www.meukisleuk.nl/119457/vintage-markt-met-veel-leuke-items-voor-de-feestdagen.html (posted by Vreugdehof itself). Alison yes 21 Nov for 23–29 Nov edition.
