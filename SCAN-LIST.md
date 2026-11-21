@@ -324,3 +324,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Marco's Lista (marcoslista.nl, Instagram link in bio): Italian food & wine supplier, Amsterdam. Public tastings/events mostly in summer; list only dated public events. Added 21 Nov 2026 at Alison's yes.
 
 - Sea Palace Café (Oosterdokskade 8; seapalace.nl, Instagram @seapalacecafe, Eventbrite organiser "Seapalace Café"): list only dated events (pop-ups, workshops, classes), not the café itself. Added 21 Nov 2026 at Alison's yes.
+
+- Olives & More (olivesandmore.nl; shop Olives & More West, Overtoom 179; Zuidermrkt stall): public olive-oil and wine tastings. Added 21 Nov 2026 at Alison's yes.
