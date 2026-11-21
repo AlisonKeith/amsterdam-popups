@@ -171,3 +171,5 @@ Notes on the list vs the organiser pages:
 - Festive vintage market, Vreugdehof (Amstelring care home), De Klencke 111, Buitenveldert, Tue 24 Nov 2026 13:00–15:00, free. Christmas decor, party clothes, jewellery, tableware, gifts; proceeds to residents' activities. https://www.meukisleuk.nl/119457/vintage-markt-met-veel-leuke-items-voor-de-feestdagen.html (posted by Vreugdehof itself). Alison yes 21 Nov for 23–29 Nov edition.
 
 - Dichtbij concert: Duo Verloop-Oostdam (Menno Verloop violin, Daan Oostdam piano; Medtner, Ravel, Boulanger, Verloop). Theaterzaal Huis van de Wijk Buitenveldert, A.J. Ernststraat 112. Sun 6 Dec 2026 14:30. Free, hat collection. https://www.dichtbij.online/agenda (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov.
+
+- Hoofdstadkoor Christmas concert. Dominicuskerk, Spuistraat 12. Sun 13 Dec 2026 15:30-17:30. EUR 32 / 29 early bird / 16 under-19. https://www.ticketkantoor.nl/shop/Hoofdstadkoor . Edition 7-13 Dec. Alison yes 21 Nov (carols in a church, approved). Re-verify the ticket page before publishing.
