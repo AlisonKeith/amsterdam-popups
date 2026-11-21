@@ -348,3 +348,5 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Wijkkrant Zuid (https://wijkkrantzuid.nl/): local paper for Amsterdam-Zuid, including its agenda pages. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 
 - Oost-online (https://oost-online.nl/): local news and tips site for Amsterdam-Oost. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+- Hello Zuidas agenda (https://m-en.hellozuidas.com/agenda): Zuidas Publishers, free magazine 6x a year plus online agenda. LEADS ONLY: verify each event on the organiser's own page; skip members-only items. Added at Alison's yes, 21 Nov 2026.
