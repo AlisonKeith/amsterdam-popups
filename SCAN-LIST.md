@@ -364,6 +364,7 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 
 - Wijkkrant Jordaan & Gouden Reael (https://jordaangoudenreael.nl/): 5x a year PDF for Jordaan, Haarlemmerbuurt, Westelijke Eilanden; use the Cultuurpagina. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 - Skins Cosmetics events, Netherlands (https://www.skins.nl/en/skins-exclusives/events/events-the-netherlands/): free drop-in brand events at Skins Negen Straatjes (Runstraat 11), Conservatorium (Van Baerlestraat 27) and Gelderlandplein. Amsterdam shops only (skip Amstelveen, Utrecht, Haarlem, Laren). Skip members-only sales, paid 1-to-1 masterclasses and plain discounts; say when extras need a purchase. LEADS ONLY: verify each event on its own Skins event page. Added at Alison's yes, 21 Nov 2026.
+- Renessence agenda (https://renessence.com/agenda): wellness spa, George Gershwinlaan 520, Zuidas. Only one-off public events such as concerts or special sessions; skip regular yoga and Pilates classes, business or HR workshops, and private hire. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 
 ## LATER: papers to check (noted 21 Nov 2026, not yet active sources; check again and ask Alison before activating)
 - De Binnenk®ant (oudestadt.nl/buurtkranten): quarterly, Groot Waterloo, Amstelveld, Leidse/Wetering; relaunching with a new team.
