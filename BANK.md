@@ -164,4 +164,4 @@ Notes on the list vs the organiser pages:
 
 - LATER (Jan): Gluren bij de Buren, living-room festival, Sun 31 Jan 2027, free, 1,500+ homes nationwide. Check Amsterdam addresses on their site nearer the time (from Alison's newspaper, 21 Nov).
 
-- Short-track clinic, Amsterdamse IJsclub (AYC), Museumplein ice rink, Sun 6 Dec 2026 09:00–10:30, price not stated (watch likely free; sign-up form). https://www.shorttrack-amsterdam-ayc.nl/agenda/clinic-museumplein — Alison said yes 21 Nov for the 30 Nov–6 Dec edition.
+- Short-track clinic, Amsterdamse IJsclub (AYC), Museumplein ice rink, Sun 6 Dec 2026 09:00–10:30, price not stated (watch likely free; sign-up form). https://www.shorttrack-amsterdam-ayc.nl/agenda/clinic-museumplein — Alison said yes 21 Nov for the 30 Nov–6 Dec edition. No age range stated anywhere: say so or check before publishing.
