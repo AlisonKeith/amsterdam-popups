@@ -173,6 +173,7 @@ Notes on the list vs the organiser pages:
 - Draw Naked People #9 (life drawing), OCCII, Amstelveenseweg 134, Wed 25 Nov 2026 19:30–21:00, donation based (pay as you can). https://occii.org/events/community-event-draw-naked-people-9/ (organiser page, verified 21 Nov). Alison yes 21 Nov for 23–29 Nov edition.
 - BauGrond #1 (four work-in-progress performances plus DJ set), De Brakke Grond, Rode zaal, Nes 45, Fri 27 Nov 2026 19:30–00:00, price not listed. https://brakkegrond.nl/agenda/996/baugrond (organiser page, verified 21 Nov). Alison yes 21 Nov for 23–29 Nov edition.
 - Seasons with Cézanne: Winter Edition (music, meditation, shared meal, candle-making), Amsterdam House of Arts & Crafts, Oudeschans 21, Fri 18 Dec 2026 18:00–22:00, €89. https://amsterdamhouseofartsandcrafts.com/nl/events (organiser page, verified 21 Nov). Alison yes 21 Nov for 14–20 Dec edition.
+- Ontdek Sint op Solder, theatrical Sinterklaas tour for ages 4–8 (Dutch), Museum Ons' Lieve Heer op Solder, Oudezijds Voorburgwal 38, Wed 25 Nov 15:30 and Sat 28 Nov 11:00 and 13:00, €12.50 per child (one adult free). https://opsolder.nl/ontdek-sint-op-solder-2026/ (organiser page, verified 21 Nov). Alison yes 21 Nov for 23–29 Nov edition.
 
 - Dichtbij concert: Duo Verloop-Oostdam (Menno Verloop violin, Daan Oostdam piano; Medtner, Ravel, Boulanger, Verloop). Theaterzaal Huis van de Wijk Buitenveldert, A.J. Ernststraat 112. Sun 6 Dec 2026 14:30. Free, hat collection. https://www.dichtbij.online/agenda (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov.
 
