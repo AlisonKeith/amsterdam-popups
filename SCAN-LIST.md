@@ -20,10 +20,10 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | AllEvents.in (Amsterdam) | Citywide | https://allevents.in/amsterdam | — | archive | — |
 | Amsterdam Art | Citywide | https://amsterdamart.com/en/programme/ | — | archive; reconfirmed by Alison 16 Nov 2026 | gallery openings aggregator; verify each event on the venue's own page |
 | BASH | Citywide | https://bash.social/bash | — | core list | — |
-| Eventbrite (Amsterdam) | Citywide | https://www.eventbrite.nl/d/netherlands--amsterdam/events/ | — | core list, archive | — |
+| Eventbrite (Amsterdam) | Citywide | https://www.eventbrite.nl/d/netherlands--amsterdam/events/ | — | core list, archive | Also scan https://www.eventbrite.nl/d/netherlands--amsterdam/sample-sales/ and https://www.eventbrite.com/d/netherlands--amsterdam/pop-ups/ (added 22 Nov 2026). Sample sales found here are held for Alison's review one by one (she approved Rhea individually). Plain sales stay out. |
 | Fever (Amsterdam) | Citywide | https://feverup.com/nl/amsterdam | — | core list | — |
 | I Amsterdam uitagenda | Citywide | https://www.iamsterdam.com/uit/agenda | — | archive | — |
-| Kalender Amsterdam (gemeente) | Citywide | https://activiteiten.amsterdam.nl/ | — | core list | — |
+| Kalender Amsterdam (gemeente) | Citywide | https://activiteiten.amsterdam.nl/evenementenbureau | — | core list | Also https://activiteiten.amsterdam.nl/. Site blocks automated access; use a search-cache or a browser pass. For city-run events, the activiteiten.amsterdam.nl page counts as the organiser page. For anything else listed there, verify on the organiser's own page. |
 | Luma (Amsterdam) | Citywide | https://luma.com/amsterdam | — | core list, archive | — |
 | Offbeat Amsterdam | Citywide | https://offbeat.amsterdam/ | — | archive | — |
 | Queer Kalender | Citywide | https://queer-kalender.nl/nl/ | — | core list, archive | — |
@@ -88,7 +88,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Waterstones Amsterdam | Centrum; Kalverstraat 152 | https://www.waterstones.com/events/search/shop/amsterdam | @waterstones_yareaders (YA club) | approved by Alison 21 Nov 2026 | Captcha for scripts; read via browser. List author talks, signings and one-off events; skip the regular monthly YA book club. |
 | Winkelcentrum Boven 't Y | Noord | https://boventy.nl/evenementen/ | — | core list, archive | — |
 | Winkelcentrum Gelderlandplein | Buitenveldert, Zuid | https://www.gelderlandplein.nl/winkelcentrum/nieuws-evenementen/ | — | core list, archive | Scan the centre news/events page for pop-ups and shop-hosted events, including PAUW at Gelderlandplein. |
-| Winkelcentrum Oostpoort | Oost | https://www.winkeleninoostpoort.nl/ | — | core list | — |
+| Winkelcentrum Oostpoort | Oost | https://www.winkeleninoostpoort.nl/nieuws/ | — | core list | Centre homepage https://www.winkeleninoostpoort.nl/. Events are posted as news; also check the yearly evenementenagenda posts (e.g. https://www.winkeleninoostpoort.nl/2026/04/01/evenementenagenda-oostpoort-2026/). |
 | Zipper Vintage Clothing | Negen Straatjes, Centrum | https://zippervintageclothing.com/ | — | archive, git history | — |
 | Étoile Luxury Vintage (The Star of Saint Honoré) | Negen Straatjes, Centrum | https://etoile-luxuryvintage.com/ | — | archive, git history | — |
 
@@ -365,6 +365,53 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 - Wijkkrant Jordaan & Gouden Reael (https://jordaangoudenreael.nl/): 5x a year PDF for Jordaan, Haarlemmerbuurt, Westelijke Eilanden; use the Cultuurpagina. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
 - Skins Cosmetics events, Netherlands (https://www.skins.nl/en/skins-exclusives/events/events-the-netherlands/): free drop-in brand events at Skins Negen Straatjes (Runstraat 11), Conservatorium (Van Baerlestraat 27) and Gelderlandplein. Amsterdam shops only (skip Amstelveen, Utrecht, Haarlem, Laren). Skip members-only sales, paid 1-to-1 masterclasses and plain discounts; say when extras need a purchase. LEADS ONLY: verify each event on its own Skins event page. Added at Alison's yes, 21 Nov 2026.
 - Renessence agenda (https://renessence.com/agenda): wellness spa, George Gershwinlaan 520, Zuidas. Only one-off public events such as concerts or special sessions; skip regular yoga and Pilates classes, business or HR workshops, and private hire. LEADS ONLY: verify each event on the organiser's own page. Added at Alison's yes, 21 Nov 2026.
+
+## Pop-up shops (approved 22 Nov 2026)
+
+Landlords, sample-sale aggregators and pop-up shortlists, approved by Alison on 22 Nov 2026. Sample sales found from these sources are held for Alison's review one by one (she approved Rhea individually). Plain sales stay out.
+
+- Pop-up Amsterdam (https://popup.amsterdam/en): pop-up space landlord, Rosmarijnsteeg 6; tenants rotate.
+- Pop-up store Berenstraat 24 (https://de9straatjes.nl/en/winkel/pop-up-store-berenstraat24nl/111641895444059087): Negen Straatjes pop-up unit.
+- Pop-up Plaza, Berenstraat (https://popupplaza.nl/tijdelijke-winkelruimte-huren/amsterdam/berenstraat/120303): temporary shop space listings.
+- The Storefront, The Nine Streets (https://www.thestorefront.com/search/amsterdam/the-nine-streets/retail): retail pop-up space listings.
+- We Love Sample Sales, Amsterdam (https://www.welovesamplesales.nl/samplesales-per-provincie/Noord-Holland/Amsterdam/5566/ and this-month list https://www.welovesamplesales.nl/permaand/deze-maand).
+- Stockverkopen, Amsterdam (https://www.stockverkopen.nl/show_verkoop_provincie.php?catid=1&land=NL&provincie=Noord-Holland&gemeente=Amsterdam&gid=5566).
+- Vogue NL pop-up shortlist (https://www.vogue.nl/fashion/fashion-nieuws/leukste-pop-up-winkels/).
+- Barts Boekje pop-up page (https://www.bartsboekje.com/pop-up-nederland/): Netherlands-wide; Amsterdam only.
+
+Eventbrite's Amsterdam sample-sales and pop-ups category pages are already covered by Eventbrite (Amsterdam) in Aggregators above; those URLs were added to that row on 22 Nov 2026.
+
+## Civic and neighbourhood (approved 22 Nov 2026)
+
+- AT5 (https://www.at5.nl/): local news; scan for event tips.
+
+Already on this list (not added again): Kalender Amsterdam (gemeente) under Aggregators (scan URL updated to https://activiteiten.amsterdam.nl/evenementenbureau on 22 Nov 2026); Winkelcentrum Oostpoort under Shops (news/agenda URL added the same day). Winkelcentrum Boven 't Y was already listed.
+
+## Kids and seasonal (approved 22 Nov 2026)
+
+- Kidsproof Amsterdam (https://www.kidsproof.nl/amsterdam/uitjes/uitagenda/ and Sinterklaas agenda https://www.kidsproof.nl/amsterdam/uitjes/sinterklaas/): dated children's activities; the Sinterklaas page is seasonal (to 5 Dec).
+- Sinterklaas.nl intocht Amsterdam (https://sinterklaas.nl/intocht/amsterdam/): arrivals and shows.
+- Sintavontuur intocht Amsterdam (https://www.sintavontuur.nl/intocht/amsterdam): arrivals and shows.
+
+## Aggregators — leads only (approved 22 Nov 2026)
+
+LEADS ONLY: verify each event on the organiser's own page; for city-run events the activiteiten.amsterdam.nl page counts as the organiser page. The gemeente calendar is already listed under Aggregators above; activiteiten.amsterdam.nl blocks automated access, so a search-cache or a browser pass may be needed.
+
+- Uit Amsterdam (https://www.uitamsterdam.com/ and events index https://www.uitamsterdam.com/events/): not the same site as I Amsterdam uitagenda, already listed above.
+- Uitmag Amsterdam agenda (https://uitmag.nl/amsterdam-agenda/)
+- Cultuur-radar Amsterdam (https://cultuur-radar.nl/uitagenda/amsterdam/)
+- Wannado Amsterdam (https://wannado.nl/wat-te-doen/amsterdam)
+
+## Weekly round-ups — leads only (approved 22 Nov 2026)
+
+LEADS ONLY: verify each event on the organiser's own page; for city-run events the activiteiten.amsterdam.nl page counts as the organiser page.
+
+- Barts Boekje weekendtips (https://www.bartsboekje.com/weekendtips/)
+- Your Little Black Book weekendtips Amsterdam (https://www.yourlittleblackbook.me/en/weekendtips-amsterdam/)
+- Girls Who Magazine weekend tips (https://girlswhomagazine.nl/weekend-tips-amsterdam-november-2026): monthly URL; check for the current month.
+- Marie Claire NL weekendtips (example: https://marieclaire.nl/artikel/700997/weekendtips-21-22-november-2026): weekly URL changes; find the latest.
+- Beau Monde weekendtips (example: https://beaumonde.nl/artikel/700569/beau-mondes-weekendtips-week-46-november-2026): weekly URL changes; find the latest.
+- Nouveau weekendtips (example: https://nouveau.nl/lifestyle/kunst-kijken-koopjes-scoren-en-even-opladen-3-tips-voor-dit-weekend): weekly URL changes; find the latest.
 
 ## LATER: papers to check (noted 21 Nov 2026, not yet active sources; check again and ask Alison before activating)
 - De Binnenk®ant (oudestadt.nl/buurtkranten): quarterly, Groot Waterloo, Amstelveld, Leidse/Wetering; relaunching with a new team.
