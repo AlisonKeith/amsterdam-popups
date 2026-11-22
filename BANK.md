@@ -187,3 +187,25 @@ Notes on the list vs the organiser pages:
 - De Thomas lunch concert: Paulina Łaszczuk (classical guitar; Bach, Regondi, Brotons, Ponce, Jappelli). De Thomas, Prinses Irenestraat 36. Tue 1 Dec 2026 12:30-13:00, doors 12:15. Free, walk in. https://dethomas.nl/activiteiten/lunchconcert-0112/ (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov. Fortnightly series; other dates need her yes per event.
 
 - Holiday on Ice: Cinema of Dreams. RAI Theater (Europaplein 24). 23-27 Dec 2026, 8 shows (23 Dec 15:00 with Emma Kok and 19:30; 24 and 25 Dec 14:00; 26 and 27 Dec 12:30 and 16:00). From EUR 34.95. https://www.rai.nl/agenda/holiday-on-ice-cinema-of-dreams-2026 (verified 21 Nov). For the 21-27 Dec edition and the Christmas page. Alison yes 21 Nov.
+
+## Sweep of 22 Nov 2026 (for the 23–29 Nov edition; staged on branch update-2026-11-23, not published)
+
+Status updates on earlier rows:
+- KEPT vintage fur pop-up, Sat 28 Nov 10:00–19:00, Studio Sarphaat, Sarphatipark 116BG: now confirmed on KEPT's own TikTok post (20 Nov) and Instagram bio. Price not stated. Held for Alison (fur).
+- Vleck x De Ceuvel walking dinner is Mon 23 Nov (not Sun), 18:00–23:00, €75 incl. wine: staged.
+- Olives & More 27 Nov tasting: no longer on olivesandmore.nl, so not listed.
+- Kathmandu Repair Café "zaterdag 28 november": the page is dated 28-11-2025, so the year is unclear. Not listed.
+- Patagonia Worn Wear weekend 27–29 Nov: still not on Patagonia's own pages. Not listed.
+- Stuk voor Stuk pop-up: its page gives 10–15 Nov, so it's over. Drop.
+- De Geefmarkt, Amstel1, Sat 28 Nov 14:00–17:00, free: verified and staged.
+
+Later-week finds (verified on organiser pages, 22 Nov 2026):
+- De Mega Sint Show, AFAS Live, also Tue 1 Dec 2026, 13:45 and 16:45, from €22. https://www.megasintshow.nl/sinterklaasshow-amsterdam/ (for 30 Nov–6 Dec; the RAI Theater second date on that page is garbled, so recheck it).
+- Kerst bij Boven 't Y (Christmas parade, WinterWonderband, photo with Father Christmas), Buikslotermeerplein, Sun 13 Dec 2026 12:30–16:00, free. https://boventy.nl/evenementen/kerst-bij-boven-t-y/ (for 7–13 Dec and the Christmas page).
+- De Kersthaas (kids' theatre), Theater De Krakeling, Pazzanistraat 15, Tue 29 Dec 14:30, Wed 30 Dec 11:00 and 14:30, €1–€18.50. https://krakeling.nl/programma/de-kersthaas (for 28 Dec–3 Jan).
+
+Leads only (not verified yet):
+- Sinterklaas show in English, Breugem Meeting Point, Nieuwe Hemweg 2, Sun 6 Dec 15:00–17:00 (agenda line only). https://www.breugemmeetingpoint.nl/agenda
+- Winterweken, Stadscentrum Osdorpplein, 28 Nov – 30 Dec (headline only). https://stadscentrum-osdorpplein.nl/events/
+- Scala high tea + two theatre shows, 27 Dec, €59.75 p.p. (homepage line). https://www.scala-amsterdam.nl/
+- Amsterdam Light Festival Run at Amstel1, 12 Dec. https://amstel1.nl/agenda/amsterdam-light-festival-run-amstel1-12-december/
