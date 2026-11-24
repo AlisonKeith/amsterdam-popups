@@ -154,7 +154,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Frascati | Centrum | https://www.frascatitheater.nl/nl/agenda | — | archive, git history | — |
 | Galerie Ron Mandos | Grachtengordel, Centrum | https://www.ronmandos.nl/ | — | archive | — |
 | Grachtenmuseum | Grachtengordel, Centrum | https://grachten.museum/agenda/ | — | archive | — |
-| H'ART Museum | Centrum | https://www.hartmuseum.nl/activiteiten/ | — | archive | — |
+| H'ART Museum | Centrum; Amstel 51 | https://www.hartmuseum.nl/en/activities/ (also https://www.hartmuseum.nl/activiteiten/) | — | archive; approved by Alison 24 Nov 2026 | Museum: short-run fairs, family workshops, festival tie-ins; check for Christmas/NYE. |
 | Harmony | Various / Melkweg and others | https://harmony.now/ | — | archive, git history | Series/organiser that appeared across several dates in the archive; also split from Super-Sonic in git history. |
 | Hartwig Proxy | Zuidas, Zuid | https://hartwigproxy.nl/programme | — | archive, git history | — |
 | Hearth Amsterdam | Oost | https://www.hearthamsterdam.com/ | — | archive | — |
