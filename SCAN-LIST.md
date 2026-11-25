@@ -233,6 +233,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Studio K | Indische Buurt, Oost | https://studio-k.nu/ | — | archive | — |
 | Sukha Yoga | De Pijp | https://www.sukhayoga.com/ | — | archive | — |
 | Supper Dining & Club | Centrum | URL unverified | — | archive | supper.amsterdam did not load; Instagram redirected to a login wall. |
+| SwapShare | various | https://swap-share.org/swapshare-amsterdam | — | approved by Alison 25 Nov 2026 | pop-up swap events |
 | TBD Camp (Het Machinegebouw) | Noord | https://tbd.camp/ | — | archive | — |
 | The 5th Amsterdam Oost | Oost | https://www.the5th.nl/ | — | archive | — |
 | The Book Nook | Jordaan, Centrum | URL unverified | — | archive | No official website loaded; Instagram redirected to a login wall. |
