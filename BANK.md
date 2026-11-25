@@ -218,3 +218,21 @@ Leads only (not verified yet):
 - Leads, not verified: Bobby Rose Jewelry pop-up, Negen Straatjes, 23 Nov–3 Jan (address not published); Tokyo Milan pop-up, Salon Heleen Hulsmann, Jacob Obrechtstraat 8, 13 Nov–18 Dec (press only); Sinterklaas at De Hallen Studio's 28 Nov 11:00–16:00 (no price; ticket link loops back); Blosh sample sale 26 Nov, Toetsenbordweg 22; Aaiko sample sale 24 Nov, Rigakade 20; BOPS at The Other Side 27 Nov; Queer Open Mic, Queer Hub Notweg 38, 27 Nov; Wa Table mochi and matcha workshop 27 Nov (€55, likely recurring); Miners Checkmate Club #6 chess, 29 Nov (€12).
 - Alison 22 Nov 2026 (review of the 10 items): YES and staged on update-2026-11-23: Krush St Andrew's Eve, Scientias Podcast Live (regular approved), The Maker Market De Hallen (regular approved), Pure Markt Frankendael (regular approved), Shortcutz #395 (regular approved; Luma date Mon 23 Nov vs "every Tuesday" text, unconfirmed), Tulip Atelier, Rhea sample sale (page says both 17:00 and 18:00; listed 17:00).
 - DECLINED by Alison 22 Nov 2026, do not re-raise: KEPT vintage fur pop-up (28 Nov); Palestinian Historic Funky Brunch, Hal West (29 Nov); AGBARA NLA: The Return premiere (28 Nov).
+
+## Scan of 25 Nov 2026 (Christmas/NYE focus; keyword sweep of 278 scan-list URLs, first change-baseline saved in .scan-state, untracked)
+Verified on organiser pages (25 Nov). All need Alison's review one at a time.
+- season: christmas. Duurzame Kerstmarkt, De Ceuvel (Korte Papaverweg 4, Noord), Sat 12, Sun 13, Sat 19, Sun 20 Dec 2026; times and price not read. https://deceuvel.nl/nl/event/12-12-duurzame-kerstmarkt/ (separate pages per day). One-off run, 4 days. Needs time/price check.
+- season: christmas. Kerstmarkt / Blue Marble (swap clothes, books, gifts; zero-waste gifts), De Lichtstraat, Amstel1, Sun 13 Dec 2026 12:00-18:00, free (sign-up). https://amstel1.nl/agenda/duurzame-kerstmarkt-amsterdam/ . Markets, one-off.
+- season: christmas. The Singing Room: The Christmas Edition (interactive live vocal session, not a carol concert), Felix Meritis, Keizersgracht 324, Sun 20 Dec 2026, doors 14:30, start 15:00, EUR 25. https://felixmeritis.nl/programma/the-singing-room-6/ . Music; a series (6th edition) so needs Alison (recurring format).
+- season: nye. NYE: Olivier Weiter b2b Miss Melera, Het Sieraad (Postjesweg 1, Nieuw-West), Thu 31 Dec 2026 22:00-05:00, tickets on site (price not read). https://hetsieraad.nl/ . Nightlife, 5th annual NYE.
+Leads seen on organiser pages, details NOT yet verified (check next scan):
+- season: nye. Rooftop New Year's Eve Party, Zoku Amsterdam, Weesperstraat 105. https://livezoku.com/amsterdam/
+- season: nye. Club Encore New Years Eve 2026, Melkweg, 31 Dec (line-up TBA, hiphop). https://www.melkweg.nl/nl/agenda/
+- season: christmas. Color In The Yard Christmas special, Contra, Sat 19 Dec. https://contra-amsterdam.nl/
+- season: christmas. Westerkerk: Messiaen candlelight concert (Evan Bogerd, La nativite du Seigneur; religious-themed, needs Alison); The Christmas Orchestra (date not read). https://westerkerk.nl/
+- season: christmas. Ice*Amsterdam with kerstmarkt, Leidseplein, 13 Nov 2026 - 3 Jan 2027 (ongoing; ice rink plus market, may already be on Kerstmarkten page). https://www.ijsbaan.amsterdam/
+- season: christmas. Winter Speelcafe (kids), Amsterdamse Poort, from Sat 19 Dec. https://amsterdamsepoort.nl/wat-is-er-te-doen/
+- season: christmas. NEMO Kerstvakantie programme 19 Dec - 3 Jan. https://www.nemosciencemuseum.nl/doen
+- Other: murmurmur lunar new year dinner (Feb 2027) and a Nowruz/new-year night: other holiday, bank for later. https://murmurmur.nl/ ; Melkweg Nowruz party 21 Mar 2027.
+Candidate new Christmas/NYE venues for Sunday list (not added to SCAN-LIST): none new this run.
+Not done this run: recheck of this week's published events on main for cancellations (no baseline yet); no new/changed flagged by diff because this was the first snapshot.
