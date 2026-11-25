@@ -191,6 +191,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Motherhood Amsterdam | Various | https://motherhood.amsterdam/ | — | archive | — |
 | Move Amsterdam | West | https://move.amsterdam/nl | @move.amsterdam | archive | — |
 | Murmur | Noord | https://murmurmur.nl/ | — | archive | — |
+| Museum Geelvinck / Pianola Museum | Centrum/Jordaan | https://geelvinck.nl/concerten-en-events/ | — | approved by Alison 25 Nov 2026 | concerts at Pianola Museum (Westerstraat 106) and Geelvinck; small chamber/jazz events |
 | Muziekgebouw aan 't IJ | Oostelijk Havengebied | https://www.muziekgebouw.nl/nl/agenda | — | archive | — |
 | Nature Bar | Oud-West (De Hallen) | https://www.naturebar.nl/ | — | archive | — |
 | NDSM-loods / NDSM | NDSM, Noord | https://www.ndsm.nl/ | — | archive | — |
