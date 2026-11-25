@@ -164,7 +164,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Het Dorp | Noord | URL unverified | — | archive | — |
 | Het Fort van Sjakoo | Centrum | https://sjakoo.nl/ | — | archive | — |
 | Het Groene Veld (incl. Machinegebouw, Strandhuisje, Poortgebouw) | Noord | https://hetgroeneveld.amsterdam/ | — | archive | Campus at Buikslotermeerdijk / Scheurleerweg. |
-| Het Sieraad | West | https://hetsieraad.nl/ | — | archive | — |
+| Het Sieraad | Nieuw-West | https://hetsieraad.nl/ | — | archive; reconfirmed by Alison 25 Nov 2026 | club in Postjesweg 1; includes Plaatwerkerij room; DJ contest series, NYE; 21+ |
 | Het Stenen Hoofd | Westerdok, Centrum | https://www.hetstenenhoofd.nl/ | — | archive | — |
 | Hortus Botanicus | Plantage, Centrum | https://www.dehortus.nl/ | — | archive | — |
 | Huis Marseille | Grachtengordel, Centrum | https://huismarseille.nl/ | — | archive | — |
