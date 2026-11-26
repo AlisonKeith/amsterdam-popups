@@ -276,6 +276,7 @@ Regular or weekly events from these sources are never added or excluded automati
 | Jaap Eden IJsbanen | Oost (Radioweg 64) | https://www.jaapeden.nl/agenda/ | — | approved by Alison 15 Nov 2026; themed skating evenings, G-sport | — |
 | Lola Lieven | West (Rodenrijsstraat 43) | https://lolalieven.nl/events/regular-events/ | — | approved by Alison 15 Nov 2026; queer community sessions, mostly regular, flag for Alison | — |
 | Aangepast Schaatsen Amsterdam | Oost (Jaap Eden) | https://aangepastschaatsenamsterdam.nl/index.php/agenda/ | — | approved by Alison 15 Nov 2026; inclusive skating | — |
+| Friday Night Skate | Zuid (Vondelpark, Het Ronde Bankje) | https://fridaynightskate.nl/agenda | — | approved by Alison 26 Nov 2026; free weekly Friday group skate, weather-dependent; Santa Skate 11 Dec | — |
 | Monk Bouldering Amsterdam | Amsterdam | https://monk.nl/amsterdam/agenda/ | — | approved by Alison 15 Nov 2026; comps and courses | — |
 | Bandeja Padel (NDSM Padel) | Noord (Internetstraat 3) | https://padelspijkers.nl/en/ | — | approved by Alison 15 Nov 2026; social tournaments | — |
 
