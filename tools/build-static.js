@@ -1163,7 +1163,46 @@ function top5RowsFor(weekId, today){
   }
   return rows.length === picks.length ? rows : [];
 }
-function top5Payload(){
+
+function isBannedOrganizer(name){
+  const n = String(name || "").toLowerCase();
+  return n.includes("excellence office") || n.includes("amsterdam pop-ups") || n.includes("amsterdam popups");
+}
+function top5ItemList(rows, L){
+  const C = TOP5_COPY[L];
+  return {
+    "@context":"https://schema.org",
+    "@type":"ItemList",
+    "name":C.h1,
+    "description":C.desc,
+    "url":SITE + TOP5_ALT[L],
+    "numberOfItems":rows.length,
+    "itemListElement":rows.map((row, i) => {
+      const ev = schemaEvent(row.ev, L);
+      ev.description = row.pick.why[L];
+      ev.url = row.ev.url;
+      if(ev.organizer && isBannedOrganizer(ev.organizer.name)) delete ev.organizer;
+      return {"@type":"ListItem","position":i + 1,"item":ev};
+    })
+  };
+}
+function top5ItemListScript(rows, L){
+  if(!rows.length) return "";
+  return `<script type="application/ld+json" id="top5-ld">\n${JSON.stringify(top5ItemList(rows, L), null, 1).replace(/</g, "\\u003c")}\n</script>\n`;
+}
+function top5RowsForWeek(weekId){
+  const picks = TOP5_BY_WEEK[weekId] || [];
+  if(!picks.length) return [];
+  const rows = [];
+  for(const pick of picks){
+    const ev = EVENTS.find(e => e.id === pick.id);
+    if(!ev) throw new Error(`TOP5 event "${pick.id}" is not in EVENTS`);
+    rows.push({ev, pick});
+  }
+  return rows.length === picks.length ? rows : [];
+}
+
+function top5Payload(L){
   const weeks = {};
   for(const weekId of Object.keys(TOP5_BY_WEEK)){
     const picks = TOP5_BY_WEEK[weekId] || [];
@@ -1177,9 +1216,17 @@ function top5Payload(){
       };
     });
   }
+  const ld = {};
+  if(L){
+    for(const weekId of Object.keys(weeks)){
+      const rows = top5RowsForWeek(weekId);
+      if(rows.length) ld[weekId] = top5ItemList(rows, L);
+    }
+  }
   return {
     weeks,
-    labels: Object.fromEntries(WEEKS.map(w => [w.id, w.label]))
+    labels: Object.fromEntries(WEEKS.map(w => [w.id, w.label])),
+    ld
   };
 }
 function eventDisplayName(e, L){
@@ -1293,10 +1340,26 @@ function renderTop5Page(DATA, L, COPY){
   var weekEl = document.getElementById("top5-week");
   var emptyEl = document.getElementById("top5-empty");
   var listEl = document.getElementById("top5-picks");
+  function syncLd(){
+    var el = document.getElementById("top5-ld");
+    var data = ok && DATA.ld && DATA.ld[weekId];
+    if(!data){
+      if(el) el.parentNode.removeChild(el);
+      return;
+    }
+    if(!el){
+      el = document.createElement("script");
+      el.type = "application/ld+json";
+      el.id = "top5-ld";
+      document.head.appendChild(el);
+    }
+    el.textContent = JSON.stringify(data);
+  }
   if(!ok){
     if(weekEl){ weekEl.textContent = ""; weekEl.hidden = true; }
     if(emptyEl) emptyEl.hidden = false;
     if(listEl){ listEl.innerHTML = ""; listEl.hidden = true; }
+    syncLd();
     return;
   }
   if(weekEl){
@@ -1327,6 +1390,7 @@ function renderTop5Page(DATA, L, COPY){
     }).join("");
     listEl.hidden = false;
   }
+  syncLd();
 }
 `;
 
@@ -1357,7 +1421,7 @@ ${GENERATED}
 ${hreflang(TOP5_ALT)}
 ${socialMeta({L, title:C.title, desc:C.desc, url, imageAlt:C.imageAlt})}
 ${GA_HEAD}${STYLE}${TOP5_STYLE}
-${events.length ? jsonLd(events, L) : ""}</head>
+${top5ItemListScript(rows, L)}</head>
 <body class="top5-page">
 ${siteChrome(L, {alt:TOP5_ALT, skipHref:"#unmissable", skipText:C.skip})}
 <main id="unmissable">
@@ -1378,7 +1442,7 @@ ${browseNav(L)}  <p>${esc(C.footer)} <a href="${L === "nl" ? "/nl/" : "/"}">${T.
 </footer>
 ${consentBlock(L)}
 <script>
-const TOP5_DATA = ${JSON.stringify(top5Payload())};
+const TOP5_DATA = ${JSON.stringify(top5Payload(L))};
 const TOP5_LANG = ${JSON.stringify(L)};
 const TOP5_UI = Object.assign(${copyJson}, {
   details: function(){ return ${JSON.stringify(L === "nl" ? "Details en tickets" : "Details and tickets")}; }
