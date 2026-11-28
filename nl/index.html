@@ -253,20 +253,11 @@ main{padding:18px 0 40px}
 .oliebollen-home-line a:focus,.oliebollen-home-line a:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
 .plain-list-link{margin:0 0 14px;font-size:14px;line-height:1.4}
 .plain-list-link a{color:var(--red-text)}
-.top5{margin:4px 0 16px;padding:16px 16px 10px;border:1px solid var(--line);border-radius:14px;background:var(--card);width:100%;box-sizing:border-box}
-.top5[hidden]{display:none}
-.top5 h2{font-family:"Archivo Expanded",sans-serif;font-weight:600;font-size:17px;margin:0 0 6px;color:var(--ink);line-height:1.25}
-.top5-intro{margin:0 0 12px;font-size:14px;line-height:1.45;color:var(--muted)}
-.top5-list{list-style:none;margin:0;padding:0}
-.top5-list li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
-.top5-list li:first-child{border-top:0;padding-top:2px}
-.top5-num{flex:0 0 1.4em;font-family:"Archivo Expanded",sans-serif;font-weight:600;font-size:16px;line-height:1.35;color:var(--ink);text-align:right}
-.top5-body{flex:1;min-width:0}
-.top5-name{color:var(--red-text);font-weight:600;font-size:15px;line-height:1.35;text-decoration:underline;text-underline-offset:2px}
-.top5-name:focus,.top5-name:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
-.top5-meta{margin:3px 0 4px;font-size:13px;line-height:1.4;color:var(--muted)}
-.top5-why{margin:0;font-size:14px;line-height:1.45;color:var(--ink)}
-@media (max-width:560px){ .top5 h2{font-size:16px} .top5{padding:14px 12px 8px} }
+.top5-home{margin:0 0 16px}
+.top5-home[hidden]{display:none}
+a.top5-btn{display:inline-flex;align-items:center;font-family:"Archivo Expanded",sans-serif;font-weight:600;font-size:14px;letter-spacing:-0.2px;line-height:1.2;color:#fff;background:var(--red);padding:10px 16px;border-radius:999px;text-decoration:none}
+a.top5-btn:hover{background:var(--submit-hover)}
+a.top5-btn:focus,a.top5-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .pin{width:16px; height:16px; border-radius:50%; border:2px solid var(--pin-ring); box-shadow:0 0 0 1px rgba(0,0,0,0.12); position:relative; display:flex; align-items:center; justify-content:center}
 .pin-badge{position:absolute; top:-7px; right:-7px; background:var(--badge-bg); color:#fff; border-radius:999px; font-size:9px; font-weight:700; line-height:1; padding:2px 4px; min-width:14px; text-align:center; box-shadow:0 0 0 1.5px var(--pin-ring); pointer-events:none}
 .leaflet-popup-content{margin:11px 13px; font-size:13px; line-height:1.45; color:var(--ink)}
@@ -548,11 +539,9 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
           <p class="plain-list-link"><a href="/nl/kerst/" data-href-en="/christmas/" data-href-nl="/nl/kerst/" data-txt-en="Christmas pop-ups and events in Amsterdam" data-txt-nl="Kerst pop-ups en evenementen in Amsterdam">Kerst pop-ups en evenementen in Amsterdam</a></p>
           <p class="oliebollen-home-line" id="oliebollen-line-en" style="display:none">Here’s a <a href="/nl/oliebollen/" data-href-en="/oliebollen/" data-href-nl="/nl/oliebollen/">map of delicious oliebollen stands</a> to snack on while you roam Amsterdam.</p>
           <p class="oliebollen-home-line" id="oliebollen-line-nl">Zin in een warme oliebol onderweg? Bekijk onze <a href="/nl/oliebollen/" data-href-en="/oliebollen/" data-href-nl="/nl/oliebollen/">kaart met oliebollenkramen</a>.</p>
-          <section id="top5" class="top5" hidden aria-labelledby="heading-top5">
-            <h2 id="heading-top5" data-i18n="top5H2">5 onmisbaar deze week</h2>
-            <p class="top5-intro" id="top5-intro" data-i18n="top5Intro">Bijzondere plekken en eenmalige events die je deze week niet wilt missen.</p>
-            <ol class="top5-list" id="top5-list"></ol>
-          </section>
+          <p class="top5-home" id="top5-home" hidden>
+            <a class="top5-btn" id="top5-btn" href="/nl/onmisbaar/" data-href-en="/unmissable/" data-href-nl="/nl/onmisbaar/" data-txt-en="5 unmissable this week →" data-txt-nl="5 onmisbaar deze week →">5 onmisbaar deze week →</a>
+          </p>
           <p id="map-desc" class="sr-only">Interactieve kaart van pop-ups in Amsterdam. Gebruik de pijltjestoetsen om de kaart te verschuiven, +/- om te zoomen, en klik op een markering voor de details. De volledige lijst met events staat onder de kaart.</p>
           <div id="map" role="img" aria-label="Kaart van Amsterdam Pop-ups" aria-describedby="map-desc"></div>
           <!-- AD 1 on mobile: high in-content, just under the map (above the fold). Hidden on desktop (the rail is used there).
@@ -7050,7 +7039,7 @@ const I18N = {
     themeAriaTpl:(cur,next)=>`Theme: ${cur} — click to switch to ${next}`,
     listenStart:"Listen", listenStop:"Stop listening",
     mapsAria:(place)=>`Open in maps: ${place}`,
-    mapsApple:"Apple Maps", mapsGoogle:"Google Maps", mapsWaze:"Waze", mapsOsm:"OpenStreetMap", top5H2:"5 unmissable this week", top5Intro:"Unusual places and special one-off events worth seeking out this week." },
+    mapsApple:"Apple Maps", mapsGoogle:"Google Maps", mapsWaze:"Waze", mapsOsm:"OpenStreetMap" },
   nl:{ thisweek:"Deze week", thisweekH1:"Wat te doen in Amsterdam deze week", pageTitle:"Wat te doen in Amsterdam deze week · Amsterdam Pop-ups", pageDesc:"Wekelijkse gids voor pop-ups en eenmalige events in Amsterdam deze week, plus last-minute ideeën voor een dagje uit: markten, eten, kunst, gezin, comedy en livemuziek, met kaart en links naar de organisator.", shareAlt:"Amsterdam Pop-ups — Amsterdamse pop-up restaurants, winkels, eenmalige events en voorstellingen", archive:"Archief", tip:"Ken je een pop-up?", about:"Over", holidays:"Feestdagen",
     all:"Alles", dAll:"Hele week", dWeekend:"Weekend", dToday:"Vandaag", rAll:"Alles", rOneoff:"Eenmalig", rRegular:"Terugkerend", rAria:"Filter op eenmalige of terugkerende evenementen", tipQ:"Ken je een pop-up die we missen — of organiseer je er zelf een?", tipCta:"Ken je een pop-up?",
     tagline:"Amsterdamse pop-up restaurants, winkels, eenmalige events en voorstellingen",
@@ -7078,7 +7067,7 @@ const I18N = {
     themeAriaTpl:(cur,next)=>`Thema: ${cur} — klik om te wisselen naar ${next}`,
     listenStart:"Voorlezen", listenStop:"Stop met voorlezen",
     mapsAria:(place)=>`Openen in kaarten: ${place}`,
-    mapsApple:"Apple Kaarten", mapsGoogle:"Google Maps", mapsWaze:"Waze", mapsOsm:"OpenStreetMap", top5H2:"5 onmisbaar deze week", top5Intro:"Bijzondere plekken en eenmalige events die je deze week niet wilt missen." }
+    mapsApple:"Apple Kaarten", mapsGoogle:"Google Maps", mapsWaze:"Waze", mapsOsm:"OpenStreetMap" }
 };
 
 /* ---- state ---- */
@@ -7553,8 +7542,8 @@ const TOP5_BY_WEEK = {
            nl:"Zodra het donker wordt, maken twintig nieuwe lichtkunstwerken van de grachten een openluchtgalerij waar je langs kunt lopen, fietsen of varen."} },
     { id:"tulip-atelier-popup-1130",
       venue:{en:"A canal house on the Leliegracht",nl:"Een grachtenpand aan de Leliegracht"},
-      why:{en:"A canal house on the Leliegracht, open only until the end of December, where you can mix your own bag of Dutch tulip bulbs to take home.",
-           nl:"In een grachtenpand aan de Leliegracht, alleen open tot eind december, stel je zelf een zakje Hollandse tulpenbollen samen om mee naar huis te nemen."} },
+      why:{en:"Open only until the end of December: mix your own bag of Dutch tulip bulbs to take home.",
+           nl:"Alleen open tot eind december: stel zelf een zakje Hollandse tulpenbollen samen om mee naar huis te nemen."} },
     { id:"dehallen-holiday-gift-shop-1130",
       venue:{en:"De Hallen, the old tram depot in Oud-West",nl:"De Hallen, het oude tramdepot in Oud-West"},
       why:{en:"Independent makers take over a gallery in the old tram depot at De Hallen, with a fresh line-up of jewellery, vintage and ceramics each week.",
@@ -7569,62 +7558,47 @@ const TOP5_BY_WEEK = {
            nl:"Zondagochtend mat-pilates in het drijvende Sea Palace aan het Oosterdok, daarna koffie of matcha met een gebakje, met uitzicht over het water."} }
   ]
 };
-function renderTop5(){
-  const el = document.getElementById("top5");
-  const list = document.getElementById("top5-list");
-  if(!el || !list) return;
+function dateQuery(){
+  const d = previewDateISO();
+  return d ? "?date=" + encodeURIComponent(d) : "";
+}
+function withDateQuery(path){
+  const q = dateQuery();
+  if(!q) return path;
+  const hash = path.indexOf("#");
+  if(hash < 0) return path + q;
+  return path.slice(0, hash) + q + path.slice(hash);
+}
+function applyDateQueryLinks(){
+  const q = dateQuery();
+  const en = document.getElementById("lang-en");
+  const nl = document.getElementById("lang-nl");
+  if(en) en.setAttribute("href", "/" + q);
+  if(nl) nl.setAttribute("href", "/nl/" + q);
+}
+function top5LivePicks(){
   const picks = TOP5_BY_WEEK[currentWeek.id] || [];
+  if(!picks.length) return [];
   const live = new Set(thisWeekEvents().map(e => e.id));
-  const rows = [];
-  for(const pick of picks){
-    const ev = EVENTS.find(e => e.id === pick.id);
-    if(!ev || !live.has(ev.id)) { rows.length = 0; break; }
-    rows.push({ev, pick});
-  }
-  if(!picks.length || rows.length !== picks.length){
-    el.hidden = true;
-    el.setAttribute("aria-hidden", "true");
-    list.innerHTML = "";
+  if(!picks.every(p => live.has(p.id))) return [];
+  return picks;
+}
+function renderTop5(){
+  const wrap = document.getElementById("top5-home");
+  const a = document.getElementById("top5-btn");
+  applyDateQueryLinks();
+  if(!wrap || !a) return;
+  const picks = top5LivePicks();
+  if(!picks.length){
+    wrap.hidden = true;
+    wrap.setAttribute("aria-hidden", "true");
     return;
   }
-  const h2 = document.getElementById("heading-top5");
-  const intro = document.getElementById("top5-intro");
-  if(h2) h2.textContent = t("top5H2");
-  if(intro) intro.textContent = t("top5Intro");
-  list.innerHTML = rows.map((row, i) => {
-    const ev = row.ev, pick = row.pick;
-    const venue = (pick.venue && pick.venue[lang]) || ev.hood[lang] || "";
-    const when = eventWhenLine(ev);
-    const why = (pick.why && pick.why[lang]) || "";
-    return `<li>
-      <span class="top5-num" aria-hidden="true">${i+1}</span>
-      <div class="top5-body">
-        <a class="top5-name" href="#e-${ev.id}">${escapeHtml(eventName(ev, lang))}</a>
-        <p class="top5-meta">${escapeHtml(venue)} · ${escapeHtml(when)}</p>
-        <p class="top5-why">${escapeHtml(why)}</p>
-      </div>
-    </li>`;
-  }).join("");
-  list.querySelectorAll("a.top5-name").forEach(a => {
-    a.addEventListener("click", ev => {
-      const id = a.getAttribute("href").slice(3);
-      if(openTop5(id)) ev.preventDefault();
-    });
-  });
-  el.hidden = false;
-  el.removeAttribute("aria-hidden");
-}
-function openTop5(id){
-  setDay("all");
-  setRecur("all");
-  if(typeof setCat === "function") setCat("all");
-  renderThisWeek();
-  const card = document.querySelector(`.card[data-id="${id}"]`);
-  if(card){
-    flashCard(id);
-    return true;
-  }
-  return false;
+  const href = lang === "nl" ? "/nl/onmisbaar/" : "/unmissable/";
+  a.href = withDateQuery(href);
+  a.textContent = lang === "nl" ? "5 onmisbaar deze week →" : "5 unmissable this week →";
+  wrap.hidden = false;
+  wrap.removeAttribute("aria-hidden");
 }
 
 function renderThisWeek(){

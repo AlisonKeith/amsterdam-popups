@@ -4,6 +4,7 @@
 //   christmas/index.html   season-long Christmas page (EN);  nl/kerst/index.html  Dutch pair
 //   new-years-eve/index.html  season-long New Year's Eve page (EN);  nl/oud-en-nieuw/index.html  Dutch pair
 //   oliebollen/index.html  season-long oliebollen stands page (EN);  nl/oliebollen/index.html  Dutch pair
+//   unmissable/index.html  weekly '5 unmissable pop-ups' shortlist (EN);  nl/onmisbaar/index.html  Dutch pair
 //   <slug>/index.html      one plain page per category (this week's events in it, with Event JSON-LD)
 //   nl/index.html          the Dutch main page: a copy of index.html that starts in Dutch (Dutch text in the HTML,
 //                          lang="nl", NL canonical); same code, so the map, filters and expired-event hiding work as on /
@@ -1063,6 +1064,334 @@ writes.push(...buildOliebollenPages({
   SITE, GENERATED, TXT, browseNav, path
 }));
 
+// ---- 5 unmissable this week: /unmissable/ and /nl/onmisbaar/ ----
+const TOP5_ALT = {en:"/unmissable/", nl:"/nl/onmisbaar/"};
+const TOP5_COPY = {
+  en:{
+    title:"5 unmissable pop-ups this week in Amsterdam · Amsterdam Pop-ups",
+    desc:"Five unusual places and special one-off pop-ups in Amsterdam worth seeking out this week, with dates, venues, prices and organiser links.",
+    h1:"5 unmissable pop-ups this week",
+    h1Html:"5 unmissable <span class=\"nowrap\">pop-ups</span> this week",
+    intro:"Unusual places and special one-off pop-ups worth seeking out this week.",
+    empty:"There are no unmissable pop-up picks for this week. See <a href=\"/\">this week's guide</a> for everything that's on.",
+    where:"Where", when:"When", price:"Price",
+    details:() => "Details and tickets",
+    detailsSr:" (organiser's site)",
+    listing:"Full listing on this week's guide",
+    footer:"A weekly shortlist of unusual pop-ups and one-off events in Amsterdam.",
+    skip:"Skip to the list",
+    imageAlt:"Amsterdam Pop-ups — 5 unmissable pop-ups this week in Amsterdam"
+  },
+  nl:{
+    title:"5 onmisbare pop-ups deze week in Amsterdam · Amsterdam Pop-ups",
+    desc:"Vijf bijzondere plekken en eenmalige pop-ups in Amsterdam die je deze week niet wilt missen, met data, locaties, prijzen en links naar de organisator.",
+    h1:"5 onmisbare pop-ups deze week",
+    h1Html:"5 onmisbare <span class=\"nowrap\">pop-ups</span> deze week",
+    intro:"Bijzondere plekken en eenmalige pop-ups die je deze week niet wilt missen.",
+    empty:'Deze week geen onmisbare pop-ups in de selectie. Bekijk <a href="/nl/">de gids van deze week</a> voor alles wat er speelt.',
+    where:"Waar", when:"Wanneer", price:"Prijs",
+    details:() => "Details en tickets",
+    detailsSr:" (pagina van de organisator)",
+    listing:"Volledige vermelding in de gids van deze week",
+    footer:"Een wekelijkse selectie van bijzondere pop-ups en eenmalige events in Amsterdam.",
+    skip:"Naar de lijst",
+    imageAlt:"Amsterdam Pop-ups — 5 onmisbare pop-ups deze week in Amsterdam"
+  }
+};
+const TOP5_STYLE = `<style>
+.top5-page h1{font-family:"Archivo Expanded",sans-serif;font-weight:600;font-size:1.7rem;letter-spacing:-0.3px;line-height:1.2;margin:4px 0 10px}
+.top5-lede{font-size:1.05rem;line-height:1.5;color:var(--prose-text);margin:0 0 8px;max-width:42em}
+.top5-week{font-size:.95rem;color:var(--muted);margin:0 0 28px}
+.top5-week[hidden],.top5-empty[hidden],.top5-picks[hidden]{display:none}
+.top5-empty{margin:8px 0 24px;color:var(--prose-text);max-width:34em}
+.top5-picks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.top5-picks>li{border:0;padding:0}
+.top5-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 22px 20px}
+.top5-card-head{display:flex;gap:14px;align-items:flex-start;margin:0 0 14px}
+.top5-card-num{flex:none;font-family:"Archivo Expanded",sans-serif;font-weight:600;font-size:1.15rem;line-height:1.3;color:var(--red);min-width:1.25em}
+.top5-card h2{font-family:"Archivo Expanded",sans-serif;font-weight:600;font-size:1.2rem;line-height:1.3;margin:0}
+.top5-facts{margin:0 0 14px}
+.top5-facts p{display:grid;grid-template-columns:6.6em 1fr;gap:0 12px;margin:0 0 4px;font-size:.95rem;line-height:1.45;color:var(--prose-text)}
+.top5-facts p:last-child{margin-bottom:0}
+.top5-k{font-weight:600;color:var(--ink)}
+.top5-why{margin:0 0 16px;font-size:1.05rem;line-height:1.55;color:var(--ink);max-width:36em}
+.top5-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0}
+.top5-links a{font-weight:500;text-underline-offset:2px}
+@media (max-width:560px){
+  .top5-page h1{font-size:1.45rem}
+  .top5-card{padding:18px 16px 16px}
+  .top5-card h2{font-size:1.08rem}
+}
+</style>`;
+
+function readTop5ByWeek(){
+  const start = html.indexOf("const TOP5_BY_WEEK = {");
+  if(start < 0) throw new Error("const TOP5_BY_WEEK not found in index.html");
+  const end = html.indexOf("\n};", start);
+  if(end < 0) throw new Error("TOP5_BY_WEEK end not found");
+  return Function(`"use strict"; return ${html.slice(html.indexOf("{", start), end + 2)};`)();
+}
+const TOP5_BY_WEEK = readTop5ByWeek();
+
+function mondayOfISO(iso){
+  const [y,m,d] = iso.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  const back = (dt.getUTCDay() + 6) % 7;
+  const mon = new Date(Date.UTC(y, m - 1, d - back));
+  return mon.toISOString().slice(0, 10);
+}
+function top5TodayISO(){
+  return new Date().toLocaleDateString("en-CA", {timeZone:"Europe/Amsterdam"});
+}
+function top5WeekIdAtBuild(){
+  return (WEEKS.find(w => w.id === mondayOfISO(top5TodayISO())) || WEEKS[0]).id;
+}
+function top5StillOn(ev, today){
+  const days = ev.days || [];
+  if(!days.length) return false;
+  const last = days.reduce((a,b) => a > b ? a : b);
+  return last >= today;
+}
+function top5RowsFor(weekId, today){
+  const picks = TOP5_BY_WEEK[weekId] || [];
+  if(!picks.length) return [];
+  const rows = [];
+  for(const pick of picks){
+    const ev = EVENTS.find(e => e.id === pick.id);
+    if(!ev || ev.week !== weekId || !top5StillOn(ev, today)) return [];
+    rows.push({ev, pick});
+  }
+  return rows.length === picks.length ? rows : [];
+}
+function top5Payload(){
+  const weeks = {};
+  for(const weekId of Object.keys(TOP5_BY_WEEK)){
+    const picks = TOP5_BY_WEEK[weekId] || [];
+    weeks[weekId] = picks.map(pick => {
+      const ev = EVENTS.find(e => e.id === pick.id);
+      if(!ev) throw new Error(`TOP5 event "${pick.id}" is not in EVENTS`);
+      return {
+        id:ev.id, week:ev.week, name:ev.name, when:ev.when, time:ev.time || null,
+        price:ev.price, url:ev.url, days:ev.days || [], org:ev.org || null,
+        venue:pick.venue, why:pick.why
+      };
+    });
+  }
+  return {
+    weeks,
+    labels: Object.fromEntries(WEEKS.map(w => [w.id, w.label]))
+  };
+}
+function eventDisplayName(e, L){
+  return typeof e.name === "string" ? e.name : (e.name && e.name[L]) || "";
+}
+function top5WhenLine(ev, L){
+  const w = ev.when[L];
+  const tm = ev.time && ev.time[L];
+  if(!tm || tm === w) return w;
+  return w + " · " + tm;
+}
+function top5PriceText(ev, L){
+  if(ev.price === null) return TXT[L].free;
+  return (ev.price && ev.price[L]) || "";
+}
+function top5CardHtml(row, i, L){
+  const C = TOP5_COPY[L];
+  const ev = row.ev, pick = row.pick;
+  const name = eventDisplayName(ev, L);
+  const home = (L === "nl" ? "/nl/" : "/") + "#e-" + ev.id;
+  const org = ev.url
+    ? `<a href="${esc(ev.url)}" rel="noopener">${esc(C.details(name))}<span class="sr-only">${esc(C.detailsSr)}</span></a>`
+    : "";
+  return `    <li>
+      <article class="top5-card">
+        <div class="top5-card-head">
+          <span class="top5-card-num" aria-hidden="true">${i + 1}</span>
+          <h2>${esc(name)}</h2>
+        </div>
+        <div class="top5-facts">
+          <p><span class="top5-k">${esc(C.where)}</span> ${esc(pick.venue[L])}</p>
+          <p><span class="top5-k">${esc(C.when)}</span> ${esc(top5WhenLine(ev, L))}</p>
+          <p><span class="top5-k">${esc(C.price)}</span> ${esc(top5PriceText(ev, L))}</p>
+        </div>
+        <p class="top5-why">${esc(pick.why[L])}</p>
+        <p class="top5-links">${org}<a href="${esc(home)}">${esc(C.listing)}</a></p>
+      </article>
+    </li>`;
+}
+
+const TOP5_PAGE_JS = `function previewDateISO(){
+  try {
+    var q = new URLSearchParams(location.search).get("date");
+    if(q && /^\\d{4}-\\d{2}-\\d{2}$/.test(q)) return q;
+  } catch(e){}
+  return null;
+}
+function todayISO(){
+  return previewDateISO() || new Date().toLocaleDateString("en-CA", {timeZone:"Europe/Amsterdam"});
+}
+function mondayOf(iso){
+  var p = iso.split("-").map(Number);
+  var dt = new Date(Date.UTC(p[0], p[1] - 1, p[2]));
+  var back = (dt.getUTCDay() + 6) % 7;
+  return new Date(Date.UTC(p[0], p[1] - 1, p[2] - back)).toISOString().slice(0, 10);
+}
+function dateQuery(){
+  var d = previewDateISO();
+  return d ? "?date=" + encodeURIComponent(d) : "";
+}
+function withDateQuery(path){
+  var q = dateQuery();
+  if(!q) return path;
+  var hash = path.indexOf("#");
+  if(hash < 0) return path + q;
+  return path.slice(0, hash) + q + path.slice(hash);
+}
+function stillOn(ev, today){
+  var days = ev.days || [], i, last = null;
+  for(i = 0; i < days.length; i++) if(!last || days[i] > last) last = days[i];
+  return last && last >= today;
+}
+function evName(ev, L){
+  return typeof ev.name === "string" ? ev.name : (ev.name && ev.name[L]) || "";
+}
+function whenLine(ev, L){
+  var w = ev.when[L], tm = ev.time && ev.time[L];
+  if(!tm || tm === w) return w;
+  return w + " · " + tm;
+}
+function priceText(ev, L, free){
+  if(ev.price === null) return free;
+  return (ev.price && ev.price[L]) || "";
+}
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+  });
+}
+function applyDateQueryLinks(){
+  var q = dateQuery();
+  document.querySelectorAll(".lang a").forEach(function(a){
+    try {
+      var u = new URL(a.getAttribute("href"), location.origin);
+      a.setAttribute("href", u.pathname + q);
+    } catch(e){}
+  });
+}
+function renderTop5Page(DATA, L, COPY){
+  applyDateQueryLinks();
+  var today = todayISO();
+  var weekId = mondayOf(today);
+  var raw = DATA.weeks[weekId] || [];
+  var rows = [];
+  var i, ev, ok = raw.length > 0;
+  for(i = 0; i < raw.length; i++){
+    ev = raw[i];
+    if(!stillOn(ev, today)) { ok = false; break; }
+    rows.push(ev);
+  }
+  var weekEl = document.getElementById("top5-week");
+  var emptyEl = document.getElementById("top5-empty");
+  var listEl = document.getElementById("top5-picks");
+  if(!ok){
+    if(weekEl){ weekEl.textContent = ""; weekEl.hidden = true; }
+    if(emptyEl) emptyEl.hidden = false;
+    if(listEl){ listEl.innerHTML = ""; listEl.hidden = true; }
+    return;
+  }
+  if(weekEl){
+    var label = (DATA.labels[weekId] && DATA.labels[weekId][L]) || "";
+    weekEl.textContent = label;
+    weekEl.hidden = !label;
+  }
+  if(emptyEl) emptyEl.hidden = true;
+  if(listEl){
+    listEl.innerHTML = rows.map(function(ev, i){
+      var name = evName(ev, L);
+      var home = withDateQuery(L === "nl" ? "/nl/" : "/") + "#e-" + ev.id;
+      var org = ev.url
+        ? '<a href="' + esc(ev.url) + '" rel="noopener">' + esc(COPY.details(name)) + '<span class="sr-only">' + esc(COPY.detailsSr) + "</span></a>"
+        : "";
+      var price = priceText(ev, L, COPY.free);
+      return '<li><article class="top5-card"><div class="top5-card-head">' +
+        '<span class="top5-card-num" aria-hidden="true">' + (i + 1) + "</span>" +
+        "<h2>" + esc(name) + "</h2></div>" +
+        '<div class="top5-facts">' +
+          "<p><span class=\\"top5-k\\">" + esc(COPY.where) + "</span> " + esc(ev.venue[L]) + "</p>" +
+          "<p><span class=\\"top5-k\\">" + esc(COPY.when) + "</span> " + esc(whenLine(ev, L)) + "</p>" +
+          "<p><span class=\\"top5-k\\">" + esc(COPY.price) + "</span> " + esc(price) + "</p>" +
+        "</div>" +
+        '<p class="top5-why">' + esc(ev.why[L]) + "</p>" +
+        '<p class="top5-links">' + org + '<a href="' + esc(home) + '">' + esc(COPY.listing) + "</a></p>" +
+        "</article></li>";
+    }).join("");
+    listEl.hidden = false;
+  }
+}
+`;
+
+function unmissablePage(L){
+  const C = TOP5_COPY[L], T = TXT[L], url = TOP5_ALT[L];
+  const today = top5TodayISO();
+  const weekId = top5WeekIdAtBuild();
+  const rows = top5RowsFor(weekId, today);
+  const weekObj = WEEKS.find(w => w.id === weekId);
+  const weekLabel = weekObj ? weekObj.label[L] : "";
+  const events = rows.map(r => r.ev);
+  const copyJson = JSON.stringify({
+    where:C.where, when:C.when, price:C.price, listing:C.listing,
+    detailsSr:C.detailsSr, free:T.free
+  });
+  // details() is a function — pass a small factory in JS instead of JSON
+  const cards = rows.map((row, i) => top5CardHtml(row, i, L)).join("\n");
+  return `<!DOCTYPE html>
+<html lang="${L}">
+<head>
+${GENERATED}
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<title>${esc(C.title)}</title>
+<meta name="description" content="${esc(C.desc)}" />
+<link rel="canonical" href="${SITE}${url}" />
+${hreflang(TOP5_ALT)}
+${socialMeta({L, title:C.title, desc:C.desc, url, imageAlt:C.imageAlt})}
+${GA_HEAD}${STYLE}${TOP5_STYLE}
+${events.length ? jsonLd(events, L) : ""}</head>
+<body class="top5-page">
+${siteChrome(L, {alt:TOP5_ALT, skipHref:"#unmissable", skipText:C.skip})}
+<main id="unmissable">
+<div class="wrap">
+  <h1>${C.h1Html}</h1>
+  <p class="top5-lede">${esc(C.intro)}</p>
+  <p class="top5-week" id="top5-week"${rows.length && weekLabel ? "" : " hidden"}>${rows.length ? esc(weekLabel) : ""}</p>
+  <p class="top5-empty" id="top5-empty"${rows.length ? " hidden" : ""}>${C.empty}</p>
+  <ol class="top5-picks" id="top5-picks"${rows.length ? "" : " hidden"}>
+${cards}
+  </ol>
+</div>
+</main>
+<footer>
+<div class="wrap">
+${browseNav(L)}  <p>${esc(C.footer)} <a href="${L === "nl" ? "/nl/" : "/"}">${T.back}</a> · <a href="${L === "nl" ? "/nl/deze-week.html" : "/this-week.html"}">${T.allWeek}</a> · <a href="${ABOUT_ALT[L]}">${T.about}</a> · <a href="/privacy.html">${T.privacy}</a></p>
+</div>
+</footer>
+${consentBlock(L)}
+<script>
+const TOP5_DATA = ${JSON.stringify(top5Payload())};
+const TOP5_LANG = ${JSON.stringify(L)};
+const TOP5_UI = Object.assign(${copyJson}, {
+  details: function(){ return ${JSON.stringify(L === "nl" ? "Details en tickets" : "Details and tickets")}; }
+});
+${TOP5_PAGE_JS}
+renderTop5Page(TOP5_DATA, TOP5_LANG, TOP5_UI);
+</script>
+</body>
+</html>
+`;
+}
+writes.push([path.join("unmissable", "index.html"), unmissablePage("en")], [path.join("nl", "onmisbaar", "index.html"), unmissablePage("nl")]);
+
 
 // ---- About pages: /about/ and /nl/over/ (text in the HTML; the first paragraph is I18N.aboutBody from index.html) ----
 const ABOUT = {
@@ -1292,6 +1621,7 @@ The guide is edited by hand and updated every week (Monday to Sunday). Each list
 - [Christmas pop-ups and events in Amsterdam](${SITE}/christmas/): season-long list of short-run Christmas markets, winter terraces, workshops and light-festival walks (Dutch: [Kerst pop-ups en evenementen in Amsterdam](${SITE}/nl/kerst/))
 - [New Year's Eve pop-ups and events in Amsterdam](${SITE}/new-years-eve/): New Year's Eve and New Year's Day pop-ups, one-off parties, club nights, special dinners and free fireworks shows (Dutch: [Oud en nieuw pop-ups en evenementen in Amsterdam](${SITE}/nl/oud-en-nieuw/))
 - [Oliebollen stands in Amsterdam](${SITE}/oliebollen/): seasonal oliebollen stands for winter 2026, with a map, hours, prices and source links (Dutch: [Oliebollenkramen in Amsterdam](${SITE}/nl/oliebollen/))
+- [5 unmissable pop-ups this week](${SITE}/unmissable/): a short weekly list of unusual places and special one-off pop-ups (Dutch: [5 onmisbare pop-ups deze week](${SITE}/nl/onmisbaar/))
 
 ## This week by category
 
@@ -1330,6 +1660,8 @@ ${[
   urlEntry("/nl/oud-en-nieuw/", lastmod, "weekly", "0.8", NYE_ALT),
   urlEntry("/oliebollen/", lastmod, "weekly", "0.8", OLIEBOLLEN_ALT),
   urlEntry("/nl/oliebollen/", lastmod, "weekly", "0.8", OLIEBOLLEN_ALT),
+  urlEntry("/unmissable/", lastmod, "weekly", "0.8", TOP5_ALT),
+  urlEntry("/nl/onmisbaar/", lastmod, "weekly", "0.8", TOP5_ALT),
   urlEntry("/about/", lastmod, "monthly", "0.5", ABOUT_ALT),
   urlEntry("/nl/over/", lastmod, "monthly", "0.5", ABOUT_ALT),
   ...live.flatMap(c => { const alt = {en:catPath(c.id, "en"), nl:catPath(c.id, "nl")};
@@ -1394,4 +1726,4 @@ ${CONSENT_CSS}
 }
 updatePrivacyConsent();
 
-console.log(`this-week.html: ${list.length} events (${week.label.en}); ${pageCats.length} category pages (${live.length} with events, ${pageCats.length - live.length} empty/noindex); christmas: ${xmasList.length} events; nye: ${nyeList.length} events; llms.txt: ${CATEGORIES.length} categories; nl/index.html; sitemap: ${2 * live.length + 12} URLs, lastmod ${lastmod}`);
+console.log(`this-week.html: ${list.length} events (${week.label.en}); ${pageCats.length} category pages (${live.length} with events, ${pageCats.length - live.length} empty/noindex); christmas: ${xmasList.length} events; nye: ${nyeList.length} events; llms.txt: ${CATEGORIES.length} categories; nl/index.html; sitemap: ${2 * live.length + 14} URLs, lastmod ${lastmod}`);
