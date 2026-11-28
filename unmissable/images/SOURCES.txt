@@ -1,0 +1,49 @@
+Image sources and licences for /unmissable/ and /nl/onmisbaar/
+All files below were resized to about 1200px wide (plus an 800px srcset version) as WebP.
+Credits are shown on the cards. Derivative WebP/JPEG files of CC BY / CC BY-SA works are
+offered under the same licence as the source.
+
+1. light-festival-1200.webp, light-festival-800.webp, og-unmissable.jpg
+   Event: Amsterdam Light Festival (a previous edition; not Edition 15)
+   Source file: Boat entering "Solstice" by Studio Vertigo 2024-11-29.jpg
+   Source URL: https://commons.wikimedia.org/wiki/File:Boat_entering_%22Solstice%22_by_Studio_Vertigo_2024-11-29.jpg
+   Author: Andy Li
+   Licence: Creative Commons Zero, Public Domain Dedication (CC0 1.0)
+   Licence URL: https://creativecommons.org/publicdomain/zero/1.0/
+   Terms wording: "Creative Commons Zero, Public Domain Dedication"
+   Credit: Photo: Andy Li · CC0, Wikimedia Commons
+   Note: Official Edition 15 press images are only available via press@amsterdamlightfestival.com
+   and were not used.
+
+2. de-bazel-1200.webp, de-bazel-800.webp
+   Event: Stadsarchief drawing workshop, De Bazel
+   Source file: Stadsarchief Amsterdam - De Bazel, ingang.jpg
+   Source URL: https://commons.wikimedia.org/wiki/File:Stadsarchief_Amsterdam_-_De_Bazel,_ingang.jpg
+   Author: Davidh820
+   Licence: Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)
+   Licence URL: https://creativecommons.org/licenses/by-sa/4.0/
+   Terms wording: "Creative Commons Attribution-Share Alike 4.0"
+   Credit: Photo: Davidh820 · CC BY-SA 4.0, Wikimedia Commons
+   Note: Official Stadsarchief press ZIPs are offered at https://www.amsterdam.nl/stadsarchief/pers/
+   but were not downloaded here; this Commons file has an explicit reuse licence.
+
+3. sea-palace-1200.webp, sea-palace-800.webp
+   Event: Pilates Above the Water at Sea Palace
+   Source file: Restaurant Sea Palace, Amsterdam 01.jpg
+   Source URL: https://commons.wikimedia.org/wiki/File:Restaurant_Sea_Palace,_Amsterdam_01.jpg
+   Author: Ibex73
+   Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)
+   Licence URL: https://creativecommons.org/licenses/by/4.0/
+   Terms wording: "Creative Commons Attribution 4.0"
+   Credit: Photo: Ibex73 · CC BY 4.0, Wikimedia Commons
+
+Not illustrated (no clearly licensed press or reuse-permitted image found;
+do not scrape organiser or Instagram photos):
+   - Tulip Atelier. Permission contact: info@tulipstore.eu
+     (public contact on tulipatelieramsterdam.com/business/ and tulipstore.eu)
+   - The Creative Lab Holiday Gift Shop. Permission contact: info@thecreativelab-ams.com
+     (public contact on https://thecreativelab.shop/contact/)
+     De Hallen also offers a press kit for venue photos
+     (https://drive.google.com/drive/folders/1j_VgtSsqkZPKDD090puFFxi3fx9K_cUo?usp=sharing)
+     and other images via info@dehallen-amsterdam.nl; not used, as the organiser is
+     The Creative Lab rather than De Hallen, and the kit terms were not inspected here.

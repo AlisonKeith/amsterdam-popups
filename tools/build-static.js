@@ -402,23 +402,26 @@ const OG_ALT = {
   en: "Amsterdam Pop-ups — Amsterdam's pop-up restaurants, shops, one-off events and shows",
   nl: "Amsterdam Pop-ups — Amsterdamse pop-up restaurants, winkels, eenmalige events en voorstellingen"
 };
-function socialMeta({L, title, desc, url, imageAlt}){
+function socialMeta({L, title, desc, url, imageAlt, image, imageWidth, imageHeight}){
   const locale = L === "nl" ? "nl_NL" : "en_GB";
   const locAlt = L === "nl" ? "en_GB" : "nl_NL";
+  const img = image || OG_IMAGE;
+  const w = imageWidth || 1200;
+  const h = imageHeight || 630;
   return `<meta property="og:type" content="website" />
 <meta property="og:url" content="${SITE}${url}" />
 <meta property="og:title" content="${esc(title)}" />
 <meta property="og:description" content="${esc(desc)}" />
 <meta property="og:locale" content="${locale}" />
 <meta property="og:locale:alternate" content="${locAlt}" />
-<meta property="og:image" content="${OG_IMAGE}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image" content="${img}" />
+<meta property="og:image:width" content="${w}" />
+<meta property="og:image:height" content="${h}" />
 <meta property="og:image:alt" content="${esc(imageAlt || OG_ALT[L])}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${esc(title)}" />
 <meta name="twitter:description" content="${esc(desc)}" />
-<meta name="twitter:image" content="${OG_IMAGE}" />`;
+<meta name="twitter:image" content="${img}" />`;
 }
 
 // Progressive enhancement for plain list pages: with JS, hide events whose last date has
@@ -1117,6 +1120,12 @@ const TOP5_STYLE = `<style>
 .top5-why{margin:0 0 16px;font-size:1.05rem;line-height:1.55;color:var(--ink);max-width:36em}
 .top5-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:0}
 .top5-links a{font-weight:500;text-underline-offset:2px}
+.top5-fig{margin:0 0 16px}
+.top5-fig img{display:block;width:100%;height:auto;border-radius:10px;background:var(--line)}
+.top5-credit{margin:8px 0 0;font-size:.75rem;line-height:1.4;color:var(--muted)}
+.top5-credit a{color:var(--muted);font-weight:500;text-underline-offset:2px}
+.top5-social{display:flex;flex-wrap:wrap;gap:8px 20px;margin:10px 0 0;font-size:.95rem}
+.top5-social a{font-weight:500;text-underline-offset:2px}
 @media (max-width:560px){
   .top5-page h1{font-size:1.45rem}
   .top5-card{padding:18px 16px 16px}
@@ -1132,6 +1141,107 @@ function readTop5ByWeek(){
   return Function(`"use strict"; return ${html.slice(html.indexOf("{", start), end + 2)};`)();
 }
 const TOP5_BY_WEEK = readTop5ByWeek();
+
+const TOP5_OG = {
+  image: SITE + "/unmissable/images/og-unmissable.jpg",
+  width: 1200,
+  height: 630,
+  alt: {
+    en: "A canal boat passing through rainbow light arches under a bridge at a previous Amsterdam Light Festival",
+    nl: "Een rondvaartboot vaart door regenboogkleurige lichtbogen onder een brug tijdens een eerdere editie van Amsterdam Light Festival"
+  }
+};
+
+// Licensed images and official Instagram/TikTok accounts for the unmissable cards.
+// Images: only Commons files with an explicit reuse licence, or official press-kit images.
+// Socials: only accounts linked from the organiser's own website (or clearly official).
+const TOP5_MEDIA = {
+  "amsterdam-light-festival-15-1130": {
+    image: {
+      src: "/unmissable/images/light-festival-1200.webp",
+      srcset: "/unmissable/images/light-festival-800.webp 800w, /unmissable/images/light-festival-1200.webp 1200w",
+      sizes: "(max-width: 720px) calc(100vw - 36px), 684px",
+      width: 1200, height: 800,
+      alt: {
+        en: "A canal boat passing under a stone bridge through rainbow light arches at a previous Amsterdam Light Festival",
+        nl: "Een rondvaartboot vaart onder een stenen brug door regenboogkleurige lichtbogen tijdens een eerdere editie van Amsterdam Light Festival"
+      },
+      credit: {
+        en: "Photo: Andy Li · CC0, Wikimedia Commons",
+        nl: "Foto: Andy Li · CC0, Wikimedia Commons"
+      },
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Boat_entering_%22Solstice%22_by_Studio_Vertigo_2024-11-29.jpg"
+    },
+    instagram: {handle: "amsterdamlightfestival", url: "https://www.instagram.com/amsterdamlightfestival/"}
+  },
+  "tulip-atelier-popup-1130": {
+    instagram: {handle: "tulipatelieramsterdam", url: "https://www.instagram.com/tulipatelieramsterdam/"},
+    tiktok: {handle: "tulipatelieramsterdam", url: "https://www.tiktok.com/@tulipatelieramsterdam"}
+  },
+  "dehallen-holiday-gift-shop-1130": {
+    instagram: {handle: "thecreativelab.ams", url: "https://www.instagram.com/thecreativelab.ams/"}
+  },
+  "stadsarchief-tekenworkshop-stad-aan-het-werk-1206": {
+    image: {
+      src: "/unmissable/images/de-bazel-1200.webp",
+      srcset: "/unmissable/images/de-bazel-800.webp 800w, /unmissable/images/de-bazel-1200.webp 1200w",
+      sizes: "(max-width: 720px) calc(100vw - 36px), 684px",
+      width: 1200, height: 800,
+      alt: {
+        en: "Tiled entrance hall of De Bazel, the Amsterdam City Archives, with a red sign reading Stadsarchief Amsterdam City Archives",
+        nl: "Betegelde entreehal van De Bazel, het Stadsarchief Amsterdam, met een rood bord Stadsarchief Amsterdam City Archives"
+      },
+      credit: {
+        en: "Photo: Davidh820 · CC BY-SA 4.0, Wikimedia Commons",
+        nl: "Foto: Davidh820 · CC BY-SA 4.0, Wikimedia Commons"
+      },
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Stadsarchief_Amsterdam_-_De_Bazel,_ingang.jpg"
+    }
+  },
+  "sea-palace-pilates-1206": {
+    image: {
+      src: "/unmissable/images/sea-palace-1200.webp",
+      srcset: "/unmissable/images/sea-palace-800.webp 800w, /unmissable/images/sea-palace-1200.webp 1200w",
+      sizes: "(max-width: 720px) calc(100vw - 36px), 684px",
+      width: 1200, height: 800,
+      alt: {
+        en: "The floating Sea Palace restaurant on the Oosterdok in Amsterdam, a three-storey building with a green tiled roof",
+        nl: "Het drijvende restaurant Sea Palace op het Oosterdok in Amsterdam, een gebouw van drie verdiepingen met een groen pannendak"
+      },
+      credit: {
+        en: "Photo: Ibex73 · CC BY 4.0, Wikimedia Commons",
+        nl: "Foto: Ibex73 · CC BY 4.0, Wikimedia Commons"
+      },
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Restaurant_Sea_Palace,_Amsterdam_01.jpg"
+    },
+    instagram: {handle: "seapalace", url: "https://www.instagram.com/seapalace/"}
+  }
+};
+
+function top5MediaOf(id){
+  return TOP5_MEDIA[id] || {};
+}
+function top5FigureHtml(media, L, eager){
+  const im = media && media.image;
+  if(!im) return "";
+  const load = eager ? "" : ' loading="lazy"';
+  const cap = im.creditUrl
+    ? `<a href="${esc(im.creditUrl)}" rel="noopener" target="_blank">${esc(im.credit[L])}</a>`
+    : esc(im.credit[L]);
+  return `<figure class="top5-fig"><img src="${esc(im.src)}" srcset="${esc(im.srcset)}" sizes="${esc(im.sizes)}" width="${im.width}" height="${im.height}" alt="${esc(im.alt[L])}"${load} /><figcaption class="top5-credit">${cap}</figcaption></figure>`;
+}
+function top5SocialHtml(media){
+  if(!media) return "";
+  const links = [];
+  if(media.instagram){
+    links.push(`<a href="${esc(media.instagram.url)}" rel="noopener" target="_blank">Instagram: @${esc(media.instagram.handle)}</a>`);
+  }
+  if(media.tiktok){
+    links.push(`<a href="${esc(media.tiktok.url)}" rel="noopener" target="_blank">TikTok: @${esc(media.tiktok.handle)}</a>`);
+  }
+  if(!links.length) return "";
+  return `<p class="top5-social">${links.join("")}</p>`;
+}
 
 function mondayOfISO(iso){
   const [y,m,d] = iso.split("-").map(Number);
@@ -1182,6 +1292,14 @@ function top5ItemList(rows, L){
       ev.description = row.pick.why[L];
       ev.url = row.ev.url;
       if(ev.organizer && isBannedOrganizer(ev.organizer.name)) delete ev.organizer;
+      const media = top5MediaOf(row.ev.id);
+      if(media.image) ev.image = [SITE + media.image.src];
+      if(ev.organizer){
+        const sameAs = [];
+        if(media.instagram) sameAs.push(media.instagram.url);
+        if(media.tiktok) sameAs.push(media.tiktok.url);
+        if(sameAs.length) ev.organizer.sameAs = sameAs;
+      }
       return {"@type":"ListItem","position":i + 1,"item":ev};
     })
   };
@@ -1209,10 +1327,14 @@ function top5Payload(L){
     weeks[weekId] = picks.map(pick => {
       const ev = EVENTS.find(e => e.id === pick.id);
       if(!ev) throw new Error(`TOP5 event "${pick.id}" is not in EVENTS`);
+      const media = top5MediaOf(ev.id);
       return {
         id:ev.id, week:ev.week, name:ev.name, when:ev.when, time:ev.time || null,
         price:ev.price, url:ev.url, days:ev.days || [], org:ev.org || null,
-        venue:pick.venue, why:pick.why
+        venue:pick.venue, why:pick.why,
+        image:media.image || null,
+        instagram:media.instagram || null,
+        tiktok:media.tiktok || null
       };
     });
   }
@@ -1250,8 +1372,10 @@ function top5CardHtml(row, i, L){
   const org = ev.url
     ? `<a href="${esc(ev.url)}" rel="noopener">${esc(C.details(name))}<span class="sr-only">${esc(C.detailsSr)}</span></a>`
     : "";
+  const media = top5MediaOf(ev.id);
   return `    <li>
       <article class="top5-card">
+        ${top5FigureHtml(media, L, i === 0)}
         <div class="top5-card-head">
           <span class="top5-card-num" aria-hidden="true">${i + 1}</span>
           <h2>${esc(name)}</h2>
@@ -1263,6 +1387,7 @@ function top5CardHtml(row, i, L){
         </div>
         <p class="top5-why">${esc(pick.why[L])}</p>
         <p class="top5-links">${org}<a href="${esc(home)}">${esc(C.listing)}</a></p>
+        ${top5SocialHtml(media)}
       </article>
     </li>`;
 }
@@ -1376,7 +1501,20 @@ function renderTop5Page(DATA, L, COPY){
         ? '<a href="' + esc(ev.url) + '" rel="noopener">' + esc(COPY.details(name)) + '<span class="sr-only">' + esc(COPY.detailsSr) + "</span></a>"
         : "";
       var price = priceText(ev, L, COPY.free);
-      return '<li><article class="top5-card"><div class="top5-card-head">' +
+      var fig = "";
+      if(ev.image){
+        var cap = ev.image.creditUrl
+          ? '<a href="' + esc(ev.image.creditUrl) + '" rel="noopener" target="_blank">' + esc(ev.image.credit[L]) + "</a>"
+          : esc(ev.image.credit[L]);
+        var load = i === 0 ? "" : ' loading="lazy"';
+        fig = '<figure class="top5-fig"><img src="' + esc(ev.image.src) + '" srcset="' + esc(ev.image.srcset) + '" sizes="' + esc(ev.image.sizes) + '" width="' + ev.image.width + '" height="' + ev.image.height + '" alt="' + esc(ev.image.alt[L]) + '"' + load + ' /><figcaption class="top5-credit">' + cap + "</figcaption></figure>";
+      }
+      var social = "";
+      var socialLinks = [];
+      if(ev.instagram) socialLinks.push('<a href="' + esc(ev.instagram.url) + '" rel="noopener" target="_blank">Instagram: @' + esc(ev.instagram.handle) + "</a>");
+      if(ev.tiktok) socialLinks.push('<a href="' + esc(ev.tiktok.url) + '" rel="noopener" target="_blank">TikTok: @' + esc(ev.tiktok.handle) + "</a>");
+      if(socialLinks.length) social = '<p class="top5-social">' + socialLinks.join("") + "</p>";
+      return '<li><article class="top5-card">' + fig + '<div class="top5-card-head">' +
         '<span class="top5-card-num" aria-hidden="true">' + (i + 1) + "</span>" +
         "<h2>" + esc(name) + "</h2></div>" +
         '<div class="top5-facts">' +
@@ -1386,6 +1524,7 @@ function renderTop5Page(DATA, L, COPY){
         "</div>" +
         '<p class="top5-why">' + esc(ev.why[L]) + "</p>" +
         '<p class="top5-links">' + org + '<a href="' + esc(home) + '">' + esc(COPY.listing) + "</a></p>" +
+        social +
         "</article></li>";
     }).join("");
     listEl.hidden = false;
@@ -1419,7 +1558,7 @@ ${GENERATED}
 <meta name="description" content="${esc(C.desc)}" />
 <link rel="canonical" href="${SITE}${url}" />
 ${hreflang(TOP5_ALT)}
-${socialMeta({L, title:C.title, desc:C.desc, url, imageAlt:C.imageAlt})}
+${socialMeta({L, title:C.title, desc:C.desc, url, imageAlt:TOP5_OG.alt[L], image:TOP5_OG.image, imageWidth:TOP5_OG.width, imageHeight:TOP5_OG.height})}
 ${GA_HEAD}${STYLE}${TOP5_STYLE}
 ${top5ItemListScript(rows, L)}</head>
 <body class="top5-page">
