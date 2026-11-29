@@ -185,7 +185,7 @@ Notes on the list vs the organiser pages:
 
 - Hoofdstadkoor Christmas concert. Dominicuskerk, Spuistraat 12. Sun 13 Dec 2026 15:30-17:30. EUR 32 / 29 early bird / 16 under-19. https://www.ticketkantoor.nl/shop/Hoofdstadkoor . Edition 7-13 Dec. Alison yes 21 Nov (carols in a church, approved). Re-verify the ticket page before publishing.
 
-- De Thomas lunch concert: Paulina Łaszczuk (classical guitar; Bach, Regondi, Brotons, Ponce, Jappelli). De Thomas, Prinses Irenestraat 36. Tue 1 Dec 2026 12:30-13:00, doors 12:15. Free, walk in. https://dethomas.nl/activiteiten/lunchconcert-0112/ (verified 21 Nov). Edition 30 Nov-6 Dec. Alison yes 21 Nov. Fortnightly series; other dates need her yes per event.
+- Lunch concerts at De Thomas: staged on update-2026-11-30 as a regular series (id de-thomas-lunchconcert-1201), series name and series URL https://dethomas.nl/lunchconcert/, this week Tue 1 Dec only, 12:30–13:00 (doors 12:15), free walk-in. 15 Dec banked for 14–20 Dec.
 
 - Holiday on Ice: Cinema of Dreams. RAI Theater (Europaplein 24). 23-27 Dec 2026, 8 shows (23 Dec 15:00 with Emma Kok and 19:30; 24 and 25 Dec 14:00; 26 and 27 Dec 12:30 and 16:00). From EUR 34.95. https://www.rai.nl/agenda/holiday-on-ice-cinema-of-dreams-2026 (verified 21 Nov). For the 21-27 Dec edition and the Christmas page. Alison yes 21 Nov.
 
@@ -266,6 +266,7 @@ Later-week finds (verified on the organiser page unless stated):
 - Saturday Riso Pop-ins at Riso Pop, Maasstraat 182, Sat 12 Dec 2026, 15:00–18:00, €25 (optional third colour +€2). https://www.risopop.com/workshops/riso-pop-in-nf6fd . For 7–13 Dec; 5 Dec is this week (staged as regular riso-pop-ins-1205). Recheck booking (max 6). Time on the page header/JSON-LD is 15:00–18:00; a sidebar still says 3–5pm.
 - Free pop-up give-away shop, Jonge Makers, Jan van Galenstraat 404 (West), Sat 19 + Sun 20 Dec 10:00–16:00; items collected Fri 18 Dec. Seen on amsterdam.nl news (24 Nov) and activiteiten.amsterdam.nl; organiser page not yet read. For 14–20 Dec.
 - Saturday Riso Pop-ins at Riso Pop, Maasstraat 182, Sat 19 Dec 2026, 15:00–18:00, €25 (optional third colour +€2). https://www.risopop.com/workshops/riso-pop-in-nf6fd-8s5ab . For 14–20 Dec; 5 Dec is this week (staged as regular riso-pop-ins-1205). Recheck booking (max 6). Time on the page header/JSON-LD is 15:00–18:00; a sidebar still says 3–5pm.
+- Lunch concerts at De Thomas, Prinses Irenestraat 36, Tue 15 Dec 2026, 12:30–13:00 (doors 12:15), free walk-in. Trio I Tre Canneti (oboe, clarinet, bassoon). https://dethomas.nl/activiteiten/lunchconcert-1512/ . For 14–20 Dec; the series regular is staged this week for 1 Dec (id de-thomas-lunchconcert-1201).
 - HUMANOID fashion pop-up, Lindengracht 19, 17–20 Dec 2026 (brand newsletter only, 12 Nov; times not given). Lead, needs organiser page. For 14–20 Dec.
 - Saturday Riso Pop-ins at Riso Pop, Maasstraat 182: staged on update-2026-11-30 as a regular (id riso-pop-ins-1205) for Sat 5 Dec only, 15:00–18:00, €25 (optional third colour +€2). https://www.risopop.com/workshops/riso-pop-in . Not Christmas; the separate €65 ornaments workshop on the same morning is not on this card. 12 and 19 Dec banked for 7–13 and 14–20 Dec.
 - W139 Fantastical Cataloguing Workshop #3, Fri 22 Jan 2027 18:00–21:00, €7/€5. https://w139.nl/event/fantastical-cataloguing-workshop-with-dark-and-stormy-3/
