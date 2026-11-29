@@ -119,6 +119,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | BounceSpace | Oud-West | https://bouncespace.co/ | — | archive | — |
 | Breugem Meeting Point | Westpoort | https://www.breugemmeetingpoint.nl/agenda | — | archive | — |
 | Brouwerij Troost (De Pijp) | De Pijp | https://www.brouwerijtroost.nl/ | — | archive | Agenda is on the homepage (De Pijp and Westergas). |
+| Bunk Amsterdam | Noord (Hagedoornplein 2) | https://wearebunk.com/amsterdam/culture/ | @wearebunk | approved by Alison 29 Nov 2026 | former Sint-Ritakerk, Hagedoornplein 2, Noord; Amsterdam page only (skip Utrecht, hotel deals, restaurant menus, city tips). |
 | Buurthuis De Archipel | Indische Buurt, Oost | https://civicamsterdam.nl/ | — | archive, git history | — |
 | Café De Knoop | Jordaan, Centrum | https://www.cafedeknoop.com/ | — | archive | — |
 | Capital C | Weesperbuurt, Centrum | https://capitalc.amsterdam/ | — | archive | — |
