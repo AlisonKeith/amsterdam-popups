@@ -214,6 +214,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Perdu | Centrum | https://perdu.nl/ | — | archive | — |
 | Plein Theater | Oost | https://plein-theater.nl/ | — | archive | — |
 | Pllek | NDSM, Noord | https://pllek.nl/ | — | archive | — |
+| Podium Belcampo | Oud-West (De Hallen, Hannie Dankbaarpassage 10) | https://www.belcampo.amsterdam/podium | @podiumbelcampo | approved by Alison 29 Nov 2026 | agenda also https://www.belcampo.amsterdam/agenda; performances, workshops and neighbourhood talks in Café Belcampo / OBA De Hallen. Skip Studio De Loft weekly classes. |
 | Posthoornkerk (Stadsherstel) | Haarlemmerbuurt, Centrum | https://stadsherstel.nl/culturele-activiteiten/cultuuragenda/ | — | archive | — |
 | QRU | Oost | https://qru.amsterdam/ | — | archive | — |
 | QueerHub Nieuw-West (Pink Nieuw-West) | Nieuw-West | https://www.pinknieuwwest.org/ | — | archive | — |
