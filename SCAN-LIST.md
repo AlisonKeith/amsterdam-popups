@@ -225,6 +225,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Rhone Events & Congrescentrum | Various | https://rhone.nl/ | — | archive | — |
 | Rijksakademie | Oost | https://rijksakademie.nl/ | — | archive | — |
 | Rijksmuseum | Museumplein, Zuid | https://www.rijksmuseum.nl/nl/zien-en-doen | — | archive | — |
+| Riso Pop | Rivierenbuurt (Maasstraat 182) | https://www.risopop.com/workshops | @riso_pop | approved by Alison 29 Nov 2026 | official site https://www.risopop.com/; dated workshops on /workshops. Ongoing Printing Nights, Printing Sessions and Riso Club are studio access, not listings. |
 | Sanctuary Atelier | Spaarndammerbuurt, West | https://sanctuaryatelier.com/ | — | archive | — |
 | Scala Foodbar & Theater | Various | https://www.scala-amsterdam.nl/ | — | archive | — |
 | Skatecafe | Noord | https://www.skatecafe.nl/ | — | archive | — |
