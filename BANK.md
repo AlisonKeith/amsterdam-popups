@@ -276,7 +276,7 @@ Christmas / NYE finds for the season pages (NOT added; separate review items):
 Held / dropped this sweep (not on the branch):
 - Mega Sint Show, AFAS Live: organiser page now shows "woensdag 1 december 2027" (weekday does not match 2026), so the 1 Dec 2026 date from 22 Nov can no longer be confirmed. Not staged.
 - The Creative Lab Holiday Gift Shop: the De Hallen agenda page now returns 404 and the shop is not on the agenda; not relisted for 30 Nov–6 Dec.
-- Rosie Antwerp pop-up, Eerste Jan Steenstraat 109, Fri 4 – Sun 6 Dec 10:00–18:30: press only (FashionUnited 25 Nov); not on rosieantwerp.com. Held.
+- Rosie Antwerp pop-up, Eerste Jan Steenstraat 109, Fri 4 – Sun 6 Dec 10:00–18:30: staged on update-2026-11-30 (id rosie-antwerp-popup-1204) after Alison approved a verified official Facebook post (20 Nov) confirming 4–6 Dec and the new apparel/pyjama collection. Address and hours are still from FashionUnited only (the Facebook post said “More details soon” and was not found as a public permalink; card URL is https://www.facebook.com/rosieantwerp). Recheck address+hours on official channels before publish.
 - Parafanalia Vintagemarkt, Paradiso, Sat 5 Dec 11:00, free tickets: only on Hidden Agenda page; Paradiso's own page not found. Held.
 - NoordOogst Klazenmarkt Sat 5 Dec: agenda 10:00–15:00 vs page 11:00–16:00, page dated 30.12.2025, monthly series. Held.
 - Breugem Meeting Point Sinterklaas show in English, Sun 6 Dec 15:00–17:00: agenda line only, no price or detail page. Held.
