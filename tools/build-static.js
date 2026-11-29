@@ -1272,7 +1272,16 @@ function top5TodayISO(){
   return new Date().toLocaleDateString("en-CA", {timeZone:"Europe/Amsterdam"});
 }
 function top5WeekIdAtBuild(){
-  return (WEEKS.find(w => w.id === mondayOfISO(top5TodayISO())) || WEEKS[0]).id;
+  const today = top5TodayISO();
+  const thisMon = mondayOfISO(today);
+  const [y, m, d] = today.split("-").map(Number);
+  const isSunday = new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0;
+  if (isSunday) {
+    const nextMon = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+    const published = WEEKS.find(w => w.id === nextMon);
+    if (published && EVENTS.some(e => e.week === nextMon)) return published.id;
+  }
+  return (WEEKS.find(w => w.id === thisMon) || WEEKS[0]).id;
 }
 function top5StillOn(ev, today){
   const days = ev.days || [];
@@ -1471,7 +1480,13 @@ function applyDateQueryLinks(){
 function renderTop5Page(DATA, L, COPY){
   applyDateQueryLinks();
   var today = todayISO();
-  var weekId = mondayOf(today);
+  var thisMon = mondayOf(today);
+  var weekId = thisMon;
+  var parts = today.split("-").map(Number);
+  if (new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).getUTCDay() === 0) {
+    var nextMon = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + 1)).toISOString().slice(0, 10);
+    if (DATA.labels[nextMon]) weekId = nextMon;
+  }
   var raw = DATA.weeks[weekId] || [];
   var rows = [];
   var i, ev, ok = raw.length > 0;
