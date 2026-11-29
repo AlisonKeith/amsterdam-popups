@@ -254,3 +254,28 @@ OK/FLAG in the window, verified on the organiser page 25 Nov. IATF, Morpheus and
 - OK, already handled (no new blurb). Morpheus: An intimate listening session into his dreamworld. Fri 27 Nov 2026, doors 19:30, start 20:00, end 21:30 (end from Ticketmatic). Felix Meritis, Concertzaal, Keizersgracht 324. Organiser regular ticket €15; Ticketmatic also has CJP/Student/65+/Stadspas €12.50. Not sold out. Page in English. Type: music / sound journey. Debut album May I Come In? performed in full ahead of release, with harp, cello, keys and voice. https://felixmeritis.nl/programma/morpheus/ . Not on the site.
 
 - Already live and already handled (no new blurb). The Singing Room: The Christmas Edition. Sun 20 Dec 2026, doors 14:30, start 15:00, end 17:00 (end from Ticketmatic). €25 regular only. Not sold out. Non-Dutch friendly (labelled on the organiser page). Type: Christmas edition / gospel / live music. Live on origin/main as felix-singing-room-christmas. https://felixmeritis.nl/programma/the-singing-room-6/
+
+## Sweep of 29 Nov 2026 (for the 30 Nov – 6 Dec edition; staged on update-2026-11-30, not pushed)
+
+Later-week finds (verified on the organiser page unless stated):
+- Danspaleis on ice, Schaatsbaan Museumplein, Tue 8 Dec 2026 (also 10 Nov, already past). Details/time not on the page. https://www.schaatsbaanmuseumplein.nl/activiteiten/danspaleis/ (for 7–13 Dec; check time and price).
+- OCCII: Zach Rowden (US) + Eli Wendler + Urall & Maj Rachel, Mon 7 Dec, doors 20:00 (noise / musique concrète); Spiritual Law + Snutlickers + Angstmäler + GIF, Fri 11 Dec, doors 20:00 (hardcore night). https://occii.org/events/ (price not read). For 7–13 Dec.
+- LAB111: Dune Part One & Two double bill with lunch, Sun 13 Dec; Black Soil short films (BSFF), Sat 12 Dec 19:00, LAB 3; 10th anniversary party, Fri 18 Dec 20:00 (7-hour party). https://www.lab111.nl/movie/dune-part-one-two-double-bill-incl-lunch/ , https://www.lab111.nl/movie/bsff-black-soil-short-visionairies/ , https://www.lab111.nl/movie/lab111-10th-anniversary-party-alone-in-the-dark-together/ (prices not shown).
+- Free pop-up give-away shop, Jonge Makers, Jan van Galenstraat 404 (West), Sat 19 + Sun 20 Dec 10:00–16:00; items collected Fri 18 Dec. Seen on amsterdam.nl news (24 Nov) and activiteiten.amsterdam.nl; organiser page not yet read. For 14–20 Dec.
+- HUMANOID fashion pop-up, Lindengracht 19, 17–20 Dec 2026 (brand newsletter only, 12 Nov; times not given). Lead, needs organiser page. For 14–20 Dec.
+- Riso Pop, Maasstraat 182: Saturday Riso Pop-ins, Sat 5 Dec 15:00–18:00, €25 (self-guided holiday-card kit). Weekly Saturday series: held as a new regular.
+- W139 Fantastical Cataloguing Workshop #3, Fri 22 Jan 2027 18:00–21:00, €7/€5. https://w139.nl/event/fantastical-cataloguing-workshop-with-dark-and-stormy-3/
+- Arti et Amicitiae De Salon 2026 members' show, 5 Dec – 10 Jan (Rokin 112); Rindu Mundus Imaginalis, 14–24 Dec (ArtSpace). https://arti.nl/
+
+Christmas / NYE finds for the season pages (NOT added; separate review items):
+- Pizza Show XMAS SPECIAL, Oosterkerk, Kleine Wittenburgerstraat 1, Thu 3 – Sat 5 Dec from 18:00 (dinner and show 19:00; black tie & cocktail dress code; five-course guest-chef menu). Book via Tebi; price not shown on thepizzashow.amsterdam. Falls inside 30 Nov–6 Dec, held for price.
+- Makivka Ukrainian Christmas market + anniversary concert, Keizersgrachtkerk, Sat 5 Dec (market 15:15–18:00, concert 16:00–17:00), Eventbrite tickets. https://www.keizersgrachtkerk.nl/events/vier-het-5e-kerstseizoen-van-makivka/ . Church + Ukraine fundraising: held.
+
+Held / dropped this sweep (not on the branch):
+- Mega Sint Show, AFAS Live: organiser page now shows "woensdag 1 december 2027" (weekday does not match 2026), so the 1 Dec 2026 date from 22 Nov can no longer be confirmed. Not staged.
+- The Creative Lab Holiday Gift Shop: the De Hallen agenda page now returns 404 and the shop is not on the agenda; not relisted for 30 Nov–6 Dec.
+- Rosie Antwerp pop-up, Eerste Jan Steenstraat 109, Fri 4 – Sun 6 Dec 10:00–18:30: press only (FashionUnited 25 Nov); not on rosieantwerp.com. Held.
+- Parafanalia Vintagemarkt, Paradiso, Sat 5 Dec 11:00, free tickets: only on Hidden Agenda page; Paradiso's own page not found. Held.
+- NoordOogst Klazenmarkt Sat 5 Dec: agenda 10:00–15:00 vs page 11:00–16:00, page dated 30.12.2025, monthly series. Held.
+- Breugem Meeting Point Sinterklaas show in English, Sun 6 Dec 15:00–17:00: agenda line only, no price or detail page. Held.
+- Beest Boulders game night 3 Dec: Den Haag location, out of area.

@@ -424,3 +424,242 @@ LEADS ONLY: verify each event on the organiser's own page; for city-run events t
 - Uittips van Astrid (uittips-van-astrid.nl): monthly uittips list that includes Amsterdam.
 - De Hallen agenda (dehallen-amsterdam.nl/agenda) and Hal West (halwest.amsterdam/agenda): venue agendas found via De Westkrant.
 - Krant Amsterdam (gemeente, 8 district editions, 6x a year; next 14-21 Dec 2026).
+
+## Sweep log, Sun 29 Nov 2026 (for the 30 Nov – 6 Dec edition, branch update-2026-11-30)
+
+No new sources were added. One plain-fetch pass over every agenda URL above (no browser, no JavaScript). `Page read` = plain fetch worked; `blocked/failed` = bot-checked or no response, so unverifiable by this method; `dates in week` = the text mentioned a 30 Nov – 6 Dec date (candidates then verified on the organiser page). `Staged` = events from that source on the edition. JavaScript-rendered agendas (Eventbrite, Fever, lu.ma, Pluk de Nacht, Mezrab, bash.social, LAB111 times, Pllek, Tolhuistuin, Hal West, Cinema Culinair) showed no readable dates in plain text. Checked 29 Nov 2026.
+
+| Source | HTTP | Result | Dates in week | Staged |
+| --- | --- | --- | --- | --- |
+| AllEvents.in (Amsterdam) | 200 | page read | yes | 0 |
+| Amsterdam Art | 200 | page read | yes | 0 |
+| BASH | 200 | page read | no | 0 |
+| Eventbrite (Amsterdam) | 200 | page read | yes | 0 |
+| Fever (Amsterdam) | 200 | page read | yes | 0 |
+| I Amsterdam uitagenda | 200 | page read | no | 0 |
+| Kalender Amsterdam (gemeente) | 403 | blocked/failed | no | 0 |
+| Luma (Amsterdam) | 200 | page read | no | 0 |
+| Offbeat Amsterdam | 200 | page read | no | 0 |
+| Queer Kalender | 200 | page read | yes | 0 |
+| SOMO | 200 | page read | yes | 0 |
+| Bersama Film Festival | 200 | page read | no | 0 |
+| Curiosamarkt / Van Aerle | 200 | page read | yes | 0 |
+| Grachtenfestival | 200 | page read | no | 0 |
+| Het Amsterdamse Winterterras | 200 | page read | no | 0 |
+| IDFA | 200 | page read | no | 0 |
+| IJ-Hallen | 200 | page read | no | 0 |
+| IJsbaan Museumplein | 200 | page read | no | 0 |
+| Le Foodwalk | 200 | page read | no | 0 |
+| Minervamarkt | 200 | page read | no | 0 |
+| Museum Market | 200 | page read | no | 0 |
+| Olympic Stadium flea market (Don Events) | 200 | page read | yes | 0 |
+| Pluk de Nacht | 200 | page read | no | 0 |
+| Prinsengrachtconcert | 200 | page read | no | 0 |
+| Pure Markt | 200 | page read | no | 0 |
+| Reggae Lake Festival | 200 | page read | no | 0 |
+| Sunday Market | 200 | page read | yes | 0 |
+| Zuidermrkt | 200 | page read | no | 0 |
+| ALO (PC Hooftstraat store, ALO Runners Club) | 200 | page read | no | 0 |
+| Amsterdamse Poort | 200 | page read | yes | 0 |
+| ARMA | 200 | page read | no | 0 |
+| Bart's Pop-up Store (Prinsengracht) | 200 | page read | no | 0 |
+| Chiara's Food / La Bottega | 200 | page read | no | 0 |
+| de Bijenkorf Amsterdam (Dam) | 403 | blocked/failed | no | 0 |
+| Fashian | 200 | page read | no | 0 |
+| Junk Amsterdam | 200 | page read | no | 0 |
+| Kalverpassage (formerly Kalvertoren) | 200 | page read | no | 0 |
+| LABFRESH | 200 | page read | no | 0 |
+| Laura Dols | 200 | page read | no | 0 |
+| LEGO Store Amsterdam | 200 | page read | no | 0 |
+| Leica Store Amsterdam | 200 | page read | no | 0 |
+| Millesime Vintage | 200 | page read | no | 0 |
+| PAUW (Van Baerlestraat, Curated Space) | 200 | page read | no | 0 |
+| SMEG Showroom | 200 | page read | no | 0 |
+| Sous (Vleck Sous) | 200 | page read | no | 0 |
+| Stadscentrum Osdorpplein | 200 | page read | no | 0 |
+| The Hand Boutique | 200 | page read | no | 0 |
+| The Swap Club | 200 | page read | no | 0 |
+| Villa ArenA | 200 | page read | no | 0 |
+| Vintage Jewelry (Gasthuismolensteeg) | 200 | page read | yes | 0 |
+| Wa Table | 200 | page read | no | 0 |
+| American Book Center (ABC) | 200 | page read | no | 0 |
+| Athenaeum Boekhandel group (5 Amsterdam shops) | 200 | page read | yes | 0 |
+| Waterstones Amsterdam | 403 | blocked/failed | no | 0 |
+| Winkelcentrum Boven 't Y | 200 | page read | no | 0 |
+| Winkelcentrum Gelderlandplein | 200 | page read | yes | 0 |
+| Winkelcentrum Oostpoort | 200 | page read | yes | 0 |
+| Zipper Vintage Clothing | 200 | page read | no | 0 |
+| Étoile Luxury Vintage (The Star of Saint Honoré) | 200 | page read | no | 0 |
+| 3xNYX | 200 | page read | no | 0 |
+| AABC (American Amsterdam Business Club) | 200 | page read | no | 0 |
+| Amstel1 / De Lichtstraat | 200 | page read | yes | 1 |
+| Anthony Gallery | 200 | page read | no | 0 |
+| Arti et Amicitiae | 200 | page read | yes | 1 |
+| Athenaeum Nieuwscentrum | 200 | page read | yes | 0 |
+| Badhuis Amsterdam (Javaplein) | 200 | page read | no | 0 |
+| Badhus Sauna | 200 | page read | no | 0 |
+| Beeldend Gesproken | 200 | page read | no | 0 |
+| Benelux Bar | 200 | page read | no | 0 |
+| Beurs van Berlage | 200 | page read | no | 0 |
+| Bij Barba | 200 | page read | no | 0 |
+| Bijlmer Parktheater | 307 | thin page (JS) | no | 0 |
+| BIMHUIS | 200 | page read | yes | 2 |
+| Bitterzoet | 403 | blocked/failed | no | 0 |
+| Boekhandel Scheltema | 200 | page read | yes | 0 |
+| Boom Chicago | 200 | page read | no | 0 |
+| BounceSpace | 200 | page read | no | 0 |
+| Breugem Meeting Point | 200 | page read | yes | 0 |
+| Brouwerij Troost (De Pijp) | 202 | thin page (JS) | no | 0 |
+| Buurthuis De Archipel | 200 | page read | no | 0 |
+| Café De Knoop | 200 | page read | no | 0 |
+| Capital C | 000 | blocked/failed | no | 0 |
+| CBK Zuidoost | 000 | blocked/failed | no | 0 |
+| Centrale Markthal | 200 | page read | yes | 0 |
+| Cinema Culinair (at Tolhuis) | 403 | blocked/failed | no | 0 |
+| Cinema The Pulse | 200 | page read | yes | 1 |
+| Cinetol | 200 | page read | no | 0 |
+| CIVIC Amsterdam | 200 | page read | no | 0 |
+| ClinkNOORD | 200 | page read | no | 0 |
+| Club Panama | 200 | page read | no | 0 |
+| Contra | 200 | page read | yes | 0 |
+| CREA | 200 | page read | no | 0 |
+| Culi Amsterdam / Seventh Ward Supper Club | 200 | page read | no | 0 |
+| de Appel | 200 | page read | yes | 0 |
+| De Brakke Grond | 000 | blocked/failed | no | 0 |
+| De Ceuvel | 200 | page read | no | 0 |
+| De Hallen | 200 | page read | yes | 1 |
+| De Kinderboekwinkel | 200 | page read | no | 0 |
+| De Meervaart | 200 | page read | yes | 2 |
+| De Nieuwe Anita | 200 | page read | no | 0 |
+| De Trut | 200 | page read | no | 0 |
+| De Vondeltuin | 200 | page read | no | 0 |
+| De Willem | 200 | page read | yes | 0 |
+| Dokhuis (Plantage Dok) | 200 | page read | yes | 0 |
+| Dominicuskerk | 200 | page read | yes | 0 |
+| Felix Meritis | 403 | blocked/failed | no | 0 |
+| Filmhuis Cavia | 200 | page read | no | 0 |
+| Filmtheater De Uitkijk | 200 | page read | yes | 0 |
+| Fosbury & Sons Amsterdam | 200 | page read | no | 0 |
+| Framer Framed | 200 | page read | yes | 0 |
+| Frascati | 307 | thin page (JS) | no | 0 |
+| Galerie Ron Mandos | 000 | blocked/failed | no | 0 |
+| Grachtenmuseum | 200 | page read | no | 0 |
+| H'ART Museum | 200 | page read | no | 0 |
+| Harmony | 200 | page read | no | 0 |
+| Hartwig Proxy | 200 | page read | no | 0 |
+| Hearth Amsterdam | 200 | page read | no | 0 |
+| Heineken Hoek Grand Café | 200 | page read | no | 0 |
+| Het Amsterdamse Bostheater | 200 | page read | no | 0 |
+| Het Concertgebouw | 200 | page read | yes | 0 |
+| Het Fort van Sjakoo | 200 | page read | no | 0 |
+| Het Groene Veld (incl. Machinegebouw, Strandhuisje, Poortgebouw) | 200 | page read | no | 0 |
+| Het Sieraad | 200 | page read | no | 0 |
+| Het Stenen Hoofd | 200 | page read | no | 0 |
+| Hortus Botanicus | 200 | page read | yes | 0 |
+| Huis Marseille | 200 | page read | no | 0 |
+| Internationaal Theater Amsterdam (ITA / Stadsschouwburg) | 200 | page read | no | 0 |
+| Jimmy Woo | 200 | page read | no | 0 |
+| Joe's Garage | 200 | page read | no | 0 |
+| Johan Cruyff Arena | 200 | page read | yes | 0 |
+| Join The Wave | 200 | page read | no | 0 |
+| Kanarie Club | 200 | page read | no | 0 |
+| Kriterion | 200 | page read | no | 0 |
+| LAB111 | 200 | page read | yes | 0 |
+| Lellebel | 200 | page read | no | 0 |
+| Lycka Buurtkamer | 200 | page read | no | 0 |
+| Maloe Melo | 200 | page read | yes | 0 |
+| Marina I-Dock | 200 | page read | no | 0 |
+| Mediamatic | 200 | page read | yes | 1 |
+| Meet Berlage / Brokers Bar | 000 | blocked/failed | no | 0 |
+| Melkweg | 200 | page read | yes | 0 |
+| Mezrab | 200 | page read | no | 0 |
+| Mike's Badhuistheater | 200 | page read | yes | 1 |
+| MONTY'S Toasties | 200 | page read | no | 0 |
+| Motherhood Amsterdam | 200 | page read | yes | 0 |
+| Move Amsterdam | 200 | page read | no | 0 |
+| Murmur | 200 | page read | yes | 0 |
+| Museum Geelvinck / Pianola Museum | 200 | page read | yes | 1 |
+| Muziekgebouw aan 't IJ | 307 | thin page (JS) | no | 0 |
+| Nature Bar | 200 | page read | no | 0 |
+| NDSM-loods / NDSM | 200 | page read | no | 0 |
+| NEMO Science Museum | 200 | page read | yes | 0 |
+| Nieuwe Yoga School | 200 | page read | yes | 0 |
+| Nieuwland | 200 | page read | no | 0 |
+| Norrsken House / Doka | 200 | page read | no | 0 |
+| OCCII | 200 | page read | yes | 2 |
+| Oedipus Craft Space | 200 | page read | no | 0 |
+| Olympic Stadium | 200 | page read | no | 0 |
+| OT301 | 200 | page read | no | 0 |
+| Pakhuis de Zwijger | 200 | page read | yes | 0 |
+| Paradiso | 200 | page read | yes | 0 |
+| Pastilla Club | 200 | page read | no | 0 |
+| Perdu | 200 | page read | yes | 0 |
+| Plein Theater | 200 | page read | no | 0 |
+| Pllek | 000 | blocked/failed | no | 0 |
+| Posthoornkerk (Stadsherstel) | 200 | page read | yes | 1 |
+| QRU | 200 | page read | no | 0 |
+| QueerHub Nieuw-West (Pink Nieuw-West) | 200 | page read | no | 0 |
+| raam art space | 200 | page read | no | 0 |
+| Radion | 200 | page read | no | 0 |
+| Rebel Wines | 200 | page read | no | 0 |
+| Rhone Events & Congrescentrum | 200 | page read | no | 0 |
+| Rijksakademie | 200 | page read | no | 0 |
+| Rijksmuseum | 200 | page read | no | 0 |
+| Sanctuary Atelier | 200 | page read | no | 0 |
+| Scala Foodbar & Theater | 200 | page read | no | 0 |
+| Skatecafe | 200 | page read | no | 0 |
+| Sociëteit De Kring | 200 | page read | yes | 0 |
+| Space for Dance Art | 200 | page read | yes | 0 |
+| Stichting De Bonte Zwaan | 200 | thin page (JS) | no | 0 |
+| STRAAT Museum | 200 | page read | no | 0 |
+| Stretch & Fold | 200 | page read | no | 0 |
+| Studio 150 Bethlehemkerk | 200 | page read | no | 0 |
+| Studio K | 200 | page read | yes | 0 |
+| Sukha Yoga | 200 | page read | no | 0 |
+| SwapShare | 200 | page read | no | 0 |
+| TBD Camp (Het Machinegebouw) | 200 | page read | no | 0 |
+| The 5th Amsterdam Oost | 200 | page read | no | 0 |
+| The Hoxton Lloyd | 200 | page read | no | 0 |
+| The Space Choir / IJzaal events | 200 | page read | no | 0 |
+| Theater Bellevue | 307 | thin page (JS) | no | 0 |
+| Theater De Richel | 200 | page read | yes | 0 |
+| Tilla Tec | 200 | page read | no | 0 |
+| Toekomstmuziek | 200 | page read | no | 0 |
+| Tolhuistuin (incl. IJzaal) | 200 | page read | no | 0 |
+| TomTom Amsterdam | 200 | page read | no | 0 |
+| Treehouse NDSM / Art Studio Amsterdam | 200 | page read | yes | 0 |
+| Van Gendt Hallen | 200 | page read | no | 0 |
+| Van Gogh Museum | 200 | page read | no | 0 |
+| Ventilator Cinema (OT301) | 200 | page read | no | 0 |
+| Vondelpark Openluchttheater | 200 | page read | no | 0 |
+| Vrankrijk | 200 | page read | yes | 0 |
+| Vrij Paleis | 200 | page read | no | 0 |
+| W139 | 200 | page read | yes | 1 |
+| Wagener Stadion | 200 | page read | yes | 0 |
+| Wanakam | 200 | page read | no | 0 |
+| Waterhouse Studios | 200 | page read | no | 0 |
+| Westergas (incl. Gashouder, Westergasfabriek) | 200 | page read | yes | 0 |
+| Westerkerk | 200 | page read | no | 0 |
+| Zoku Amsterdam | 000 | blocked/failed | no | 0 |
+| Zuiderkerk | 000 | blocked/failed | no | 0 |
+| Amsterdamse Bos parkrun | 200 | page read | no | 0 |
+| Beest Boulders | 200 | page read | yes | 0 |
+| Hardlopen Amsterdam | 200 | page read | no | 0 |
+| Midnight Runners Amsterdam | 200 | page read | no | 0 |
+| House of Urban Sports | 200 | page read | no | 0 |
+| Jaap Eden IJsbanen | 200 | page read | yes | 0 |
+| Lola Lieven | 200 | page read | no | 1 |
+| Aangepast Schaatsen Amsterdam | 200 | page read | no | 0 |
+| Friday Night Skate | 200 | page read | yes | 1 |
+| Monk Bouldering Amsterdam | 200 | page read | no | 0 |
+| Bandeja Padel (NDSM Padel) | 200 | page read | no | 0 |
+| De Laurier / Ruimte 59-61 | 200 | page read | no | 0 |
+| Amsterdam House of Arts & Crafts (AHAC) | 200 | page read | no | 0 |
+| So Studio | 200 | page read | no | 0 |
+| Parnassus 212 (Hartwig Art Foundation project space) | 200 | page read | no | 0 |
+| TG Spaces (Studio M and studios) | 200 | page read | no | 0 |
+| BAUT (roaming pop-up restaurant) | 200 | page read | no | 0 |
+| Amsterdam Foodie (guides) | 200 | page read | yes | 0 |
+| TikTok (Amsterdam pop-up searches) | 200 | page read | no | 0 |
+| Stadsarchief Amsterdam | 403 | blocked/failed | no | 0 |
+| Patagonia Amsterdam | 200 | page read | no | 0 |
