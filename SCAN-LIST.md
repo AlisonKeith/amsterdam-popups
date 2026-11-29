@@ -195,6 +195,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Muziekgebouw aan 't IJ | Oostelijk Havengebied | https://www.muziekgebouw.nl/nl/agenda | — | archive | — |
 | Nature Bar | Oud-West (De Hallen) | https://www.naturebar.nl/ | — | archive | — |
 | NDSM-loods / NDSM | NDSM, Noord | https://www.ndsm.nl/ | — | archive | — |
+| NDSM Loods | NDSM, Noord | https://www.ndsmloods.nl/programma/ | — | approved by Alison 29 Nov 2026 | FUSE gallery, Wunderkammer, maker weekends; IJ-Hallen winter editions indoors. |
 | NEMO Science Museum | Oosterdok, Centrum | https://www.nemosciencemuseum.nl/doen | — | core list | — |
 | Nieuwe Yoga School | Jordaan, Centrum | https://denieuweyogaschool.nl/ | — | archive | — |
 | Nieuwland | Oost | https://nieuwland.nl/ | — | archive | — |
