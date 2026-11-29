@@ -7660,7 +7660,16 @@ function mondayOf(iso){
   return mon.toISOString().slice(0,10);
 }
 function resolveCurrentWeek(){
-  return WEEKS.find(w => w.id === mondayOf(todayISO())) || WEEKS[0];
+  const today = todayISO();
+  const thisMon = mondayOf(today);
+  const [y, m, d] = today.split("-").map(Number);
+  const isSunday = new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 0;
+  if (isSunday) {
+    const nextMon = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+    const published = WEEKS.find(w => w.id === nextMon);
+    if (published && EVENTS.some(e => e.week === nextMon)) return published;
+  }
+  return WEEKS.find(w => w.id === thisMon) || WEEKS[0];
 }
 let currentWeek = resolveCurrentWeek();
 const catBy = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
