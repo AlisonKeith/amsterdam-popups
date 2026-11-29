@@ -1147,8 +1147,8 @@ const TOP5_OG = {
   width: 1200,
   height: 630,
   alt: {
-    en: "A canal boat passing through rainbow light arches under a bridge at a previous Amsterdam Light Festival",
-    nl: "Een rondvaartboot vaart door regenboogkleurige lichtbogen onder een brug tijdens een eerdere editie van Amsterdam Light Festival"
+    en: "The brick former pathology laboratory at Arie Biemondstraat 111, now LAB111, seen across the Jacob van Lennepkanaal from the Hennetjesbrug",
+    nl: "Het bakstenen voormalige pathologisch laboratorium aan de Arie Biemondstraat 111, nu LAB111, gezien over het Jacob van Lennepkanaal vanaf de Hennetjesbrug"
   }
 };
 
@@ -1156,6 +1156,24 @@ const TOP5_OG = {
 // Images: only Commons files with an explicit reuse licence, or official press-kit images.
 // Socials: only accounts linked from the organiser's own website (or clearly official).
 const TOP5_MEDIA = {
+  "lab111-labyrinth-sing-along-1204": {
+    image: {
+      src: "/unmissable/images/lab111-1200.webp",
+      srcset: "/unmissable/images/lab111-800.webp 800w, /unmissable/images/lab111-1200.webp 1200w",
+      sizes: "(max-width: 720px) calc(100vw - 36px), 684px",
+      width: 1200, height: 800,
+      alt: {
+        en: "The brick former pathology laboratory at Arie Biemondstraat 111, now LAB111, seen across the Jacob van Lennepkanaal from the Hennetjesbrug",
+        nl: "Het bakstenen voormalige pathologisch laboratorium aan de Arie Biemondstraat 111, nu LAB111, gezien over het Jacob van Lennepkanaal vanaf de Hennetjesbrug"
+      },
+      credit: {
+        en: "Photo: Paul Berendsen · CC BY-SA 4.0, Wikimedia Commons",
+        nl: "Foto: Paul Berendsen · CC BY-SA 4.0, Wikimedia Commons"
+      },
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Hennetjesbrug-Lab.jpg"
+    },
+    instagram: {handle: "lab_111", url: "https://www.instagram.com/lab_111/"}
+  },
   "amsterdam-light-festival-15-1130": {
     image: {
       src: "/unmissable/images/light-festival-1200.webp",

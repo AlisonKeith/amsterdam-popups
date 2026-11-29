@@ -3,7 +3,7 @@ All files below were resized to about 1200px wide (plus an 800px srcset version)
 Credits are shown on the cards. Derivative WebP/JPEG files of CC BY / CC BY-SA works are
 offered under the same licence as the source.
 
-1. light-festival-1200.webp, light-festival-800.webp, og-unmissable.jpg
+1. light-festival-1200.webp, light-festival-800.webp
    Event: Amsterdam Light Festival (a previous edition; not Edition 15)
    Source file: Boat entering "Solstice" by Studio Vertigo 2024-11-29.jpg
    Source URL: https://commons.wikimedia.org/wiki/File:Boat_entering_%22Solstice%22_by_Studio_Vertigo_2024-11-29.jpg
@@ -36,6 +36,19 @@ offered under the same licence as the source.
    Licence URL: https://creativecommons.org/licenses/by/4.0/
    Terms wording: "Creative Commons Attribution 4.0"
    Credit: Photo: Ibex73 · CC BY 4.0, Wikimedia Commons
+
+4. lab111-1200.webp, lab111-800.webp, og-unmissable.jpg
+   Event: Labyrinth sing-along at LAB111 (venue exterior, not a film still)
+   Source file: Hennetjesbrug-Lab.jpg
+   Source URL: https://commons.wikimedia.org/wiki/File:Hennetjesbrug-Lab.jpg
+   Author: Paul Berendsen
+   Licence: Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)
+   Licence URL: https://creativecommons.org/licenses/by-sa/4.0/
+   Terms wording: "Creative Commons Attribution-Share Alike 4.0"
+   Credit: Photo: Paul Berendsen · CC BY-SA 4.0, Wikimedia Commons
+   Note: The unmissable page og:image was updated to this photo when Labyrinth
+   replaced Amsterdam Light Festival as the first shortlist pick. The Light Festival
+   WebP files remain on disk but are no longer used on the unmissable cards.
 
 Not illustrated (no clearly licensed press or reuse-permitted image found;
 do not scrape organiser or Instagram photos):
