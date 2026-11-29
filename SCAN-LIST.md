@@ -22,6 +22,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | BASH | Citywide | https://bash.social/bash | — | core list | — |
 | Eventbrite (Amsterdam) | Citywide | https://www.eventbrite.nl/d/netherlands--amsterdam/events/ | — | core list, archive | Also scan https://www.eventbrite.nl/d/netherlands--amsterdam/sample-sales/ and https://www.eventbrite.com/d/netherlands--amsterdam/pop-ups/ (added 22 Nov 2026). Sample sales found here are held for Alison's review one by one (she approved Rhea individually). Plain sales stay out. |
 | Fever (Amsterdam) | Citywide | https://feverup.com/nl/amsterdam | — | core list | — |
+| I amsterdam business calendar | Citywide | https://www.iamsterdam.com/en/business/calendar/events | — | approved by Alison 29 Nov 2026 | leads only; verify each event on the organiser's own page. Not the same list as I Amsterdam uitagenda, already listed below. |
 | I Amsterdam uitagenda | Citywide | https://www.iamsterdam.com/uit/agenda | — | archive | — |
 | Kalender Amsterdam (gemeente) | Citywide | https://activiteiten.amsterdam.nl/evenementenbureau | — | core list | Also https://activiteiten.amsterdam.nl/. Site blocks automated access; use a search-cache or a browser pass. For city-run events, the activiteiten.amsterdam.nl page counts as the organiser page. For anything else listed there, verify on the organiser's own page. |
 | Luma (Amsterdam) | Citywide | https://luma.com/amsterdam | — | core list, archive | — |
@@ -98,11 +99,13 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
 | --- | --- | --- | --- | --- | --- |
 | 3xNYX | Centrum | https://3xnyx.nl/ | — | archive | — |
+| A Lab | Overhoeks, Noord (Overhoeksplein 2) | https://www.a-lab.nl/en/events | — | approved by Alison 29 Nov 2026 | public events on /en/events; dated meetups, talks and corridor expos. |
 | AABC (American Amsterdam Business Club) | Various | https://aabc.nl/ | — | archive, git history | — |
 | Amstel1 / De Lichtstraat | Waterlooplein, Centrum | https://amstel1.nl/agenda/ | — | archive | — |
 | Anthony Gallery | Grachtengordel, Centrum | https://anthonygallery.com/ | — | archive | — |
 | Arti et Amicitiae | Centrum | https://arti.nl/ | — | archive | — |
 | Athenaeum Nieuwscentrum | Centrum | https://athenaeumscheltema.nl/ | — | archive | — |
+| B. Amsterdam | Nieuw-West (Johan Huizingalaan / John M. Keynesplein) | https://b-amsterdam.com/en/b-members/community-events/ | — | approved by Alison 29 Nov 2026 | open-to-all events only; skip members-only community events. |
 | Badhuis Amsterdam (Javaplein) | Oost | https://www.badhuisamsterdam.nl/ | — | archive | — |
 | Badhus Sauna | West | https://badhus.nl/ | — | archive | — |
 | Bar Gui | Grachtengordel, Centrum | URL unverified | — | archive | No official website loaded; Instagram redirected to a login wall. |
@@ -170,6 +173,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Het Stenen Hoofd | Westerdok, Centrum | https://www.hetstenenhoofd.nl/ | — | archive | — |
 | Hortus Botanicus | Plantage, Centrum | https://www.dehortus.nl/ | — | archive | — |
 | Huis Marseille | Grachtengordel, Centrum | https://huismarseille.nl/ | — | archive | — |
+| Impact Hub Amsterdam | Marineterrein (Kattenburgerstraat 5) | https://amsterdam.impacthub.net/ | — | approved by Alison 29 Nov 2026 | public ecosystem days only; member drinks are out. |
 | Internationaal Theater Amsterdam (ITA / Stadsschouwburg) | Leidseplein, Centrum | https://ita.nl/nl/agenda-stadsschouwburg | — | archive | — |
 | Intimidation Tactics | Jordaan, Centrum | URL unverified | — | archive | intimidationtactics.nl did not load; Instagram redirected to a login wall. |
 | Jimmy Woo | Leidseplein, Centrum | https://www.jimmywoo.com/ | — | archive | — |
