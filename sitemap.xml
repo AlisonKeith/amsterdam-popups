@@ -91,6 +91,24 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.amsterdampopups.com/unmissable/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/unmissable/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/onmisbaar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/unmissable/"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.amsterdampopups.com/nl/onmisbaar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/unmissable/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/onmisbaar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/unmissable/"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.amsterdampopups.com/about/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/about/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/over/"/>
@@ -194,6 +212,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/sinterklaas/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/sinterklaas/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/sinterklaas/"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amsterdampopups.com/fashion-vintage/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/fashion-vintage/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/mode-vintage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/fashion-vintage/"/>
+    <lastmod>2026-11-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amsterdampopups.com/nl/mode-vintage/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/fashion-vintage/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/mode-vintage/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/fashion-vintage/"/>
     <lastmod>2026-11-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
