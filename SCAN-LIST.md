@@ -50,6 +50,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Pure Markt | Amsterdamse Bos (and other sites) | https://puremarkt.nl/ | — | archive, git history | — |
 | Reggae Lake Festival | Gaasperpark, Zuidoost | https://reggaelake.nl/ | — | archive | — |
 | Sunday Market | Westergas / Oostenburg | https://www.sundaymarket.nl/ | — | archive | — |
+| The Pizza Show | Various (Amsterdam only) | https://www.thepizzashow.amsterdam/ | @thepizzashow | approved by Alison 29 Nov 2026 | touring pop-up pizzeria in historic venues; Amsterdam editions every 2-3 months; check Coming Soon + Instagram @thepizzashow; Amsterdam only (they also play Rotterdam/The Hague). |
 | Zuidermrkt | Oud-Zuid | https://www.zuidermrkt.nl/ | — | archive, git history | — |
 
 ## Shops, brands and shopping centres
