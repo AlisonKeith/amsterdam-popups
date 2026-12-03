@@ -231,7 +231,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Rijksmuseum | Museumplein, Zuid | https://www.rijksmuseum.nl/nl/zien-en-doen | — | archive | — |
 | Riso Pop | Rivierenbuurt (Maasstraat 182) | https://www.risopop.com/workshops | @riso_pop | approved by Alison 29 Nov 2026 | official site https://www.risopop.com/; dated workshops on /workshops. Ongoing Printing Nights, Printing Sessions and Riso Club are studio access, not listings. |
 | Sanctuary Atelier | Spaarndammerbuurt, West | https://sanctuaryatelier.com/ | — | archive | — |
-| Scala Foodbar & Theater | Various | https://www.scala-amsterdam.nl/ | — | archive | — |
+| Scala Foodbar & Theater | Staatsliedenbuurt, West (Van Hallstraat 286) | https://www.scala-amsterdam.nl/voorstellingen | — | archive | already on the list as an archive venue (Sharon Em, Aug 2026). Programme rechecked 3 Dec 2026. Intimate foodbar with 20-minute cabaret, comedy, music-theatre and magic shows in basement rooms; book 2 or 3 shows at €12.50 each. Skip ordinary opening hours; list short-run shows and specials only. High Theater is a monthly last-Sunday series (needs Alison). |
 | Skatecafe | Noord | https://www.skatecafe.nl/ | — | archive | — |
 | Sociëteit De Kring | Leidseplein, Centrum | https://kring.nl/ | — | archive | — |
 | Space for Dance Art | Oud-West | https://spacefordanceart.nl/ | — | archive | — |

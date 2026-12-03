@@ -208,7 +208,7 @@ Later-week finds (verified on organiser pages, 22 Nov 2026):
 Leads only (not verified yet):
 - Sinterklaas show in English, Breugem Meeting Point, Nieuwe Hemweg 2, Sun 6 Dec 15:00–17:00 (agenda line only). https://www.breugemmeetingpoint.nl/agenda
 - Winterweken, Stadscentrum Osdorpplein, 28 Nov – 30 Dec (headline only). https://stadscentrum-osdorpplein.nl/events/
-- Scala high tea + two theatre shows, 27 Dec, €59.75 p.p. (homepage line). https://www.scala-amsterdam.nl/
+- Scala high tea + two theatre shows, 27 Dec, €59.75 p.p. (homepage line). https://www.scala-amsterdam.nl/ — verified 3 Dec 2026 on https://www.scala-amsterdam.nl/voorstelling/scala-special as High T(h)eater (monthly last-Sunday series). See Scala section below; needs Alison as a regular.
 - Amsterdam Light Festival Run at Amstel1, 12 Dec. https://amstel1.nl/agenda/amsterdam-light-festival-run-amstel1-12-december/
 
 ## Rerun of 22 Nov 2026 (late morning; staged on update-2026-11-23 commit 115cfb5, not published)
@@ -317,3 +317,33 @@ Changed / cancelled / sold out:
 - Pizza Show XMAS, Makivka: not rechecked this scan (price/religious holds stand). Badhus: some middagen marked Uitverkocht (not a banked event).
 Candidate new sources (Christmas/NYE and adjacent, NOT added to SCAN-LIST): Centrale Markthal Amsterdam (centralemarkthal.nl, already read as a lead); cabinetamsterdam.nl; themakermarket.nl (Maker Market, runs Amstel1 and Markthal markets); contra.weticket.io (Contra ticket shop); Capital C (corporate NYE venue hire, probably not suitable).
 Recheck of this week's published events on main (30 Nov–6 Dec: Christmas Village Museumplein, Dichtbij Duo Verloop-Oostdam 6 Dec 14:30, Huis van de Wijk workshop 1 Dec, plus runs Light Festival, ALF oyster walk/foodsteps, Wintermarkt Leidseplein, Le Foodwalk, De Hallen gift shop): no cancellations, moves or sell-outs found. Not checked: 32 sources that returned 403 and 7 that timed out (bot-blocked).
+
+## Scala Foodbar & Theater programme (checked 3 Dec 2026)
+
+Venue: Scala Foodbar & Theater, Van Hallstraat 286, 1051 HM Amsterdam (Staatsliedenbuurt, West). Intimate foodbar with 20-minute shows in small basement rooms. Official agenda: https://www.scala-amsterdam.nl/voorstellingen . Tickets: https://www.scala-amsterdam.nl/tickets — €12.50 per 20-minute show, book 2 or 3; a foodbar table is reserved from 18:00; show start times are chosen when booking (arrive 15 minutes before the first show). Sunday High Theater from 15:00. Verified on the organiser's own show pages, 3 Dec 2026 (Europe/Amsterdam). Already on SCAN-LIST as an archive source; not added again.
+
+Window: Mon 7 Dec through about 27 Dec 2026, plus Christmas / NYE / holiday events further ahead. No NYE event is listed. No shows listed on 20, 24, 25 or 26 Dec. The venue's usual hours are Wednesday–Sunday, but several shows are listed on Mon 28 and Tue 29 Dec; those organiser dates stand. Monday 7 and Tuesday 8 Dec have no listings.
+
+Banked (short-run cabaret, stand-up, music theatre, magic and spoken word; €12.50 per 20-minute show unless noted):
+
+- Vriendelijke Stiefvaders – Ik wil gewoon een kat, Scala, Van Hallstraat 286. Wed 9 Dec 2026 (also played 3 Dec). Musical cabaret, 20 minutes. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/vriendelijkestiefvaders . For 7–13 Dec.
+- Maeva Dolle – Francofilia, Scala, Van Hallstraat 286. Thu 10 and Fri 11 Dec 2026. English stand-up about the Dutch–French love–hate relationship, cultural clichés and expat life. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/theater-maeva-dolle . For 7–13 Dec.
+- Yrla van de Ven – Verkeerd gelopen, Scala, Van Hallstraat 286. Wed 9–Sat 12 Dec 2026. Storytelling/cabaret about living with an invisible muscle disease. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/yrla-van-de-ven . For 7–13 Dec.
+- Fraukje & Marijn – Twee benen, Scala, Van Hallstraat 286. Fri 11 Dec 2026 (also 9 Jan and 17–20 Feb 2027). Musical theatre: sketches and songs about human chaos versus jellyfish. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/fraukje-en-marijn-twee-benen . For 7–13 Dec.
+- Eline Selie & Rafaël van der Maarel – NOT SO Silent Night, Scala, Van Hallstraat 286. Thu 10, Fri 11, Sat 12 and Fri 18 Dec 2026. English Christmas music theatre (Broadway, big band and Christmas humour). €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/eline-selie-rafa%C3%ABl-van-der-maarel . For 7–13 and 14–20 Dec, and the Christmas page.
+- Meester Alex – Van binnen slaan de dieren op trommels, Scala, Van Hallstraat 286. 9, 12, 17, 19, 27 and 28 Dec 2026 (also 4–5 Dec this week, and 23 Jan 2027). Spoken-word “fairy tales for adults” with music, about love and loss. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/meesteralex . For 7–13, 14–20 and 21–27 Dec.
+- Rico Weeland magic show, Scala, Van Hallstraat 286. Wed 16 Dec 2026 (also 3–4 Dec this week, plus 26 Feb and 5 Mar 2027). English close-up magic, 20 minutes. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/magic-show-rico . For 14–20 Dec.
+- Sven Ross – Every decision leads to a song, Scala, Van Hallstraat 286. Wed 16–Sat 19 Dec 2026 (November dates have passed). English music theatre, interactive songs. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/svenross . For 14–20 Dec.
+- Nino Ruiter & Mylène Evers – Breezyjet, Scala, Van Hallstraat 286. Thu 17, Fri 18 and Mon 28–Wed 30 Dec 2026 (also 4–5 Dec this week). Musical comedy about a budget airline. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/nino-ruiter-myl%C3%A8ne-evers . For 14–20 and 28 Dec–3 Jan.
+- Bas van der Meulen – Eerlijk delen, Scala, Van Hallstraat 286. Fri 18, Sat 19 and Sun 27–Wed 30 Dec 2026. Cabaret about being an identical twin. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/bas-van-der-meulen . For 14–20 and 21–27 Dec / 28 Dec–3 Jan.
+- Vrienden van Wiebe – In het donker van de stad, Scala, Van Hallstraat 286. Sun 27–Wed 30 Dec 2026 (also 5 Dec this week, and 29–31 Jan 2027). Music theatre: Dutch songs from a conservatory-trained piano/guitar duo. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/vriendenvanwiebe-benjaminraoul . For 21–27 Dec and 28 Dec–3 Jan.
+
+Flagged, not banked as approved:
+
+- Scala Special High T(h)eater, Scala, Van Hallstraat 286. Sun 27 Dec 2026 from 15:00 (29 Nov already passed). €59.75 p.p. including unlimited tea, scones and sweet and savoury bites, plus two shows; other drinks billed separately. https://www.scala-amsterdam.nl/voorstelling/scala-special . Monthly last-Sunday series — regular, needs Alison. For 21–27 Dec and the Christmas page.
+
+Out of scope this check:
+
+- Farah Coppola – I pizzini, only Thu 3 and Fri 4 Dec 2026 (this week, outside the 7 Dec window). https://www.scala-amsterdam.nl/voorstelling/farahcoppola
+- Moord & Mysterie: the 13 Dec “Happy holidays” date is no longer on the organiser page (it had been marked sold out). Next dates start Sun 17 Jan 2027 (€59.75 p.p. including a 3-course menu; in from 17:00, game at 18:00); 17 Jan is sold out, 7 and 21 Feb nearly full. Recurring special, not a holiday event, outside this window. https://www.scala-amsterdam.nl/voorstelling/moordmysterie
+- No NYE listing. January–April regular 20-minute shows not banked (outside the window, not holiday).
