@@ -208,7 +208,7 @@ Later-week finds (verified on organiser pages, 22 Nov 2026):
 Leads only (not verified yet):
 - Sinterklaas show in English, Breugem Meeting Point, Nieuwe Hemweg 2, Sun 6 Dec 15:00–17:00 (agenda line only). https://www.breugemmeetingpoint.nl/agenda
 - Winterweken, Stadscentrum Osdorpplein, 28 Nov – 30 Dec (headline only). https://stadscentrum-osdorpplein.nl/events/
-- Scala high tea + two theatre shows, 27 Dec, €59.75 p.p. (homepage line). https://www.scala-amsterdam.nl/ — verified 3 Dec 2026 on https://www.scala-amsterdam.nl/voorstelling/scala-special as High T(h)eater (monthly last-Sunday series). See Scala section below; needs Alison as a regular.
+- Scala high tea + two theatre shows, 27 Dec, €59.75 p.p. https://www.scala-amsterdam.nl/voorstelling/scala-special — Alison yes 3 Dec 2026; banked as approved for the 21–27 Dec 2026 edition. See Scala section below.
 - Amsterdam Light Festival Run at Amstel1, 12 Dec. https://amstel1.nl/agenda/amsterdam-light-festival-run-amstel1-12-december/
 
 ## Rerun of 22 Nov 2026 (late morning; staged on update-2026-11-23 commit 115cfb5, not published)
@@ -337,10 +337,7 @@ Banked (short-run cabaret, stand-up, music theatre, magic and spoken word; €12
 - Nino Ruiter & Mylène Evers – Breezyjet, Scala, Van Hallstraat 286. Thu 17, Fri 18 and Mon 28–Wed 30 Dec 2026 (also 4–5 Dec this week). Musical comedy about a budget airline. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/nino-ruiter-myl%C3%A8ne-evers . For 14–20 and 28 Dec–3 Jan.
 - Bas van der Meulen – Eerlijk delen, Scala, Van Hallstraat 286. Fri 18, Sat 19 and Sun 27–Wed 30 Dec 2026. Cabaret about being an identical twin. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/bas-van-der-meulen . For 14–20 and 21–27 Dec / 28 Dec–3 Jan.
 - Vrienden van Wiebe – In het donker van de stad, Scala, Van Hallstraat 286. Sun 27–Wed 30 Dec 2026 (also 5 Dec this week, and 29–31 Jan 2027). Music theatre: Dutch songs from a conservatory-trained piano/guitar duo. €12.50 per show. https://www.scala-amsterdam.nl/voorstelling/vriendenvanwiebe-benjaminraoul . For 21–27 Dec and 28 Dec–3 Jan.
-
-Flagged, not banked as approved:
-
-- Scala Special High T(h)eater, Scala, Van Hallstraat 286. Sun 27 Dec 2026 from 15:00 (29 Nov already passed). €59.75 p.p. including unlimited tea, scones and sweet and savoury bites, plus two shows; other drinks billed separately. https://www.scala-amsterdam.nl/voorstelling/scala-special . Monthly last-Sunday series — regular, needs Alison. For 21–27 Dec and the Christmas page.
+- Scala Special High T(h)eater, Scala, Van Hallstraat 286. Sun 27 Dec 2026 from 15:00, €59.75 p.p. https://www.scala-amsterdam.nl/voorstelling/scala-special . Monthly last-Sunday series (29 Nov already passed). Alison yes 3 Dec 2026; approved for the 21–27 Dec 2026 edition and the Christmas page. Blurb: Scala’s monthly High Theater afternoon pairs unlimited tea, scones and savoury bites with two 20-minute shows in the basement rooms. The next date is Sunday 27 December from 15:00, €59.75 a person.
 
 Out of scope this check:
 
