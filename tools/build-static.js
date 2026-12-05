@@ -942,8 +942,10 @@ function catPage(c, L){
   const evs = inCat(c.id), T = TXT[L], label = (c.pageLabel||c.label)[L];
   return listPage({
     L, alt:{en:catPath(c.id, "en"), nl:catPath(c.id, "nl")}, currentId:c.id,
-    title:(c.id === "christmas" && L === "en")
-      ? "Amsterdam Christmas Markets 2026: This Week's Dates and Prices"
+    title:c.id === "christmas"
+      ? (L === "en"
+        ? "Amsterdam Christmas Markets 2026: This Week's Dates and Prices"
+        : "Kerstmarkten Amsterdam 2026: alle markten, data en tijden")
       : T.catTitle(label, week.label[L]),
     desc:T.catDesc(label, evs.length, week.label[L]),
     robots:evs.length ? "" : "noindex, follow",
