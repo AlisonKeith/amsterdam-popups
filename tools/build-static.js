@@ -1037,7 +1037,7 @@ const nyeFaqNl = [
 ];
 const nyeEn = listPage({
   L:"en", alt:NYE_ALT,
-  title:"New Year's Eve pop-ups and events in Amsterdam 2026",
+  title:"New Year's Eve in Amsterdam 2026: parties, dinners and events",
   desc:"New Year's Eve in Amsterdam 2026: pop-ups, one-off parties, club nights, special dinners and free fireworks shows, with times, prices, a map and organiser links.",
   headerExtra:` · <a href="/this-week.html">${TXT.en.allWeek}</a>`,
   h1:"New Year's Eve pop-ups and events in Amsterdam",
