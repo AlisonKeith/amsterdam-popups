@@ -975,7 +975,7 @@ const xmasList = EVENTS
 const XMAS_ALT = {en:"/christmas/", nl:"/nl/kerst/"};
 const xmasEn = listPage({
   L:"en", alt:XMAS_ALT,
-  title:"Christmas pop-ups and events in Amsterdam 2026",
+  title:"Christmas in Amsterdam 2026: markets, pop-ups and events",
   desc:"Spontaneous Christmas pop-ups and one-off events in Amsterdam, late November to early January: markets, winter terraces, workshops and light walks.",
   headerExtra:` · <a href="/this-week.html">${TXT.en.allWeek}</a>`,
   h1:"Christmas pop-ups and events in Amsterdam",
