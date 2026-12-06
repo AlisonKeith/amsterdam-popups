@@ -470,3 +470,24 @@ Status: not banked. Added to SCAN-LIST. Watch the homepage for the next edition.
   NL: “Het Haarlemse label CÉ Official en schoenenmerk Affêre organiseren een eenmalige middag bij Café Baskèts in De Pijp. Je kunt er hun samenwerkingsset shoppen, loafers versieren aan een kralenbar, en blijven voor drinks en popcorn.”
 
   Suggested tags if approved: Fashion & Vintage, Pop-up Shops. Suggested id: ce-affere-afternoon-1209. Coordinates 52.3564844, 4.8927529 (Nominatim, Café Baskèts, Eerste van der Helststraat 15A). Checked 6 Dec 2026 (Europe/Amsterdam).
+
+## From Alison's Instagram lead, 6 Dec 2026 (FLS Amsterdam: Breaking into Fashion) — PENDING, live week, not approved
+
+- FLS Amsterdam speaker event “Breaking into Fashion” / “Listen, Learn and Level Up”, Thu 10 Dec 2026, 19:00–21:00, Roeterseiland campus room A2.09. In the LIVE week of 7–13 Dec: yes (Thu 10 Dec). Do not publish and do not treat as banked/approved until the ticket page is found, public access is confirmed, and Alison says yes. Members-only events are out.
+
+  What FLS is: Fashion & Luxury Society, the University of Amsterdam student association (Instagram @fls.amsterdam: “Opening doors to fashion & luxury”; “Student association @uva_amsterdam”; “Branch of @fls.global”). Official network site: https://fashionandluxurysociety.com/ (and /students, /about). FLS was founded in February 2025 and includes a UvA branch. LinkedIn: https://www.linkedin.com/company/fls-global. Not the trade body at f-l-s.nl.
+
+  Ticket page: not found. The post said “Link to tickets in bio.” The Instagram bio Linktree https://linktr.ee/flsamsterdam (checked 6 Dec 14:20 Europe/Amsterdam) currently lists only “2026-2027 Committee Application Form” (https://forms.gle/B1tVkHpZaCG9FmXL7) — no event ticket, price or guest list. The official site has no Amsterdam event or ticket listing for 10 Dec. No Eventbrite, Luma, TicketTailor or other ticket-shop listing was found. The individual Instagram post URL was not independently retrieved (Instagram blocked fetches; the screenshot was private to this check). Best current organiser links: https://www.instagram.com/fls.amsterdam/ and https://linktr.ee/flsamsterdam.
+
+  Price: unknown (do not mark as free). Speakers: not named on the announcement as given, and not found elsewhere. Sold-out status: unknown, because there is no ticket page.
+
+  Public vs members-only: not confirmed. The 10 Dec post, as described, did not say “members only” and pointed to tickets in the bio, but those tickets are not in the bio now. A similar FLS speaker night, Fashion Forum, 5 Feb 2026, same campus, room A2.10, was explicitly “Members only” (Instagram posts e.g. https://www.instagram.com/p/DUTxBn_CNIP/ and https://www.instagram.com/p/DTz0FvjiI0q/). The official students page describes events as member benefits and offers “passive membership” for people who want to attend events without being active members (https://fashionandluxurysociety.com/students). Until a ticket page shows that non-members and non-students can buy, treat this as a members-only risk and keep it out.
+
+  Venue and address: UvA Roeterseilandcampus gebouw A, Nieuwe Achtergracht 166, 1018 WV Amsterdam, room A2.09 (building A, second floor). Official page: https://www.uva.nl/contact/locaties/roeterseilandcampus-gebouw-a. Building hours Mon–Thu 08:00–22:00, Fri 08:00–20:00, closed Sat–Sun — so Thursday 19:00–21:00 falls inside opening hours. Venue in a few words: a modern University of Amsterdam campus/lecture building on the canal near Weesperplein, not a dive bar.
+
+  Category if it ever qualifies: Business & Networking (career speaker evening, not a fashion show or shop). The post carried Instagram’s “AI content” label.
+
+  Status: UNVERIFIED-pending-review. Date/time/room come from Alison’s @fls.amsterdam post of about 5 Dec 2026, not from a ticket page. Price, speakers, public access and sell-out status are unconfirmed. Checked 6 Dec 2026 (Europe/Amsterdam).
+
+  Draft blurb EN (only if a public ticket page later confirms access and price): “The University of Amsterdam’s Fashion & Luxury Society hosts a one-off speaker evening on starting a career in fashion and luxury. Industry professionals are due to speak in a campus room at Roeterseiland; names were not listed on the announcement.”
+  NL: “De Fashion & Luxury Society van de Universiteit van Amsterdam organiseert een eenmalige sprekersavond over starten in de mode- en luxebranche. Professionals uit de sector spreken in een zaal op de Roeterseilandcampus; namen stonden niet bij de aankondiging.”
