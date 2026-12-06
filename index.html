@@ -483,6 +483,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
       <ul class="nav-drop-list">
         <li><a href="/christmas/" data-href-en="/christmas/" data-href-nl="/nl/kerst/" data-txt-en="Christmas" data-txt-nl="Kerst">Christmas</a></li>
         <li><a href="/new-years-eve/" data-href-en="/new-years-eve/" data-href-nl="/nl/oud-en-nieuw/" data-txt-en="New Year's Eve" data-txt-nl="Oud en nieuw">New Year's Eve</a></li>
+        <li><a href="/valentines-day/" data-href-en="/valentines-day/" data-href-nl="/nl/valentijnsdag/" data-txt-en="Valentine's Day" data-txt-nl="Valentijnsdag">Valentine's Day</a></li>
         <li><a href="/oliebollen/" data-href-en="/oliebollen/" data-href-nl="/nl/oliebollen/" data-txt-en="Oliebollen" data-txt-nl="Oliebollen">Oliebollen</a></li>
       </ul>
     </details>
@@ -640,6 +641,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
     <p class="plain-list-link"><a href="/this-week.html" data-href-en="/this-week.html" data-href-nl="/nl/deze-week.html" data-txt-en="This week's events as a plain list" data-txt-nl="De events van deze week als gewone lijst">This week's events as a plain list</a></p>
     <p class="plain-list-link"><a href="/christmas/" data-href-en="/christmas/" data-href-nl="/nl/kerst/" data-txt-en="Christmas pop-ups and events in Amsterdam" data-txt-nl="Kerst pop-ups en evenementen in Amsterdam">Christmas pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/new-years-eve/" data-href-en="/new-years-eve/" data-href-nl="/nl/oud-en-nieuw/" data-txt-en="New Year's Eve pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor oud en nieuw in Amsterdam">New Year's Eve pop-ups and events in Amsterdam</a></p>
+    <p class="plain-list-link"><a href="/valentines-day/" data-href-en="/valentines-day/" data-href-nl="/nl/valentijnsdag/" data-txt-en="Valentine's Day pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor Valentijnsdag in Amsterdam">Valentine's Day pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/oliebollen/" data-href-en="/oliebollen/" data-href-nl="/nl/oliebollen/" data-txt-en="Oliebollen stands in Amsterdam" data-txt-nl="Oliebollenkramen in Amsterdam">Oliebollen stands in Amsterdam</a></p>
     <h2 id="browse-h" data-txt-en="This week by category" data-txt-nl="Deze week per categorie">This week by category</h2>
     <ul>
@@ -5306,6 +5308,103 @@ const EVENTS = [
     blurb:{en:"The Netherlands Wind Ensemble's New Year's Concert at the Concertgebouw on 1 January, at 13:30 and 16:30. Tickets start from €51.50, or €37.50 for children, plus a €5 booking fee.",
            nl:"Het Nieuwjaarsconcert van het Nederlands Blazers Ensemble in het Concertgebouw op 1 januari, om 13:30 en 16:30. Tickets starten vanaf €51,50, of €37,50 voor kinderen, plus €5 boekingskosten."},
     url:"https://www.concertgebouw.nl/concerten/46174444-nieuwjaarsconcert-2027---nederlands-blazers-ensemble",
+    org:{name:"Het Concertgebouw",url:"https://www.concertgebouw.nl/"} },
+
+  // ---- Valentine's Day 2027 (listed on /valentines-day/ and /nl/valentijnsdag/; not in This week until week of 8 Feb) ----
+
+  { id:"fpqxl-valentine-special-paradiso-0213", week:"2027-02-08", cats:["queer","nightlife","music"], recur:"oneoff", valTags:["nights","friends-solo","queer"], season:"valentines",
+    name:"FPQXL Valentine Special",
+    hood:{en:"Leidseplein, Centrum",nl:"Leidseplein, Centrum"}, lat:52.3622, lng:4.8838,
+    when:{en:"Sat 13 Feb",nl:"za 13 feb"}, time:{en:"From 23:30 (18+)",nl:"Vanaf 23:30 (18+)"},
+    days:["2027-02-13"],
+    addr:{en:"Paradiso (Main Hall and Basement), Weteringschans 6-8, Amsterdam",nl:"Paradiso (Grote Zaal en Kelder), Weteringschans 6-8, Amsterdam"},
+    price:{en:"€17, no membership needed",nl:"€17, geen lidmaatschap nodig"},
+    blurb:{en:"A queer Valentine's night at Paradiso with pop hits, love songs and guilty pleasures. Single, coupled up or out with your best friend, everyone is welcome.",
+           nl:"Een queer Valentijnsavond in Paradiso met pophits, liefdesliedjes en guilty pleasures. Single, verliefd of met je beste vriend(in): iedereen is welkom."},
+    url:"https://www.paradiso.nl/en/program/fpqxl-valentine-special/2918737",
+    org:{name:"Paradiso",url:"https://www.paradiso.nl/"} },
+
+  { id:"winter-of-love-valentine-special-lofi-0213", week:"2027-02-08", cats:["nightlife","music"], recur:"oneoff", valTags:["nights","friends-solo"], season:"valentines",
+    name:"Winter of Love: Valentine Special",
+    hood:{en:"Sloterdijk, Nieuw-West",nl:"Sloterdijk, Nieuw-West"}, lat:52.391255, lng:4.824222,
+    when:{en:"Sat 13 Feb",nl:"za 13 feb"}, time:{en:"13:00–22:00",nl:"13:00–22:00"},
+    days:["2027-02-13"],
+    addr:{en:"Basisweg 63, Amsterdam",nl:"Basisweg 63, Amsterdam"},
+    price:{en:"€32.50 early bird, €35 regular, €40 last tickets, plus €2.95 fee",nl:"€32,50 early bird, €35 regulier, €40 laatste tickets, plus €2,95 servicekosten"},
+    blurb:{en:"A daytime Valentine's edition of Winter of Love, with house music from 13:00 to 22:00 at Basisweg 63. The loyalty tickets are sold out; other tickets are still on sale.",
+           nl:"Een Valentijnseditie van Winter of Love overdag, met housemuziek van 13:00 tot 22:00 aan de Basisweg 63. De loyalty-tickets zijn uitverkocht; andere tickets zijn nog te koop."},
+    url:"https://shop.weeztix.com/58808472-7548-11f1-8e27-d65b0659bc31?shop_code=ftcz5kwy" },
+
+  { id:"paint-partner-portrait-zoku-0213", week:"2027-02-08", cats:["workshops","art"], recur:"oneoff", valTags:["creative","date-night"], season:"valentines",
+    name:"Paint Your Partner Portrait at Zoku",
+    hood:{en:"Weesperbuurt, Centrum",nl:"Weesperbuurt, Centrum"}, lat:52.3639, lng:4.9068,
+    when:{en:"Sat 13 Feb",nl:"za 13 feb"}, time:{en:"14:00–17:00",nl:"14:00–17:00"},
+    days:["2027-02-13"],
+    addr:{en:"Zoku Amsterdam (rooftop), Weesperstraat 105, Amsterdam",nl:"Zoku Amsterdam (dakterras), Weesperstraat 105, Amsterdam"},
+    price:{en:"€100–110",nl:"€100–110"},
+    blurb:{en:"A three-hour guided painting workshop on the Zoku rooftop, where you paint a portrait of your partner on acrylic canvas. No experience needed, and you can sip a drink while you paint.",
+           nl:"Een begeleide schilderworkshop van drie uur op het dak van Zoku, waar je een portret van je partner schildert op acryldoek. Ervaring is niet nodig, en je kunt tijdens het schilderen een drankje nemen."},
+    url:"https://www.eventbrite.nl/e/tickets-special-valentine-3h00-paint-your-partner-portrait-zoku-amsterdam-2005991244813",
+    org:{name:"Art & Sky",url:"https://www.eventbrite.nl/o/art-sky-115591549231"} },
+
+  { id:"valentine-soap-making-czaar-peterstraat-0214", week:"2027-02-08", cats:["workshops"], recur:"oneoff", valTags:["creative","date-night","friends-solo"], season:"valentines",
+    name:"Valentine's Special: Soap Making Workshop",
+    hood:{en:"Czaar Peterbuurt, Centrum",nl:"Czaar Peterbuurt, Centrum"}, lat:52.3693469, lng:4.9285551,
+    when:{en:"Sun 14 Feb",nl:"zo 14 feb"}, time:{en:"11:00–13:00",nl:"11:00–13:00"},
+    days:["2027-02-14"],
+    addr:{en:"Czaar Peterstraat 74, Amsterdam",nl:"Czaar Peterstraat 74, Amsterdam"},
+    price:{en:"€40–45",nl:"€40–45"},
+    blurb:{en:"A two-hour melt-and-pour workshop where you make two soap bars each, with a choice of more than 20 fragrances. Come with a partner, a friend or on your own.",
+           nl:"Een workshop van twee uur waarin je zelf twee zeepjes maakt, met keuze uit meer dan 20 geuren. Kom met je partner, een vriend(in) of alleen."},
+    url:"https://www.eventbrite.nl/e/valentines-special-soap-making-workshop-tickets-2005080345288",
+    org:{name:"Farah",url:"https://www.eventbrite.nl/o/farah-79939848113"} },
+
+  { id:"valentine-jar-coaster-czaar-peterstraat-0214", week:"2027-02-08", cats:["workshops","art"], recur:"oneoff", valTags:["creative","date-night","friends-solo"], season:"valentines",
+    name:"Valentine's Special: Jar & Coaster Workshop",
+    hood:{en:"Czaar Peterbuurt, Centrum",nl:"Czaar Peterbuurt, Centrum"}, lat:52.3693469, lng:4.9285551,
+    when:{en:"Sun 14 Feb",nl:"zo 14 feb"}, time:{en:"14:00–16:00",nl:"14:00–16:00"},
+    days:["2027-02-14"],
+    addr:{en:"Czaar Peterstraat 74, Amsterdam",nl:"Czaar Peterstraat 74, Amsterdam"},
+    price:{en:"€35–40",nl:"€35–40"},
+    blurb:{en:"A two-hour Jesmonite workshop where you cast a marbled coaster and a small jar in colours you choose. Beginners are welcome, and all materials are included.",
+           nl:"Een workshop van twee uur met Jesmonite, waarin je een gemarmerd onderzetter en een klein potje giet in kleuren naar keuze. Beginners zijn welkom en alle materialen zijn inbegrepen."},
+    url:"https://www.eventbrite.nl/e/valentines-special-make-your-own-jar-coaster-workshop-tickets-2005080481696",
+    org:{name:"Farah",url:"https://www.eventbrite.nl/o/farah-79939848113"} },
+
+  { id:"valentine-botanical-perfume-wildernis-0214", week:"2027-02-08", cats:["workshops"], recur:"oneoff", valTags:["creative","date-night"], season:"valentines",
+    name:"Valentine's Special: Make a Botanical Perfume Together",
+    hood:{en:"Oud-West, West",nl:"Oud-West, West"}, lat:52.3676725, lng:4.8721159,
+    when:{en:"Sun 14 Feb",nl:"zo 14 feb"}, time:{en:"18:00–20:30",nl:"18:00–20:30"},
+    days:["2027-02-14"],
+    addr:{en:"Wildernis, Bilderdijkstraat 165F, Amsterdam",nl:"Wildernis, Bilderdijkstraat 165F, Amsterdam"},
+    price:{en:"€165.80 per ticket, which covers two people",nl:"€165,80 per ticket, geldig voor twee personen"},
+    blurb:{en:"Ava Botanica guides you through making a natural perfume together at Wildernis, among the plants, with tea and music. You each take home a 15 ml bottle of the same blend, or share one 30 ml bottle.",
+           nl:"Ava Botanica begeleidt jullie bij het samen maken van een natuurlijke parfum bij Wildernis, tussen de planten, met thee en muziek. Jullie nemen allebei een flesje van 15 ml met dezelfde geur mee, of delen één fles van 30 ml."},
+    url:"https://hipsy.nl/event/274182-valentijnsspecial-samen-een-botanisch-parfum-maken",
+    org:{name:"Ava Botanica",url:"https://hipsy.nl/event/274182-valentijnsspecial-samen-een-botanisch-parfum-maken"} },
+
+  { id:"valentine-classics-at-the-movies-concertgebouw-0214", week:"2027-02-08", cats:["music"], recur:"oneoff", valTags:["concerts","date-night"], season:"valentines",
+    name:"Valentine Classics at the Movies",
+    hood:{en:"Museumplein, Zuid",nl:"Museumplein, Zuid"}, lat:52.3564, lng:4.8795,
+    when:{en:"Sun 14 Feb",nl:"zo 14 feb"}, time:{en:"20:15–22:15",nl:"20:15–22:15"},
+    days:["2027-02-14"],
+    addr:{en:"Het Concertgebouw (Main Hall), Concertgebouwplein 10, Amsterdam",nl:"Het Concertgebouw (Grote Zaal), Concertgebouwplein 10, Amsterdam"},
+    price:{en:"€29–59 including drinks, plus a €5 fee per order",nl:"€29–59 inclusief drankjes, plus €5 servicekosten per bestelling"},
+    blurb:{en:"The Göttingen Symphony Orchestra plays music from romantic films in the Main Hall, conducted by Nicholas Milton. The films themselves are not shown.",
+           nl:"Het Göttinger Symphonie Orchester speelt filmmuziek over de liefde in de Grote Zaal, onder leiding van Nicholas Milton. De films zelf worden niet getoond."},
+    url:"https://www.concertgebouw.nl/en/concerts/43714220-valentine-classics-at-the-movies",
+    org:{name:"Het Concertgebouw",url:"https://www.concertgebouw.nl/"} },
+
+  { id:"love-you-madly-concertgebouw-0214", week:"2027-02-08", cats:["music"], recur:"oneoff", valTags:["concerts","date-night"], season:"valentines",
+    name:"Love You Madly: Valentine's jazz at the Concertgebouw",
+    hood:{en:"Museumplein, Zuid",nl:"Museumplein, Zuid"}, lat:52.3564, lng:4.8795,
+    when:{en:"Sun 14 Feb",nl:"zo 14 feb"}, time:{en:"20:15–22:00",nl:"20:15–22:00"},
+    days:["2027-02-14"],
+    addr:{en:"Het Concertgebouw (Recital Hall), Concertgebouwplein 10, Amsterdam",nl:"Het Concertgebouw (Kleine Zaal), Concertgebouwplein 10, Amsterdam"},
+    price:{en:"€27–29, plus a €5 fee per order",nl:"€27–29, plus €5 servicekosten per bestelling"},
+    blurb:{en:"Three Dutch jazz acts in the Recital Hall: the Ben van Gelder Trio, pianist Evan van der Feen with singer Carolina Gemmell, and bass clarinettist Joris Roelofs.",
+           nl:"Drie Nederlandse jazzacts in de Kleine Zaal: het Ben van Gelder Trio, pianist Evan van der Feen met zangeres Carolina Gemmell en basklarinettist Joris Roelofs."},
+    url:"https://www.concertgebouw.nl/en/concerts/46330238-love-you-madly---celebrate-valentine-in-the-concertgebouw",
     org:{name:"Het Concertgebouw",url:"https://www.concertgebouw.nl/"} },
 
   // ---- 14 – 23 Aug ----

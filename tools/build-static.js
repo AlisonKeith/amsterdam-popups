@@ -3,6 +3,7 @@
 //   this-week.html         plain HTML list of this week's events (with Event JSON-LD), for crawlers, AI search and readers without JavaScript
 //   christmas/index.html   season-long Christmas page (EN);  nl/kerst/index.html  Dutch pair
 //   new-years-eve/index.html  season-long New Year's Eve page (EN);  nl/oud-en-nieuw/index.html  Dutch pair
+//   valentines-day/index.html  season-long Valentine's Day page (EN);  nl/valentijnsdag/index.html  Dutch pair
 //   oliebollen/index.html  season-long oliebollen stands page (EN);  nl/oliebollen/index.html  Dutch pair
 //   unmissable/index.html  weekly '5 unmissable pop-ups' shortlist (EN);  nl/onmisbaar/index.html  Dutch pair
 //   <slug>/index.html      one plain page per category (this week's events in it, with Event JSON-LD)
@@ -332,7 +333,7 @@ ${faqs.map(f => `    <h3>${esc(f.q)}</h3>\n    <p>${f.a}</p>`).join("\n")}
   </section>\n`;
 }
 
-const item = (e, L, h) => { const T = TXT[L], end = lastDayOf(e); return `    <li id="e-${esc(e.id)}"${end ? ` data-end="${end}"` : ""}${e.nyeTags && e.nyeTags.length ? ` data-nye-tags="${e.nyeTags.map(esc).join(" ")}"` : ""}>
+const item = (e, L, h) => { const T = TXT[L], end = lastDayOf(e); return `    <li id="e-${esc(e.id)}"${end ? ` data-end="${end}"` : ""}${(e.nyeTags || e.valTags) && (e.nyeTags || e.valTags).length ? ` data-nye-tags="${(e.nyeTags || e.valTags).map(esc).join(" ")}"` : ""}>
       <article>
         <${h}>${esc(eventName(e, L))}</${h}>
         <p class="meta">${e.cats.map(c => esc(catBy[c] ? catBy[c].label[L] : c)).join(" · ")}${e.recur === "regular" ? " · " + T.regular : ""}</p>
@@ -544,17 +545,20 @@ const HOLIDAY_LINKS = {
   en:[
     ["christmas", "/christmas/", "Christmas"],
     ["nye", "/new-years-eve/", "New Year's Eve"],
+    ["valentines", "/valentines-day/", "Valentine's Day"],
     ["oliebollen", "/oliebollen/", "Oliebollen"]
   ],
   nl:[
     ["christmas", "/nl/kerst/", "Kerst"],
     ["nye", "/nl/oud-en-nieuw/", "Oud en nieuw"],
+    ["valentines", "/nl/valentijnsdag/", "Valentijnsdag"],
     ["oliebollen", "/nl/oliebollen/", "Oliebollen"]
   ]
 };
 const HOLIDAY_CURRENT = {
   "/christmas/":"christmas", "/nl/kerst/":"christmas",
   "/new-years-eve/":"nye", "/nl/oud-en-nieuw/":"nye",
+  "/valentines-day/":"valentines", "/nl/valentijnsdag/":"valentines",
   "/oliebollen/":"oliebollen", "/nl/oliebollen/":"oliebollen"
 };
 const NAV_DROP_JS = `(function(){
@@ -860,11 +864,21 @@ const NYE_FILTER_TAGS = [
   {id:"concerts", en:"Concerts and shows", nl:"Concerten en voorstellingen"}
 ];
 
-function nyeFilterBar(L, events){
+const VAL_FILTER_TAGS = [
+  {id:"date-night", en:"Date night", nl:"Date night"},
+  {id:"friends-solo", en:"Solo or with friends", nl:"Alleen of met vrienden"},
+  {id:"concerts", en:"Concerts", nl:"Concerten"},
+  {id:"nights", en:"Nights out", nl:"Uitgaan"},
+  {id:"creative", en:"Workshops", nl:"Workshops"},
+  {id:"queer", en:"Queer", nl:"Queer"}
+];
+
+function nyeFilterBar(L, events, tags = NYE_FILTER_TAGS){
   const allLabel = L === "nl" ? "Alles" : "All";
   const aria = L === "nl" ? "Filter evenementen" : "Filter events";
   const evWord = n => L === "nl" ? (n === 1 ? "evenement" : "evenementen") : (n === 1 ? "event" : "events");
-  const countOf = id => events.filter(e => Array.isArray(e.nyeTags) && e.nyeTags.includes(id)).length;
+  const tagsOf = e => e.nyeTags || e.valTags;
+  const countOf = id => events.filter(e => Array.isArray(tagsOf(e)) && tagsOf(e).includes(id)).length;
   const chip = (id, label, n, on) => {
     const pressed = on ? "true" : "false";
     const cls = on ? "chip on" : "chip";
@@ -873,7 +887,7 @@ function nyeFilterBar(L, events){
   };
   const buttons = [
     chip("all", allLabel, events.length, true),
-    ...NYE_FILTER_TAGS.map(t => chip(t.id, t[L], countOf(t.id), false))
+    ...tags.map(t => chip(t.id, t[L], countOf(t.id), false))
   ].join("\n");
   return `  <div class="chips" id="nye-chips" hidden role="group" aria-label="${esc(aria)}">
 ${buttons}
@@ -966,7 +980,7 @@ ${siteChrome(L, {alt, skipHref: skipHref || "#list", skipText: skipText || T.ski
   <h1>${esc(h1)}</h1>
 ${headerExtra ? `  <p>${headerExtra.replace(/^\s*·\s*/, "")}</p>
 ` : ""}${lead}
-${hideList ? "" : (nyeFilters ? nyeFilterBar(L, events) : "")}${hideList ? "" : (showMap ? mapSection(L, events) : "")}${hideList ? "" : events.length ? `  <p id="from-today" hidden role="status">${esc(T.fromToday)}</p>
+${hideList ? "" : (nyeFilters ? nyeFilterBar(L, events, Array.isArray(nyeFilters) ? nyeFilters : undefined) : "")}${hideList ? "" : (showMap ? mapSection(L, events) : "")}${hideList ? "" : events.length ? `  <p id="from-today" hidden role="status">${esc(T.fromToday)}</p>
   <ol id="list">
 ${(carry || []).map(e => item(e, L, "h2").replace("<li ", `<li data-until="${carryDay}T${CARRY_UNTIL}" `)).concat(events.map(e => item(e, L, "h2"))).join("\n")}
   </ol>
@@ -1149,6 +1163,45 @@ const nyeNl = listPage({
   nyeFilters:true
 });
 writes.push([path.join("new-years-eve", "index.html"), nyeEn], [path.join("nl", "oud-en-nieuw", "index.html"), nyeNl]);
+
+// ---- season-long Valentine's Day pages ----
+// Events marked season:"valentines" whose last date has not yet passed. Sorted by first date.
+// Like the NYE events, they sit in a future week id (and stay off This week until that week is published).
+const valList = EVENTS
+  .filter(e => e.season === "valentines" && lastDayOf(e) && lastDayOf(e) >= todayISO)
+  .map((e, i) => ({e, i, first: firstDayOf(e)}))
+  .sort((a, b) => a.first.localeCompare(b.first) || a.i - b.i)
+  .map(x => x.e);
+const VAL_ALT = {en:"/valentines-day/", nl:"/nl/valentijnsdag/"};
+const valEn = listPage({
+  L:"en", alt:VAL_ALT,
+  title:"Valentine's Day pop-ups and events in Amsterdam 2027",
+  desc:"Valentine's Day pop-ups and one-off events in Amsterdam around 14 February 2027: concerts, workshops and nights out, with times, prices, a map and links to each organiser.",
+  headerExtra:` · <a href="/this-week.html">${TXT.en.allWeek}</a>`,
+  h1:"Valentine's Day pop-ups and events in Amsterdam",
+  lead:`  <p>Looking for something different on Valentine's Day in Amsterdam? These pop ups and one-off events around 14 February suit couples, friends and anyone going solo. ${TXT.en.check} More events are added as they are announced.</p>\n  <p>${valList.length} events, listed by date.</p>`,
+  events:valList, ld:jsonLd(valList, "en"),
+  footerText:"A season list of Valentine's Day events in Amsterdam around 14 February 2027.",
+  keywords:"Valentine's Day pop-ups Amsterdam, Valentine's Day pop ups, Valentine's popups, things to do Valentine's Day Amsterdam, date night Amsterdam",
+  imageAlt:"Amsterdam Pop-ups — Valentine's Day popups and one-off events in Amsterdam",
+  showMap:true,
+  nyeFilters:VAL_FILTER_TAGS
+});
+const valNl = listPage({
+  L:"nl", alt:VAL_ALT,
+  title:"Valentijnsdag pop-ups en evenementen in Amsterdam 2027",
+  desc:"Pop-ups en eenmalige evenementen voor Valentijnsdag in Amsterdam rond 14 februari 2027: concerten, workshops en uitgaan, met tijden, prijzen, kaart en links naar de organisator.",
+  headerExtra:` · <a href="/nl/deze-week.html">${TXT.nl.allWeek}</a>`,
+  h1:"Pop-ups en evenementen voor Valentijnsdag in Amsterdam",
+  lead:`  <p>Zin in iets anders voor Valentijnsdag in Amsterdam? Deze pop ups en eenmalige evenementen rond 14 februari zijn leuk met je partner, met vrienden of alleen. ${TXT.nl.check} Er komen evenementen bij zodra ze bekend zijn.</p>\n  <p>${TXT.nl.count(valList.length)}, op datum.</p>`,
+  events:valList, ld:jsonLd(valList, "nl"),
+  footerText:"Een seizoenslijst van evenementen voor Valentijnsdag in Amsterdam rond 14 februari 2027.",
+  keywords:"Valentijnsdag pop-ups Amsterdam, Valentijnsdag pop ups, Valentijn popups, uitjes Valentijnsdag Amsterdam, date night Amsterdam",
+  imageAlt:"Amsterdam Pop-ups — popups en eenmalige evenementen voor Valentijnsdag in Amsterdam",
+  showMap:true,
+  nyeFilters:VAL_FILTER_TAGS
+});
+writes.push([path.join("valentines-day", "index.html"), valEn], [path.join("nl", "valentijnsdag", "index.html"), valNl]);
 writes.push(...buildOliebollenPages({
   esc, siteChrome, STYLE, GA_HEAD, consentBlock, hreflang, socialMeta,
   SITE, GENERATED, TXT, browseNav, path
@@ -1814,6 +1867,7 @@ const browseBlock = `<!-- build-static:browse:start -->
     <p class="plain-list-link"><a href="/this-week.html" data-href-en="/this-week.html" data-href-nl="/nl/deze-week.html" data-txt-en="This week's events as a plain list" data-txt-nl="De events van deze week als gewone lijst">This week's events as a plain list</a></p>
     <p class="plain-list-link"><a href="/christmas/" data-href-en="/christmas/" data-href-nl="/nl/kerst/" data-txt-en="Christmas pop-ups and events in Amsterdam" data-txt-nl="Kerst pop-ups en evenementen in Amsterdam">Christmas pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/new-years-eve/" data-href-en="/new-years-eve/" data-href-nl="/nl/oud-en-nieuw/" data-txt-en="New Year's Eve pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor oud en nieuw in Amsterdam">New Year's Eve pop-ups and events in Amsterdam</a></p>
+    <p class="plain-list-link"><a href="/valentines-day/" data-href-en="/valentines-day/" data-href-nl="/nl/valentijnsdag/" data-txt-en="Valentine's Day pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor Valentijnsdag in Amsterdam">Valentine's Day pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/oliebollen/" data-href-en="/oliebollen/" data-href-nl="/nl/oliebollen/" data-txt-en="Oliebollen stands in Amsterdam" data-txt-nl="Oliebollenkramen in Amsterdam">Oliebollen stands in Amsterdam</a></p>
     <h2 id="browse-h" data-txt-en="${TXT.en.browse}" data-txt-nl="${TXT.nl.browse}">${TXT.en.browse}</h2>
     <ul>
@@ -1944,6 +1998,7 @@ The guide is edited by hand and updated every week (Monday to Sunday). Each list
 - Dutch versions: [interactive guide](${SITE}/nl/), [plain list](${SITE}/nl/deze-week.html), and each category page below under /nl/
 - [Christmas pop-ups and events in Amsterdam](${SITE}/christmas/): season-long list of short-run Christmas markets, winter terraces, workshops and light-festival walks (Dutch: [Kerst pop-ups en evenementen in Amsterdam](${SITE}/nl/kerst/))
 - [New Year's Eve pop-ups and events in Amsterdam](${SITE}/new-years-eve/): New Year's Eve and New Year's Day pop-ups, one-off parties, club nights, special dinners and free fireworks shows (Dutch: [Oud en nieuw pop-ups en evenementen in Amsterdam](${SITE}/nl/oud-en-nieuw/))
+- [Valentine's Day pop-ups and events in Amsterdam](${SITE}/valentines-day/): Valentine's Day pop-ups and one-off events around 14 February 2027, such as concerts, workshops and nights out (Dutch: [Valentijnsdag pop-ups en evenementen in Amsterdam](${SITE}/nl/valentijnsdag/))
 - [Oliebollen stands in Amsterdam](${SITE}/oliebollen/): seasonal oliebollen stands for winter 2026, with a map, hours, prices and source links (Dutch: [Oliebollenkramen in Amsterdam](${SITE}/nl/oliebollen/))
 - [Sinterklaas in Amsterdam](${SITE}/sinterklaas/): Sinterklaas events return in mid-November 2027; until then the page points to Christmas pop-ups (Dutch: [Sinterklaas in Amsterdam](${SITE}/nl/sinterklaas/))
 - [5 unmissable pop-ups this week](${SITE}/unmissable/): a short weekly list of unusual places and special one-off pop-ups (Dutch: [5 onmisbare pop-ups deze week](${SITE}/nl/onmisbaar/))
@@ -1983,6 +2038,8 @@ ${[
   urlEntry("/nl/kerst/", lastmod, "weekly", "0.8", XMAS_ALT),
   urlEntry("/new-years-eve/", lastmod, "weekly", "0.8", NYE_ALT),
   urlEntry("/nl/oud-en-nieuw/", lastmod, "weekly", "0.8", NYE_ALT),
+  urlEntry("/valentines-day/", lastmod, "weekly", "0.8", VAL_ALT),
+  urlEntry("/nl/valentijnsdag/", lastmod, "weekly", "0.8", VAL_ALT),
   urlEntry("/oliebollen/", lastmod, "weekly", "0.8", OLIEBOLLEN_ALT),
   urlEntry("/nl/oliebollen/", lastmod, "weekly", "0.8", OLIEBOLLEN_ALT),
   urlEntry("/unmissable/", lastmod, "weekly", "0.8", TOP5_ALT),
@@ -2053,4 +2110,4 @@ ${CONSENT_CSS}
 }
 updatePrivacyConsent();
 
-console.log(`this-week.html: ${list.length} events (${week.label.en}); ${pageCats.length} category pages (${live.length} with events, ${offseasonCats.length} off-season, ${pageCats.length - live.length - offseasonCats.length} empty/noindex); christmas: ${xmasList.length} events; nye: ${nyeList.length} events; llms.txt: ${CATEGORIES.filter(c => !c.retired).length} categories; nl/index.html; sitemap: ${2 * live.length + 2 * offseasonCats.length + 14} URLs, lastmod ${lastmod}`);
+console.log(`this-week.html: ${list.length} events (${week.label.en}); ${pageCats.length} category pages (${live.length} with events, ${offseasonCats.length} off-season, ${pageCats.length - live.length - offseasonCats.length} empty/noindex); christmas: ${xmasList.length} events; nye: ${nyeList.length} events; valentines: ${valList.length} events; llms.txt: ${CATEGORIES.filter(c => !c.retired).length} categories; nl/index.html; sitemap: ${2 * live.length + 2 * offseasonCats.length + 16} URLs, lastmod ${lastmod}`);
