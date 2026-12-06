@@ -207,6 +207,27 @@ const list = EVENTS
   .map(x => x.e);
 if(!list.length) throw new Error(`no events for week ${week.id}`);
 
+// Outgoing week's Sunday events: when the edition is built on that Sunday before 20:00 (Europe/Amsterdam),
+// they stay on the plain list pages (not in counts, maps or JSON-LD) and hide themselves at 20:00 in the browser.
+// POPUPS_BUILD_NOW="YYYY-MM-DDTHH:MM" overrides the clock for tests.
+const CARRY_UNTIL = "20:00";
+const buildNow = (() => {
+  const o = process.env.POPUPS_BUILD_NOW;
+  if(o && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(o)) return {date:o.slice(0, 10), min:(+o.slice(11, 13)) * 60 + (+o.slice(14, 16))};
+  const p = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Amsterdam", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
+  return {date:new Date().toLocaleDateString("en-CA", {timeZone:"Europe/Amsterdam"}),
+          min:(+p.find(x => x.type === "hour").value) * 60 + (+p.find(x => x.type === "minute").value)};
+})();
+const carryDay = (() => {
+  const [y, m, d] = week.id.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+})();
+const carryList = (buildNow.date === carryDay && buildNow.min < 20 * 60)
+  ? EVENTS.filter(e => e.week !== week.id && WEEKS.some(w => w.id === e.week && w.id < week.id) && (e.days || []).includes(carryDay)
+      && !list.some(x => (x.url && x.url === e.url) || eventNameEn(x) === eventNameEn(e)))
+  : [];
+function eventNameEn(e){ const n = e.name; return (n && typeof n === "object") ? (n.en || "") : (n || ""); }
+
 const introHtml = s => esc(s).replace(/\[([^\]]+)\]\((\/[a-z0-9\/-]*)\)/g, '<a href="$2">$1</a>');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const priceText = (e, L) => e.price === null ? TXT[L].free : (e.price && e.price[L]) || "";
@@ -452,12 +473,38 @@ function socialMeta({L, title, desc, url, imageAlt, image, imageWidth, imageHeig
 // Progressive enhancement for plain list pages: with JS, hide events whose last date has
 // already passed (Europe/Amsterdam). If every event is already past (e.g. between editions),
 // leave the full list visible. Without JS the full list and Event JSON-LD stay intact.
-const FROM_TODAY_JS = `function applyFromToday(today){
-  today = today || new Date().toLocaleDateString("en-CA", {timeZone:"Europe/Amsterdam"});
+// Items with data-until="YYYY-MM-DDTHH:MM" are the outgoing week's Sunday events, kept for the
+// Sunday an edition is staged: they show until that Amsterdam time and then hide on their own.
+const FROM_TODAY_JS = `function amsNow(){
+  var d, h, m;
+  try {
+    var p = new Intl.DateTimeFormat("en-GB", {timeZone:"Europe/Amsterdam", hour:"2-digit", minute:"2-digit", hourCycle:"h23"}).formatToParts(new Date());
+    h = +p.filter(function(x){ return x.type === "hour"; })[0].value;
+    m = +p.filter(function(x){ return x.type === "minute"; })[0].value;
+    d = new Date().toLocaleDateString("en-CA", {timeZone:"Europe/Amsterdam"});
+    if(!isNaN(h) && !isNaN(m)) return {date:d, min:h * 60 + m};
+  } catch(e){}
+  var n = new Date();
+  return {date:n.getFullYear() + "-" + ("0" + (n.getMonth() + 1)).slice(-2) + "-" + ("0" + n.getDate()).slice(-2), min:n.getHours() * 60 + n.getMinutes()};
+}
+function untilPassed(until, now){
+  var date = until.slice(0, 10), mm = until.slice(11).split(":");
+  return now.date > date || (now.date === date && now.min >= (+mm[0]) * 60 + (+mm[1]));
+}
+function applyFromToday(today){
+  var now = amsNow();
+  today = today || now.date;
   var list = document.getElementById("list");
   var status = document.getElementById("from-today");
   if(!list || list.tagName !== "OL") return;
-  var items = list.children, i, end, upcoming = 0;
+  var all = list.children, items = [], i, end, until, upcoming = 0;
+  for(i = 0; i < all.length; i++){
+    until = all[i].getAttribute("data-until");
+    if(until){
+      if(untilPassed(until, now)) all[i].setAttribute("hidden", "");
+      else all[i].removeAttribute("hidden");
+    } else items.push(all[i]);
+  }
   for(i = 0; i < items.length; i++){
     end = items[i].getAttribute("data-end");
     if(!end || end >= today) upcoming++;
@@ -474,7 +521,8 @@ const FROM_TODAY_JS = `function applyFromToday(today){
   }
   if(status) status.removeAttribute("hidden");
 }
-applyFromToday();`;
+applyFromToday();
+setInterval(function(){ applyFromToday(); }, 60000);`;
 
 const ABOUT_ALT = {en:"/about/", nl:"/nl/over/"};
 
@@ -894,7 +942,7 @@ const NYE_FILTER_JS = `(function(){
 })();
 `;
 
-function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText}){
+function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, carry, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText}){
 
   const T = TXT[L], url = alt[L];
   return `<!DOCTYPE html>
@@ -920,7 +968,7 @@ ${headerExtra ? `  <p>${headerExtra.replace(/^\s*·\s*/, "")}</p>
 ` : ""}${lead}
 ${hideList ? "" : (nyeFilters ? nyeFilterBar(L, events) : "")}${hideList ? "" : (showMap ? mapSection(L, events) : "")}${hideList ? "" : events.length ? `  <p id="from-today" hidden role="status">${esc(T.fromToday)}</p>
   <ol id="list">
-${events.map(e => item(e, L, "h2")).join("\n")}
+${(carry || []).map(e => item(e, L, "h2").replace("<li ", `<li data-until="${carryDay}T${CARRY_UNTIL}" `)).concat(events.map(e => item(e, L, "h2"))).join("\n")}
   </ol>
   <script>
 ${FROM_TODAY_JS}
@@ -946,7 +994,7 @@ const thisWeek = listPage({
   desc:`All ${list.length} pop-ups and one-off events in Amsterdam this week (${week.label.en}): markets, food, art, family and culture, with dates, times, venues, prices and organiser links.`,
   h1:`Things to do in Amsterdam this week, ${week.label.en}`,
   lead:`  <p>${list.length} temporary and one-off events this week: markets, food, art, family and culture, from supper clubs to comedy, music and nightlife. Every listing is checked on the organiser's own page. Times and prices can change, so check the organiser's link before you go.</p>`,
-  events:list, ld:jsonLd(list, "en")
+  events:list, carry:carryList, ld:jsonLd(list, "en")
 });
 const dezeWeek = listPage({
   L:"nl", alt:WEEK_ALT,
@@ -954,7 +1002,7 @@ const dezeWeek = listPage({
   desc:`Alle ${list.length} pop-ups en eenmalige evenementen in Amsterdam deze week (${week.label.nl}): markten, eten, kunst, gezin en cultuur, met data, tijden, locaties, prijzen en links naar de organisator.`,
   h1:`Wat te doen in Amsterdam deze week, ${week.label.nl}`,
   lead:`  <p>${list.length} tijdelijke en eenmalige evenementen deze week: markten, eten, kunst, gezin en cultuur, van supperclubs tot comedy, muziek en nachtleven. ${TXT.nl.check}</p>`,
-  events:list, ld:jsonLd(list, "nl")
+  events:list, carry:carryList, ld:jsonLd(list, "nl")
 });
 
 // ---- category pages ----
@@ -989,7 +1037,7 @@ function catPage(c, L){
     headerExtra:` · <a href="${L === "nl" ? "/nl/deze-week.html" : "/this-week.html"}">${T.allWeek}</a>`,
     h1:T.catH1(label),
     lead:`  <p>${esc(week.label[L])} · ${T.count(evs.length)}</p>\n  <p>${introHtml(CAT_PAGES[c.id][L].intro)} ${T.check}</p>`,
-    events:evs, ld:jsonLd(evs, L),
+    events:evs, carry:carryList.filter(e => e.cats.includes(c.id)), ld:jsonLd(evs, L),
     showMap:c.id === "sinterklaas"
   });
 }

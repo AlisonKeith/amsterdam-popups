@@ -8305,6 +8305,25 @@ function previewDateISO(){
 function todayISO(){
   return previewDateISO() || new Date().toLocaleDateString("en-CA", { timeZone:"Europe/Amsterdam" });
 }
+/* Minutes since midnight in Amsterdam (Intl first, device clock as fallback).
+   ?time=HH:MM works with ?date= for previews, like the date preview. */
+function amsterdamMinutes(){
+  try {
+    const q = new URLSearchParams(location.search).get("time");
+    const m = q && q.match(/^(\d{1,2}):(\d{2})$/);
+    if(m && previewDateISO()) return (+m[1]) * 60 + (+m[2]);
+  } catch(e){}
+  try {
+    const parts = new Intl.DateTimeFormat("en-GB", { timeZone:"Europe/Amsterdam", hour:"2-digit", minute:"2-digit", hourCycle:"h23" }).formatToParts(new Date());
+    const h = +parts.find(p => p.type === "hour").value, mi = +parts.find(p => p.type === "minute").value;
+    if(!isNaN(h) && !isNaN(mi)) return h * 60 + mi;
+  } catch(e){}
+  const n = new Date();
+  return n.getHours() * 60 + n.getMinutes();
+}
+/* Sunday carry-over: the outgoing week's Sunday events stay up until 20:00 Amsterdam time. */
+const CARRY_UNTIL_MIN = 20 * 60;
+function carryWindowOpen(){ return amsterdamMinutes() < CARRY_UNTIL_MIN; }
 function mondayOf(iso){
   const [y,m,d] = iso.split("-").map(Number);
   const dt = new Date(Date.UTC(y, m-1, d));
@@ -8646,23 +8665,27 @@ function eventStillOn(ev){
 }
 function eventHasEnded(ev){
   const last = lastDayISO(ev);
-  return last !== null && last < todayISO();
+  if(last === null) return false;
+  if(last < todayISO()) return true;
+  /* After the 20:00 cut-off the outgoing week's Sunday events move to the archive. */
+  return last === todayISO() && ev.week < currentWeek.id && todayISO() < currentWeek.id && !carryWindowOpen();
 }
 /* On the Sunday a new edition goes live, last week's events still on today stay in
-   "This week" until midnight (Amsterdam time). An event re-listed in the new week
-   (same link or name) shows once, as the new-week card, and keeps today's date for the day filters.
-   KEEP_TODAY is the off switch: set it to true to bring that carry-over back. */
-const KEEP_TODAY = false;
+   "This week" until 20:00 Amsterdam time (CARRY_UNTIL_MIN), then move to the archive on their own.
+   An event re-listed in the new week (same link or name) shows once, as the new-week card,
+   and keeps today's date for the day filters.
+   KEEP_TODAY is the off switch for this carry-over. */
+const KEEP_TODAY = true;
 function weekTwinKey(ev){ return ev.url || eventName(ev, "en"); }
 function carryoverState(){
   const empty = { list:[], hidden:new Set(), extraDays:{} };
   const prev = WEEKS.find(w => w.id === addDaysISO(currentWeek.id, -7));
-  if(!KEEP_TODAY || !prev || todayISO() >= currentWeek.id) return empty;
+  if(!KEEP_TODAY || !prev || todayISO() >= currentWeek.id || !carryWindowOpen()) return empty;
   const cur = EVENTS.filter(e => e.week === currentWeek.id);
   const twin = {};
   cur.forEach(e => { twin[weekTwinKey(e)] = e; twin[eventName(e, "en")] = e; });
   const st = { list:[], hidden:new Set(), extraDays:{} };
-  EVENTS.filter(e => e.week === prev.id && eventStillOn(e)).forEach(e => {
+  EVENTS.filter(e => e.week === prev.id && eventStillOn(e) && (e.days || []).includes(todayISO())).forEach(e => {
     st.hidden.add(e.id);
     const tw = twin[weekTwinKey(e)] || twin[eventName(e, "en")];
     if(tw) st.extraDays[tw.id] = (st.extraDays[tw.id] || []).concat(e.days || []);
@@ -9324,6 +9347,16 @@ renderHousePromos();
 renderChips();
 renderThisWeek();
 injectEventSchema();
+/* A page left open on Sunday drops the carried-over events at 20:00 without a reload. */
+(function(){
+  let wasOpen = carryoverState().list.length > 0 || carryoverState().hidden.size > 0;
+  if(!wasOpen) return;
+  const timer = setInterval(() => {
+    if(carryWindowOpen()) return;
+    clearInterval(timer);
+    renderThisWeek(); renderArchive();
+  }, 30000);
+})();
 // /#tip (used by the About page and the house promos) opens the tip form;
 // /#archive opens the archive (used by the site header on generated pages).
 if(location.hash === "#tip" || location.hash === "#archive") switchView(location.hash.slice(1));
