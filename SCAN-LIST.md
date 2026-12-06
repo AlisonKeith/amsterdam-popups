@@ -66,6 +66,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | ARMA | Museumkwartier, Zuid (pop-ups) | https://armastore.com/pages/the-arma-apartment-pop-up | — | archive, git history | — |
 | Bart's Pop-up Store (Prinsengracht) | Negen Straatjes, Centrum | https://www.prinsengrachtpopup.nl/ | — | archive | — |
 | Bijou's Vintage (At Our Vintage) | Negen Straatjes, Centrum | URL unverified | — | archive, git history | — |
+| Bobby Rose Jewelry | De 9 Straatjes, Grachtengordel, Centrum (holiday/summer pop-up at Berenstraat 24, 1016 GH; no permanent shop) | https://bobbyrosejewelry.com/pages/pop-up-store | @bobbyrosejewelry | added 6 Dec 2026 (Alison sent the Christmas pop-up lead; judged a clearly good source) | Amsterdam handmade jewellery brand by Sousha Arendse. Scan the pop-up page and homepage for the twice-yearly Nine Streets shop (summer and holiday). Also https://bobbyrosejewelry.com/ and about https://bobbyrosejewelry.com/pages/about-us. The 23 Nov 2026 – 3 Jan 2027 holiday pop-up is verified and banked as pending (not published). Skip ordinary webshop hours and plain online sales. |
 | Chiara's Food / La Bottega | De Pijp | https://chiarasfood.nl/ | — | archive | — |
 | de Bijenkorf Amsterdam (Dam) | Centrum | https://www.debijenkorf.nl/evenementen | — | core list | Events page lists all stores; filter for Amsterdam / Dam. |
 | ENJJOIN | Negen Straatjes, Centrum | URL unverified | — | archive, git history | Archive listing used Instagram only; the profile redirected to a login wall, so the handle could not be verified and no website loaded. |
@@ -393,7 +394,7 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 Landlords, sample-sale aggregators and pop-up shortlists, approved by Alison on 22 Nov 2026. Sample sales found from these sources are held for Alison's review one by one (she approved Rhea individually). Plain sales stay out.
 
 - Pop-up Amsterdam (https://popup.amsterdam/en): pop-up space landlord, Rosmarijnsteeg 6; tenants rotate.
-- Pop-up store Berenstraat 24 (https://de9straatjes.nl/en/winkel/pop-up-store-berenstraat24nl/111641895444059087): Negen Straatjes pop-up unit.
+- Pop-up store Berenstraat 24 (https://www.berenstraat24.nl/ and https://de9straatjes.nl/en/winkel/pop-up-store-berenstraat24nl/111641895444059087): Negen Straatjes pop-up unit (~20 m² shop in a 1650 listed building). Current holiday tenant Bobby Rose Jewelry is banked as pending, 6 Dec 2026.
 - Pop-up Plaza, Berenstraat (https://popupplaza.nl/tijdelijke-winkelruimte-huren/amsterdam/berenstraat/120303): temporary shop space listings.
 - The Storefront, The Nine Streets (https://www.thestorefront.com/search/amsterdam/the-nine-streets/retail): retail pop-up space listings.
 - We Love Sample Sales, Amsterdam (https://www.welovesamplesales.nl/samplesales-per-provincie/Noord-Holland/Amsterdam/5566/ and this-month list https://www.welovesamplesales.nl/permaand/deze-maand).
