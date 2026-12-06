@@ -105,7 +105,7 @@ Weekend items for 21–22 Nov: Vleck Wijnen 20th anniversary festival and Feest 
 | Art, Design & Vintage Markt / An Afternoon with the Collectors | 12 Dec 2026 | 11:00–17:00 (not the list's 10:00–18:00) | De Passage, De Hallen, Amsterdam (page does not give a street number; vendors: info@works-of-art.eu) | not stated on the De Hallen page | https://www.dehallen-amsterdam.nl/agenda/art-design-vintage-markt-6 | 21 Nov | Markets, Art & Design, Fashion | verified; one-off or occasional series. De Hallen is already on the scan list. |
 | IJ-Hallen flea market | 12–13 Dec 2026 | 09:00–16:30 (early bird from 06:00). Official tickets page; the public agenda homepage was already showing January 2027 dates. | IJ-Hallen, NDSM-Plein 1, 1033 WC Amsterdam-Noord (not "NDSM Loods") | Adults €6.50; children 4–11 €3; early bird €11 | https://visitors.ijhallen.nl/tickets.php (organiser ticket shop). Location and standard prices also on https://ijhallen.nl/ | 21 Nov | Markets | verified; regular flea-market series (flag for Alison). Already on the scan list. |
 | NoordOogst Klazenmarkt (buitenmarkt / outdoor market) | 5 Dec 2026 | Time conflict on the organiser's own pages: agenda lists 10:00–15:00; event page body says you can visit 11:00–16:00; event header shows start 10:00. Not 10:00–18:00. | Meteorenweg 272–280, 1035 RN Amsterdam (Noord) | not stated | https://noordoogst.org/evenement/klazenmarkt-dec26/ and https://noordoogst.org/agenda/ | 21 Nov | Markets, Food | needs recheck: event is real, but opening hours conflict on the organiser pages. |
-| Javaplein Vintage Market | Claimed 12 Dec 2026 | Aggregators say 10:00–17:00; not read on an organiser page | Javaplein, Amsterdam-Oost (aggregators give 1095 CJ) | Aggregators say free | No readable organiser page. Instagram @javaplein_vintage_markt is login-walled. | 21 Nov | Markets, Fashion | unverifiable — hours, address and price only on aggregators. |
+| Javaplein Vintage Market | 12 Dec 2026 (date now on organiser site) | Hours still not on an organiser page (aggregators conflict 10:00–17:00 vs 10:00–16:00) | Javaplein, Amsterdam-Oost (aggregators disagree 1095 CJ vs 1094 HW) | Price not on organiser page | Organiser site https://vintagemarktamsterdam.nl confirms the 12 Dec date on Javaplein and links @javaplein_vintage_markt. Hours, exact address and price still not on that page (updated 6 Dec 2026). Do not list until hours and price are on an organiser page. | 21 Nov; date rechecked 6 Dec | Markets, Fashion | unverifiable — hours and price still only on aggregators. |
 | Vleck 20 Years Anniversary @ de Ceuvel (tasting; professionals' day, but wine lovers may also join if they missed 21 Nov) | 23 Nov 2026 | 12:00–19:00 | Café de Ceuvel, Amsterdam Noord (organiser text; street address not on the Vleck tasting page — usually Korte Papaverweg 4) | €20 p.p. for the tasting (max 6 tickets). Winemakers' dinner separately via www.deceuvel.nl. | https://vleck.nl/speciale-proeverij/ | 21 Nov | Drink | verified; one-off. Confirm de Ceuvel street address if listed. Saturday 21 Nov festival is staged on `weekend-adds-1121` (advance tickets sold out; try at the door). |
 | Feest op zondag: Sinterklaas (ages 6+, weekly Sunday party with a Sinterklaas theme) | Sundays 22 Nov, 29 Nov and 6 Dec 2026 (15 Nov already passed) | 12:00–16:00, drop-in until 15:30 | Feestwinkel, Wereldmuseum Amsterdam, Linnaeusstraat 2, Amsterdam | Free with museum admission | https://amsterdam.wereldmuseum.nl/nl/zien-en-doen/activiteiten/sinterklaas and the series page https://amsterdam.wereldmuseum.nl/nl/zien-en-doen/activiteiten/iedere-zondag-feest | 21 Nov | Sinterklaas, Family, Workshops | verified; regular weekly series (flag for Alison). 22 Nov is staged on `weekend-adds-1121` (not published). |
 
@@ -624,3 +624,69 @@ Draft NL blurb: “Modeconsultant Willeke van der Zijde van Silk Styling geeft e
 - **Duo exhibition Kim Zoutewelle & Anne Harbers** (glass and photography), on view Sunday 6 December 2026 to Monday 18 January 2027. Opening was today, Sunday 6 December, 15:00–19:00 (already under way; too late to add as tonight’s opening). Visit during shop hours (Wed–Sun). No ticket price stated. Short-run art show in a shop/gallery — possible Art listing for this week and later, but not banked as a one-off. https://chptr.amsterdam/agenda
 
 No NYE or other holiday event found on the CHPTR agenda besides the 19–20 Dec Christmas market and the December gift box (a shop product, not an event).
+
+
+## Weekly AMS “Kerstkriebels” carousel check, plus extra leads, Sun 6 Dec 2026
+
+Checked the 18-item @weekly_ams carousel (posted about 4 Dec) against live main (origin/main `bd57d75`) and this bank. Screenshots were private, so the check used Alison’s transcribed list; a possible unlabelled 7th slide could not be inspected. Do not re-verify already listed items. Do not add 6 Dec (today) events. Staged live-week passes are on branch `edition-batch-2026-12-06` only — not merged to main. Alison asked not to publish this batch yet.
+
+### Already live on the site (not re-verified)
+
+- Art, Design & Vintage Market at De Hallen, Sat 12 Dec, 11:00–17:00, free — live this week (`dehallen-art-design-vintage-1212`). Not on the Christmas page (no `season:"christmas"`).
+- The Creative Lab Holiday Gift Shop — live (`dehallen-holiday-gift-shop` / `creative-lab-gift-shop-1208`), on the Christmas page, Tue–Sun 11:30–18:30 until 20 Dec.
+- CABINET festive edition — live (`cabinet-feesteditie`), also on the Christmas page. Site hours: Sat 12 Dec 10:00–19:00 and Sun 13 Dec 10:00–17:00 (the carousel said 10:00–19:00 both days; not rechecked).
+- Duurzame Kerstmarkt at De Ceuvel — live 12–13 Dec and 19–20 Dec, both on the Christmas page.
+- Christmas market at Het Stadscafé, Sun 13 Dec, 12:00–18:00, free — live, on the Christmas page.
+- The Maker Market XL, 19–23 Dec — live, on the Christmas page. Site hours: Sat 11:00–20:00 and Sun–Wed 11:00–17:00 (the carousel said 11:00–17:00 every day; not rechecked).
+
+### Today only (Sun 6 Dec) — noted, not added
+
+- Christmas Market at TAAL Coffee, J.J. Cremerplein 34H, 10:00–16:00 — not on the site.
+- True Love Winter Pop-up Market at Kas Keerweer, 12:00–18:00 — not on the site.
+
+### Banked here (later week, 14–20 Dec)
+
+- **Pure Markt Kersteditie**, Park Frankendael, Sunday 20 December 2026, 11:00–17:00. Verified on https://puremarkt.nl/agenda/ (“Agenda 2026”: “Zondag 20 december 11-17 uur Park Frankendael”) and https://puremarkt.nl/locaties/park-frankendael/ (the regular December “zondag voor kerst”). A later “Zondag 19 december” on the agenda sits under the provisional 2027 list (19 Dec 2027 is a Sunday). Price not stated on those pages — do not invent free entry (the previous 29 Nov Frankendael listing used “No entry price stated”). Christmas-page candidate (organiser wording is the regular December Sunday-before-Christmas market, not a separately branded kerstmarkt). Recurring Pure Markt at Frankendael was previously approved. Status: verified, for the 14–20 Dec edition.
+- **Wereldmuseum free Saturday and Sunday evening openings**, Linnaeusstraat 2, 19 December 2026 – 17 January 2027, 19:00–22:00, free. Verified on the current Amsterdam Light Night page (not the stale /gratis-avondbezoek page, which is still last year’s Knotted / Fri–Sun edition dated 18 January 2026): https://amsterdam.wereldmuseum.nl/en/whats-on/activities/amsterdam-light-night and https://amsterdam.wereldmuseum.nl/nl/zien-en-doen/activiteiten/amsterdam-light-night. The route includes Rafael Lozano-Hemmer’s interactive light installation Resurgent Streams (Amsterdam Light Festival), plus DISCO, Play! / Speel! and the permanent collection. Booking is not mentioned for this evening series (registration with a QR code is described only for the separate 12 Dec Light Night). Five weekends:
+
+  - Sat 19 & Sun 20 Dec, 19:00–22:00
+  - Sat 26 & Sun 27 Dec, 19:00–22:00
+  - Sat 2 & Sun 3 Jan, 19:00–22:00
+  - Sat 9 & Sun 10 Jan, 19:00–22:00
+  - Sat 16 & Sun 17 Jan, 19:00–22:00
+
+  Christmas/holiday-season candidate. The canal Amsterdam Light Festival Edition 15 is already listed on the site (`amsterdam-light-festival-15` and this-week card `amsterdam-light-festival-15-1207`); this museum evening series is not. Status: verified, bank for 14–20 Dec onward.
+
+### Staged on edition-batch-2026-12-06 (live week; not published)
+
+- **CHPTR styling evening**, Fri 11 Dec, 18:00–21:30, free, https://luma.com/4oh5zyrc — already approved by Alison. Venue: curated shop/gallery with a café in Rivierenbuurt, Zuid. Not a Christmas-page item.
+- **The Artisan Market at Uncommon Bar**, Sun 13 Dec, 15:30–17:30, free, https://uncommonams.com/products/the-artisan-market (also listed at https://uncommonams.com/pages/events). Verified: €0.00, InStock. Venue: specialty coffee shop by day and natural-wine bar Thu–Sat night in Oud-West — a proper public café/bar, not a dive. Not strongly Christmas-branded; no `season:"christmas"`.
+- **A Christmas Carol by Orange Theatre Company** at KIT LIVE, Linnaeusstraat 2A — short-run play, staged pending Alison’s yes (also a political-play flag). Not previously listed. Verified on https://www.orangetheatrecompany.com/upcomingproductions and the ticket shop https://orangetheatrecompany.stager.co/shop/achristmascarol (checked 6 Dec). Remaining performances (from the shop; no shows Mon 7 or Tue 8 Dec):
+
+  - Wed 9 Dec, 20:00
+  - Thu 10 Dec, 20:00
+  - Fri 11 Dec, 20:00
+  - Sat 12 Dec, 14:00
+  - Sat 12 Dec, 20:00
+  - Sun 13 Dec, 14:00
+  - Sun 13 Dec, 17:00
+
+  The upcoming-productions page still says Sun 13 Dec at 20:00 plus a second show at 17:00; the shop (what you can book) lists 14:00 and 17:00 only, no 20:00 — the staged schedule follows the shop. Running time 90 minutes, no interval, in English, age 7+. Tickets €28.50, student tickets €18.50 in the shop (the company page still says student tickets €17, show your card at the door). Royal Box €303 (six tickets, snacks and bubbly) is sold out on Fri 11 Dec only. Regular and student tickets were InStock for every remaining performance (not sold out). Christmas-page candidate (staged with `season:"christmas"`). Venue: KIT LIVE, a proper theatre space at the Royal Tropical Institute / Wereldmuseum campus. Organiser text says the 2026 adaptation was inspired by the rise of fascism — flag as a short-run and political play for Alison to decide.
+
+  Draft EN blurb (also on the branch): “Orange Theatre Company brings an English adaptation of A Christmas Carol to KIT LIVE, set in a 1930s Alpine town where Scrooge rebrands Christmas as 'Xmas', with carols and a satirical edge on greed. The show runs 90 minutes with no interval.”
+
+### Missing / unverified / out — not staged
+
+- The Festive Edit at Gorgo Lunchroom, Thu 10 Dec, 18:00–22:00, Staringplein 22 — no organiser page found (gorgolunchroom.com 404; Instagram @gorgolunchroom did not show this pop-up). Unverified.
+- Javaplein Vintage Kerstmarkt, Sat 12 Dec — date now confirmed on https://vintagemarktamsterdam.nl; hours and price still not on an organiser page (aggregators conflict). Not stageable. See table row above.
+- Winter Studio Sale, Sensitive Boy Ceramics, Vespuccistraat 35H, Sat 12 & Sun 13 Dec, 10:00–16:00 — no event page found (Instagram @sensitiveboi). Flag as a possible plain studio sale.
+- Brocante with Le Temps Perdu at De Willem, Sun 13 Dec — still unverified (no organiser page; De Willem Linktree has no brocante). See earlier bank note.
+- Sale Open Studio: Milou Broersen, Sun 13 Dec, 10:30–16:00, Doctor Jan van Breemenstraat 1A — miloubroersen.com has the address and an “Until X-mas…” shop banner, but no 13 Dec open-studio event. Flag as a possible plain studio sale; unverified.
+- Winter Vondelland at ’t Blauwe Theehuis, Sun 13 Dec, 12:00–17:00 — verified on https://brouwerijhetij.nl/activiteiten/winter-vondelland: every Sunday, 12:00–17:00, free; 13 Dec is an XXL edition with live music (also 22 Nov and 17 Jan). Recurring weekly café winter terrace at the well-known round teahouse in Vondelpark, not a makers’ market. Flagged, not auto-staged.
+- Kerstmarkt + 1-jarig bestaan, De Kleine Bes, Sat 19 & Sun 20 Dec — unverified. Instagram @dekleinebes post “GRAND OPENING - KERSTMARKT – 19 t/m 21 december” looks like the 2025 opening, not confirmed as the 2026 anniversary; dekleinebes.nl did not load.
+- Kerstmarkt bij METRO, Sun 20 Dec, 12:00–17:00 — no organiser page found.
+- **Le Creuset Signature Boutique**, Van Baerlestraat 36, Fri 18 Dec 2026, 14:00–18:00 — Instagram lead only (@lecreusetnederland, 5 Dec: gold engraved knob, “A gift to cherish for years to come”). No event page on lecreuset.nl (6 Dec): product search for “graveren”, “amsterdam” and “18-12-2026” returned no results; the store finder https://www.lecreuset.nl/nl_NL/stores.html did not list this date in the fetched HTML. Comparable Le Creuset engraving sessions in other countries are typically tied to a qualifying purchase, which would make this a store sales promotion (plain sale, out). Without an official page confirming it is a public one-off engraving event (open to anyone, price, whether a purchase is required), do not bank or list. Status: UNVERIFIED; treat as a likely sales promotion until the official page says otherwise.
+
+### Other live-week find, not staged
+
+- **Amsterdam Light Night** at Wereldmuseum, Sat 12 Dec, programme 16:00–19:00 (museum closes 19:00): live music by Ntjam Rosie and an artist talk with Rafael Lozano-Hemmer. Registration required (Enviso ticket widget, QR confirmation). Price not visible on the static page, so not staged. Same official page as the evening series above. This is separate from the already-listed canal Light Festival Light Nights.
