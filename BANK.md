@@ -502,3 +502,30 @@ Next step: ask Alison yes/no then — is €65–70 cheap enough under the Activ
 
 Draft blurb EN: “Sunnyside Amsterdam hosts a 45-minute Pilates class on a heated saloon boat, sailing from the H'ART Museum dock on the Amstel. Six one-hour sessions run on Saturday 13 and 20 February; mats, a towel and a water bottle are included.”
 NL: “Sunnyside Amsterdam geeft een pilatesles van 45 minuten op een verwarmde salonboot, die vertrekt bij het H'ART Museum aan de Amstel. Er zijn zes sessies van een uur, op zaterdag 13 en 20 februari; matten, een handdoek en een bidon zitten bij de prijs.”
+
+## Valentine's Day 2027 sweep, Sun 6 Dec 2026 (week of 8–14 Feb 2027; on /valentines-day/ and /nl/valentijnsdag/, commit b70a219)
+Verified on organiser pages 6 Dec 2026. All dated 12–14 Feb, so in the week Mon 8 – Sun 14 Feb 2027; they appear on the Valentine's page now and in This week only when that edition is published. Data ids are in index.html (season "valentines").
+- FPQXL Valentine Special, Paradiso, Sat 13 Feb, from 23:30, €17, 18+, queer club night. https://www.paradiso.nl/en/program/fpqxl-valentine-special/2918737
+- Winter of Love: Valentine Special, Lofi, Basisweg 63, Sat 13 Feb 13:00–22:00, early bird €32.50 / regular €35 / last €40 + €2.95 fee (loyalty tier sold out). Organiser's Weeztix shop only; Lofi's own agenda does not list it yet, recheck. https://shop.weeztix.com/58808472-7548-11f1-8e27-d65b0659bc31?shop_code=ftcz5kwy
+- Paint Your Partner Portrait (Art & Sky), Zoku rooftop, Sat 13 Feb 14:00–17:00, €100–110. https://www.eventbrite.nl/e/tickets-special-valentine-3h00-paint-your-partner-portrait-zoku-amsterdam-2005991244813
+- Soap Making Workshop (Farah), Czaar Peterstraat 74, Sun 14 Feb 11:00–13:00, €40–45. https://www.eventbrite.nl/e/valentines-special-soap-making-workshop-tickets-2005080345288
+- Jar & Coaster Workshop (Farah), Czaar Peterstraat 74, Sun 14 Feb 14:00–16:00, €35–40. https://www.eventbrite.nl/e/valentines-special-make-your-own-jar-coaster-workshop-tickets-2005080481696
+- Botanical Perfume for two (Ava Botanica), Wildernis, Bilderdijkstraat 165F, Sun 14 Feb 18:00–20:30, €165.80 per ticket for two. https://hipsy.nl/event/274182-valentijnsspecial-samen-een-botanisch-parfum-maken
+- Valentine Classics at the Movies, Concertgebouw Main Hall, Sun 14 Feb 20:15–22:15, €29–59 incl. drinks + €5 per order. https://www.concertgebouw.nl/en/concerts/43714220-valentine-classics-at-the-movies
+- Love You Madly (jazz), Concertgebouw Recital Hall, Sun 14 Feb 20:15–22:00, from €27 + €5 per order. https://www.concertgebouw.nl/en/concerts/46330238-love-you-madly---celebrate-valentine-in-the-concertgebouw
+
+Held, not published (needs Alison or a recheck):
+- Erotic Poetry Night: Valentine Special, Tolhuistuin, Sun 14 Feb, €19.70. Verified on Paradiso page; explicit erotic content ("from tender to explicit"). needs Alison.
+- Valentine's Couples Weekend (2-day tantra for couples), Sat 13–Sun 14 Feb, Zuidermolenweg 7, €450.80 per couple, Hipsy. Tantra, couples only; needs Alison.
+- Galentine's Evening for Women (tantra workshop), Fri 12 Feb 19:00–23:00, Zuidermolenweg 7, €99.80, Hipsy. Women only, tantra; needs Alison. https://hipsy.eu/event/263706-galentines-evening-for-women-feminine-wisdom-tantra-workshop
+- Adempauze XL Valentijn, Sun 14 Feb 09:30–16:30, Riekerweg 15, €135.80, women only retreat day (Hipsy); needs Alison.
+- When We Met Events matchmaking, Nido cocktail bar, Fri 12 Feb 20:00–23:00, €15–30. Limited to hetero singles aged 25–40; needs Alison.
+- Rembrandt van Wine Valentine's Day special (paint & sip), Koningin Wilhelminaplein 7, Sun 14 Feb 12:30–14:30. AllEvents only; not on rembrandtvanwine.nl calendar yet; recheck.
+- Boogie House Valentines Day, Supperclub, Singel 460: sources disagree (DJ Guide Sat 13 Feb, Mood Sun 14 Feb), not on boogiehouse.nl; recheck.
+- Valentine Party (1 Year Anniversary), Sportcentrum Ookmeer, Sat 13 Feb 22:00–05:00, €13–15 (i-ticketz page unreadable without JS; AllEvents text only); recheck.
+- Boom Chicago Valentine's Day show: page found is undated and sold-out package wording, probably 2026; recheck for 14 Feb 2027.
+- Candlelight Valentine's (Fever, Amsterdam): Fever page shows no tickets yet; recheck.
+- Kriterion Valentine's film/cabaret: site blocks fetches (bot check); last year's Instagram post only. Check in a browser.
+- Free Slow Swing Workshop (Jazz Events Amsterdam), KNSM-Laan 311, Sun 14 Feb 17:30: AllEvents only, no organiser page found; recheck.
+Out of area or not Valentine's: Back 2 The Future F*ck Valentinesday (Veenendaal), Anti-Valentine Club (Delft), Nevertheless Date Night (Purmerend), flowerovlove (Bitterzoet, ordinary gig), Mothica / Frankie Stew (Melkweg, ordinary gigs).
+Banked for its own week (not Valentine's): Chocolate Festival Amsterdam, 20–21 Feb 2027 (listed by Rick Steves; organiser page https://www.chocoladefestival.amsterdam/en/english; dates/venue not yet read, needs verification before the 15–21 Feb edition).

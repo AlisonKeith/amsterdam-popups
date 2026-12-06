@@ -697,3 +697,6 @@ Approved one by one in chat. Scan each for the whole programme, including Christ
 | EDGE Workspaces (Luma calendar) | Citywide | https://luma.com/lpgf01a1 | — | approved by Alison 6 Dec 2026 | Open workshops and networking events. |
 | 020 Run Culture (Luma calendar) | Citywide | https://luma.com/ftc46757 | — | approved by Alison 6 Dec 2026 | Free, open running group: Sport. Check each run is open to anyone and has something special (e.g. themed run). |
 | WestWeelde | Westergasfabriek, Klönneplein 4 | https://westweelde.nl/events | — | approved by Alison 6 Dec 2026 | Big event hall (De Unie, De Liefde, Het Restaurant): Nightlife. Prices usually only in the ticket shop. |
+
+## Valentine's sweep, Sun 6 Dec 2026
+Checked for 12–14 Feb 2027: paradiso.nl, concertgebouw.nl, Eventbrite NL (Valentine searches), Hipsy, Weeztix, DJ Guide, Podiuminfo daily agenda (12–14 Feb), Boom Chicago, Fever Candlelight, Rembrandt van Wine, Lofi, Tolhuistuin via Paradiso. 8 events found and published on the Valentine's page. Recheck weekly until 14 Feb: Boom Chicago, Fever Candlelight, Rembrandt van Wine calendar, Lofi agenda, Kriterion (browser needed), Melkweg and Bimhuis for Valentine specials.
