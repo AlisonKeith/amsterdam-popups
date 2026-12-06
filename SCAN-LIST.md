@@ -673,3 +673,16 @@ No new sources were added. One plain-fetch pass over every agenda URL above (no 
 | TikTok (Amsterdam pop-up searches) | 200 | page read | no | 0 |
 | Stadsarchief Amsterdam | 403 | blocked/failed | no | 0 |
 | Patagonia Amsterdam | 200 | page read | no | 0 |
+
+## New sources approved by Alison, Sun 6 Dec 2026
+Approved one by one in chat. Scan each for the whole programme, including Christmas, NYE and other holiday events.
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Het Zonnehuis | Tuindorp Oostzaan, Noord; Zonneplein 30 | https://zonnehuis.amsterdam | — | approved by Alison 6 Dec 2026 | Restored church run by Stadsherstel: concerts, family shows and one-offs (e.g. Zambomba Flamenca, 12 Dec). Check each show is not sold out. |
+| Het Stadscafé | Westerpark, West; Haarlemmerweg | https://het-stadscafe.nl/agenda | — | approved by Alison 6 Dec 2026 | Neighbourhood café-restaurant that hosts markets (Kerstmarkt 13 Dec). |
+| Circus Zanzara | Westergas, Westerpark | https://www.zanzara.nl | — | approved by Alison 6 Dec 2026 | Family circus at Westergas every Christmas holiday; ticket page https://www.zanzara.nl/circustheater-tickets shows no prices. |
+| Epicenter (Luma calendar) | Citywide | https://luma.com/uteug6lz | — | approved by Alison 6 Dec 2026 | Startup and tech hub: Business & Networking. |
+| EDGE Workspaces (Luma calendar) | Citywide | https://luma.com/lpgf01a1 | — | approved by Alison 6 Dec 2026 | Open workshops and networking events. |
+| 020 Run Culture (Luma calendar) | Citywide | https://luma.com/ftc46757 | — | approved by Alison 6 Dec 2026 | Free, open running group: Sport. Check each run is open to anyone and has something special (e.g. themed run). |
+| WestWeelde | Westergasfabriek, Klönneplein 4 | https://westweelde.nl/events | — | approved by Alison 6 Dec 2026 | Big event hall (De Unie, De Liefde, Het Restaurant): Nightlife. Prices usually only in the ticket shop. |
