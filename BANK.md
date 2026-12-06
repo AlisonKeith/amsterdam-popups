@@ -433,9 +433,9 @@ Status: not banked. Added to SCAN-LIST. Watch the homepage for the next edition.
   NL: “Joëlle Wehkamp en Marieke van The Gangsters d'Amour openen hun jaarlijkse kerst-pop-up om de hoek van het Amstelveld. Je vindt er handgemaakte cadeaus van de twee makers, met feestelijke muziek.”
   Schedule: Fri 11 Dec, 15:00–20:00; Sat 12 Dec, 11:00–19:00.
 
-## From Alison's Instagram lead, 6 Dec 2026 (Bobby Rose Jewelry holiday pop-up) — PENDING, not published
+## From Alison's Instagram lead, 6 Dec 2026 (Bobby Rose Jewelry holiday pop-up)
 
-- Bobby Rose Jewelry holiday pop-up, Berenstraat 24, 1016 GH Amsterdam (De 9 Straatjes, Grachtengordel, Centrum). Mon 23 Nov 2026 – Sun 3 Jan 2027, so it runs through the LIVE 7–13 Dec week and later weeks to 3 Jan. Christmas-page candidate (seasonal pop-up; can go on the Christmas page ahead of time). Do not publish until Alison says yes.
+- Bobby Rose Jewelry holiday pop-up, Berenstraat 24, 1016 GH Amsterdam (De 9 Straatjes, Grachtengordel, Centrum). Mon 23 Nov 2026 – Sun 3 Jan 2027. Status: Alison yes 6 Dec. Published 6 Dec on the 7–13 Dec edition (homepage and this-week list, EN and NL) and the Christmas page, commit 7569a2e. This-week copy id bobby-rose-holiday-popup-1207 (days 7–13 Dec only; when: “Daily, Mon 7 – Sun 13 Dec (runs until 3 Jan)”). Season copy id bobby-rose-holiday-popup, week 2026-11-23, season christmas, days 23 Nov 2026 – 3 Jan 2027 (same pattern as Winter Market Leidseplein / The Creative Lab). Organiser link: https://bobbyrosejewelry.com/pages/pop-up-store. Price not stated (not marked free). Coordinates 52.37046, 4.88340. Categories: Fashion & Vintage, Pop-up Shops, Christmas.
   Hours (official pop-up page, checked 6 Dec): Monday 11:00–18:00; Tuesday–Saturday 10:00–18:00; Sunday 12:00–18:00. No Christmas, Boxing Day or New Year hour changes are listed.
   Start date 23 November is from the 1 Nov 2026 Instagram announcement (https://www.instagram.com/bobbyrosejewelry/p/DfMk1YtOH_L/). The official page does not repeat the start date; it says "Our Holiday Pop-Up is now open" and "Now open until 3 January 2027". Header banner: "Pop-Up Store in Amsterdam: Nov 2026". This is the 2026–27 season, not last year. (A 22 Nov 2026 bank note already had this as an unverified lead: "Negen Straatjes, 23 Nov–3 Jan (address not published)". Address and hours are now on the official page.)
   Brand: Amsterdam handmade jewellery brand by founder and designer Sousha Arendse (about eight years). Pieces are gold-filled or high-quality gold-plated, with materials from the Middle East; there is also a vintage collection. They open a pop-up in the Nine Streets twice a year (summer and holiday). Webshop prices on 6 Dec from €35 to €795 (everyday pieces mostly €35–€189; vintage higher). Entry price is not stated (do not mark as free). Not a plain sale: a temporary shop to try on collections and meet the makers, including an exclusive tennis collection.
@@ -444,9 +444,9 @@ Status: not banked. Added to SCAN-LIST. Watch the homepage for the next edition.
   Also: https://bobbyrosejewelry.com/ and https://www.instagram.com/bobbyrosejewelry/
   About: https://bobbyrosejewelry.com/pages/about-us
   Coordinates 52.37046, 4.88340 (Nominatim, Berenstraat 24, 1016 GH).
-  Categories: Fashion & Vintage first, then Pop-up Shops, Christmas. recur: one-off / limited seasonal run (they do this twice a year). Suggested id: bobby-rose-holiday-popup-1123.
-  Status: verified on the organiser's own pop-up page, 6 Dec 2026 (Europe/Amsterdam). Pending Alison's yes before publishing to the 7–13 Dec edition or the Christmas page. Also bank for later weeks through 3 Jan (14–20 Dec, 21–27 Dec, 28 Dec–3 Jan).
-  Draft blurb EN: “Amsterdam handmade jewellery brand Bobby Rose opens its twice-yearly holiday pop-up in the Nine Streets, where you can try on the latest gold-filled collections and vintage pieces in person. Open until 3 January.”
+  Categories: Fashion & Vintage first, then Pop-up Shops, Christmas. recur: one-off / limited seasonal run (they do this twice a year).
+  Banked for later this-week editions through 3 Jan: add copies like bobby-rose-holiday-popup-1214 (week of 14–20 Dec), -1221 (21–27 Dec) and -1228 (28 Dec–3 Jan), days for that week only, no season tag (the season copy already covers the Christmas page until 3 Jan). Same hours: Mon 11:00–18:00, Tue–Sat 10:00–18:00, Sun 12:00–18:00.
+  Blurb EN (as published): “Amsterdam handmade jewellery brand Bobby Rose opens its twice-yearly holiday pop-up in the Nine Streets, where you can try on the latest gold-filled collections and vintage pieces in person. Open until 3 January.”
   NL: “Het Amsterdamse handgemaakte sieradenmerk Bobby Rose heeft zijn feestdagen-pop-up weer geopend in de 9 Straatjes, waar je de nieuwste collecties en vintage stukken kunt passen. Open tot 3 januari.”
   Hours line: Mon 11:00–18:00, Tue–Sat 10:00–18:00, Sun 12:00–18:00.
 
