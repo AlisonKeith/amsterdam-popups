@@ -393,7 +393,8 @@ Hashtags: `#AmsterdamPopUp`, `#VintagePopUp`, `#popupstore`.
 
 Landlords, sample-sale aggregators and pop-up shortlists, approved by Alison on 22 Nov 2026. Sample sales found from these sources are held for Alison's review one by one (she approved Rhea individually). Plain sales stay out.
 
-- Pop-up Amsterdam (https://popup.amsterdam/en): pop-up space landlord, Rosmarijnsteeg 6; tenants rotate.
+- Pop-up Amsterdam (https://popup.amsterdam/): pop-up space landlord, Rosmarijnsteeg 6; tenants rotate. The old /en path 404s; the homepage is Dutch-only. The site does not name current tenants. Noted 6 Dec 2026: space advertised as not available for pop-ups in 2027.
+- Mulier Collective (https://www.instagram.com/muliercollective/): recurring women-owned pop-up collective (no website or Linktree found). Past Amsterdam editions at Pop-up Amsterdam, Rosmarijnsteeg 6 (e.g. 17–23 Nov 2025 and 16–29 March 2026). Added 6 Dec 2026 (Alison sent the Instagram lead; judged a clearly good recurring source). Scan the Instagram bio and posts for new Amsterdam dates. Their 3–23 Dec 2026 “Royal Christmas Fair” is the official market on Lange Voorhout in The Hague, out of area — see BANK.md.
 - Pop-up store Berenstraat 24 (https://www.berenstraat24.nl/ and https://de9straatjes.nl/en/winkel/pop-up-store-berenstraat24nl/111641895444059087): Negen Straatjes pop-up unit (~20 m² shop in a 1650 listed building). Current holiday tenant Bobby Rose Jewelry published 6 Dec 2026 (commit 7569a2e); banked for later weeks through 3 Jan.
 - Pop-up Plaza, Berenstraat (https://popupplaza.nl/tijdelijke-winkelruimte-huren/amsterdam/berenstraat/120303): temporary shop space listings.
 - The Storefront, The Nine Streets (https://www.thestorefront.com/search/amsterdam/the-nine-streets/retail): retail pop-up space listings.

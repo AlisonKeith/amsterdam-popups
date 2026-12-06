@@ -529,3 +529,13 @@ Held, not published (needs Alison or a recheck):
 - Free Slow Swing Workshop (Jazz Events Amsterdam), KNSM-Laan 311, Sun 14 Feb 17:30: AllEvents only, no organiser page found; recheck.
 Out of area or not Valentine's: Back 2 The Future F*ck Valentinesday (Veenendaal), Anti-Valentine Club (Delft), Nevertheless Date Night (Purmerend), flowerovlove (Bitterzoet, ordinary gig), Mothica / Frankie Stew (Melkweg, ordinary gigs).
 Banked for its own week (not Valentine's): Chocolate Festival Amsterdam, 20–21 Feb 2027 (listed by Rick Steves; organiser page https://www.chocoladefestival.amsterdam/en/english; dates/venue not yet read, needs verification before the 15–21 Feb edition).
+
+## From Alison's Instagram lead, 6 Dec 2026 (Mulier Collective / Royal Christmas Fair) — OUT OF AREA, do not publish
+
+Alison asked about a “royal Christmas fair” from @muliercollective (bio: “NEXT EDITION: Royal Christmas Fair 03.12.–23.12.2026”; pinned map: Rosmarijnsteeg 6, 1012 RP Amsterdam). Checked 6 Dec 2026 (Europe/Amsterdam). Do not list, do not put on the Christmas page, do not publish.
+
+- The dates match the official Royal Christmas Fair in The Hague, not an Amsterdam event. Thu 3 – Wed 23 Dec 2026, daily 12:00–21:00, free. Lange Voorhout (historic centre; wooden chalets on a formal tree-lined avenue among palaces and embassies). Already open (opened 3 Dec). Organiser page: https://royalchristmasfair.nl/. Also @royalchristmasfairthehague. The standhouders page has no public exhibitor list.
+- Rosmarijnsteeg 6 is Pop-up Amsterdam (https://popup.amsterdam/), a rotating hireable pop-up shop at the entrance to the Nine Streets. Mulier used it for 17–23 Nov 2025 and 16–29 March 2026 (the March dates were also on a “Just seen” post). The landlord site does not list a December 2026 “Royal Christmas Fair” there.
+- Mulier Collective has no website or Linktree; fallback organiser link for their own editions is https://www.instagram.com/muliercollective/. Added to SCAN-LIST on 6 Dec for future Amsterdam pop-ups.
+- Featured makers from the Instagram profile (Baagz, Mayala Home, ThePrintedCat, Phixi, Julia Bridge Studio) were not found listing this fair on their own sites; they may be from a past Amsterdam edition. Julia Bridge’s site currently points to a pop-up shop at Singel 412, not this fair.
+- Doubts: Instagram profile and posts could not be fetched (429 / login wall), so Mulier’s standholder role is inferred from the bio dates matching the Hague fair, not from a named exhibitor list. Official FAQ once says “17 days”, but 3–23 Dec is 21 days; the homepage and local news use 21 days / 3–23 Dec.
