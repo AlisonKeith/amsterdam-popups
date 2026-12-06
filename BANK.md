@@ -576,3 +576,27 @@ Alison approved this for the bank (week of Mon 14 – Sun 20 Dec), not for main 
 - Draft NL blurb: “Le French Café in Oost en Champagne Courtier organiseren een eenmalige proefmiddag: een welkomstglas Courtier-champagne, een vijfgangen-walkinglunch, en champagnes en Bourgognewijnen om te proeven. Tickets kosten €75, alles inbegrepen.”
 
 **Leave out:** Le French Café’s New Year’s Eve dinner (Diner de la Saint-Sylvestre), Thursday 31 December 2026, 17:00–22:00, Javastraat 42. 4 courses €69.50 p.p. or 5 courses €82.50 p.p., seating between 17:00 and 19:30. Listed on https://lefrenchcafe.nl/agenda/. Alison said to leave it out (6 Dec 2026). Do not add it to the bank as a listing, and do not put it on the NYE page.
+
+
+## Christmas brocante at De Willem x Le Temps Perdu — UNVERIFIED, live week, Sun 6 Dec 2026
+Alison’s lead: Sunday 13 December 2026, 12:00–17:00, Willems Restaurant (De Willem), Haarlemmerplein 58, with Le Temps Perdu Brocante & Vintage (Oud-West). Instagram collab post by @dewillem.amsterdam and @le.temps.perdu.brocante, posted about 2 Dec, caption along the lines of “it’s time for a brocante again”. Vintage market; Willem’s glühwein and sweets. The market is the event (a restaurant hosting a vintage market). Christmas-page candidate. Live week 7–13 Dec — do not publish until Alison’s yes.
+
+Checked 6 Dec 2026 (Europe/Amsterdam):
+- Not already listed (only an old Vietti dinner at Haarlemmerplein 58, and a different Stadsherstel brocante fair).
+- De Willem agenda (https://de-willem.nl/agenda/) does not list a 13 Dec brocante. “Kerst in de poort” (https://de-willem.nl/agenda/kerst-in-de-poort/, published 3 Nov 2026) is the Christmas dinner on 24 and 26 December, not a market. The only brocante agenda page is the past third edition, Sunday 24 August 2025, 12:00–18:00 (https://de-willem.nl/agenda/brocante-bij-de-willem/): Le Temps Perdu in the restaurant, Bakkerij Wolf breads, Willem wines; “a ticket is not needed, the market is open to everyone.” Post sitemap last updated 27 Nov 2026; no new brocante page.
+- The ~2 Dec 2026 Instagram collab post could not be retrieved (profile pages are login-walled; no public web index of that caption; no post URL). Without that organiser page, date, hours, price and the glühwein/sweets detail are unverified. Do not use the August 2025 page or a venue homepage as the event link.
+- Venue type: neighbourhood restaurant and café on Haarlemmerplein (restaurant at 58, café at 66) — a proper sit-down place, not a dive.
+- Price: unconfirmed for this edition. The August 2025 edition was free (no ticket).
+- Status: `UNVERIFIED-pending-review`. Flag for Alison with the draft blurbs below; best organiser link is the Instagram collab post URL, once she has it.
+
+Draft EN blurb: “Le Temps Perdu Brocante & Vintage fills Willem’s restaurant on Haarlemmerplein with French vintage and brocante, while the house pours glühwein and puts out sweets.”
+Draft NL blurb: “Le Temps Perdu Brocante & Vintage vult het restaurant van De Willem op het Haarlemmerplein met Franse vintage en brocante, terwijl het huis glühwein schenkt en zoetigheid neerzet.”
+
+## & Threads Connect — source check, no upcoming events, Sun 6 Dec 2026
+Alison sent the past-events view of the Luma calendar: https://luma.com/andthreadsconnect?period=past. Public calendar (api_id cal-9gdbIvWfgBr1D18). & Threads Connect is a small Amsterdam workshop organiser (Shobha Rajkarne and Sohini Appana): “small hands-on workshops… Come as you are. Leave with something made, something learnt.” Own site https://andthreadsconnect.com, Instagram @and_threads_connect. No membership tiers; tickets do not need approval. Not members-only, not political or heavy-gender. Past events were workshops, not business/networking (the site also mentions yoga and career labs — judge those if they appear).
+
+Checked 6 Dec 2026 (Europe/Amsterdam): no upcoming events in the next three weeks, or at all. Luma `upcoming_event_count` 0; `calendar/get-items` upcoming empty; the website `/api/events` is `{"events":[]}`. Two past events only, both at CHPTR 01, Rijnstraat 205, Amsterdam-Zuid (municipality OK):
+- Painting Autumn Colours In Watercolour, Fri 23 Oct 2026, 16:00–17:30, €25, https://luma.com/hwr8zu8b (artist Esra Ustundag).
+- Japanese Calligraphy Workshop (Shodō): One Character, Your Story, Sat 21 Nov 2026, 15:00–17:30, €45, https://luma.com/0i49wzcd (calligrapher Rena Huang).
+
+Nothing to bank. Added to SCAN-LIST as a clearly good source.

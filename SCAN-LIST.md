@@ -154,7 +154,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | De Trut | Oud-West | https://www.trutfonds.nl/en/agenda-and-line-up.html | — | archive | — |
 | De Vlug — Artist's Incubator | Westerpark | URL unverified | — | archive | No official website loaded; Instagram redirected to a login wall. |
 | De Vondeltuin | Vondelpark, Zuid | https://devondeltuin.nl/ | — | archive | — |
-| De Willem | Haarlemmerbuurt, Centrum | https://de-willem.nl/agenda/ | — | archive | — |
+| De Willem | Haarlemmerbuurt, Centrum | https://de-willem.nl/agenda/ | @dewillem.amsterdam | archive; Instagram note added 6 Dec 2026 | Restaurant at Haarlemmerplein 58 and café at 66. One-off markets (e.g. brocante with Le Temps Perdu) are often announced only on Instagram, not on the agenda — scan both. |
 | Dokhuis (Plantage Dok) | Plantage, Centrum | https://plantagedok.nl/ | — | archive | — |
 | Dominicuskerk | Centrum | https://dominicusamsterdam.nl/ | — | archive | — |
 | Felix Meritis | Grachtengordel, Centrum | https://felixmeritis.nl/programma/ | — | archive, git history | — |
@@ -396,6 +396,7 @@ Landlords, sample-sale aggregators and pop-up shortlists, approved by Alison on 
 - Pop-up Amsterdam (https://popup.amsterdam/): pop-up space landlord, Rosmarijnsteeg 6; tenants rotate. The old /en path 404s; the homepage is Dutch-only. The site does not name current tenants. Noted 6 Dec 2026: space advertised as not available for pop-ups in 2027.
 - Mulier Collective (https://www.instagram.com/muliercollective/): recurring women-owned pop-up collective (no website or Linktree found). Past Amsterdam editions at Pop-up Amsterdam, Rosmarijnsteeg 6 (e.g. 17–23 Nov 2025 and 16–29 March 2026). Added 6 Dec 2026 (Alison sent the Instagram lead; judged a clearly good recurring source). Scan the Instagram bio and posts for new Amsterdam dates. Their 3–23 Dec 2026 “Royal Christmas Fair” is the official market on Lange Voorhout in The Hague, out of area — see BANK.md.
 - FLOCK (https://www.instagram.com/flock.studio.shop/): vintage studio shop. Held a Christmas pop-up at Soho House Amsterdam, Spuistraat 210, on 5–6 Dec 2026, 12:00–18:00 (already under way when the lead arrived; ended Sun 6 Dec — not listed). Added 6 Dec 2026 from Alison’s lead as a source for future pop-ups. Scan Instagram for new Amsterdam dates.
+- Le Temps Perdu Brocante & Vintage (https://www.instagram.com/le.temps.perdu.brocante/): Amsterdam vintage and brocante pop-ups (French finds), often in Oud-West (Eerste Helmersstraat; Kas Keerweer) and as a recurring market at De Willem, Haarlemmerplein 58. Added 6 Dec 2026 from Alison’s lead; judged a clearly good recurring source. Scan Instagram for new Amsterdam dates (no own website; letempsperdu.nl is a different eetcafé in Boxtel). They also appear in Utrecht and Amstelveen — Amsterdam municipality only. TikTok @letempsperdubroca is a secondary lead. A reported Christmas brocante at De Willem on Sun 13 Dec 2026 could not be verified on the organiser pages (not on De Willem’s agenda; the ~2 Dec Instagram collab post was not retrieved) — see BANK.md.
 - Pop-up store Berenstraat 24 (https://www.berenstraat24.nl/ and https://de9straatjes.nl/en/winkel/pop-up-store-berenstraat24nl/111641895444059087): Negen Straatjes pop-up unit (~20 m² shop in a 1650 listed building). Current holiday tenant Bobby Rose Jewelry published 6 Dec 2026 (commit 7569a2e); banked for later weeks through 3 Jan.
 - Pop-up Plaza, Berenstraat (https://popupplaza.nl/tijdelijke-winkelruimte-huren/amsterdam/berenstraat/120303): temporary shop space listings.
 - The Storefront, The Nine Streets (https://www.thestorefront.com/search/amsterdam/the-nine-streets/retail): retail pop-up space listings.
@@ -700,6 +701,13 @@ Approved one by one in chat. Scan each for the whole programme, including Christ
 | EDGE Workspaces (Luma calendar) | Citywide | https://luma.com/lpgf01a1 | — | approved by Alison 6 Dec 2026 | Open workshops and networking events. |
 | 020 Run Culture (Luma calendar) | Citywide | https://luma.com/ftc46757 | — | approved by Alison 6 Dec 2026 | Free, open running group: Sport. Check each run is open to anyone and has something special (e.g. themed run). |
 | WestWeelde | Westergasfabriek, Klönneplein 4 | https://westweelde.nl/events | — | approved by Alison 6 Dec 2026 | Big event hall (De Unie, De Liefde, Het Restaurant): Nightlife. Prices usually only in the ticket shop. |
+
+## Sources judged clearly good, Sun 6 Dec 2026
+Added from Alison’s leads, without a separate yes (29 Nov rule: add clearly good sources, ask only about doubtful ones).
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| & Threads Connect | Citywide (past workshops at CHPTR 01, Rijnstraat 205, Amsterdam-Zuid) | https://luma.com/andthreadsconnect and https://andthreadsconnect.com | @and_threads_connect | added 6 Dec 2026 (Alison sent the past-events Luma calendar; judged clearly good) | Public, ticketed, small hands-on workshops (calligraphy, watercolour; site also mentions yoga and career labs). No membership tiers; no approval needed to book. Hosts: Shobha Rajkarne and Sohini Appana. Scan the Luma calendar and the site’s /api/events. Workshops go in Workshops; a career lab would go in Business & Networking; skip ordinary weekly classes. As of 6 Dec 2026 there were no upcoming dates on Luma or the website (two past events only: watercolour Fri 23 Oct 2026, 16:00–17:30, €25; Japanese calligraphy Sat 21 Nov 2026, 15:00–17:30, €45). Nothing to bank this week. |
 
 ## Valentine's sweep, Sun 6 Dec 2026
 Checked for 12–14 Feb 2027: paradiso.nl, concertgebouw.nl, Eventbrite NL (Valentine searches), Hipsy, Weeztix, DJ Guide, Podiuminfo daily agenda (12–14 Feb), Boom Chicago, Fever Candlelight, Rembrandt van Wine, Lofi, Tolhuistuin via Paradiso. 8 events found and published on the Valentine's page. Recheck weekly until 14 Feb: Boom Chicago, Fever Candlelight, Rembrandt van Wine calendar, Lofi agenda, Kriterion (browser needed), Melkweg and Bimhuis for Valentine specials.
