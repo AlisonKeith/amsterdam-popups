@@ -36,6 +36,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 
 | Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
 | --- | --- | --- | --- | --- | --- |
+| Art Amsterdam Spui | Centrum; Spui | https://artamsterdam-spui.com/ | — | added 6 Dec 2026 (Alison verified the site and approved the market) | Regular Sunday open-air art market, March–December, 11:00–18:00, free, weather permitting. The site sometimes fails to load from the box; Alison checked it on 6 Dec. List dates in the live week; later Sundays go to the bank. Regular events still need her yes the first time. |
 | Bersama Film Festival | Various | https://bersamafilmfestival.nl/ | — | archive, git history | — |
 | Curiosamarkt / Van Aerle | Amstelveld, Centrum | https://www.vanaerlebv.nl/ | — | archive, git history | — |
 | Grachtenfestival | Citywide | https://www.grachtenfestival.nl/ | — | core list, archive | — |
