@@ -400,3 +400,11 @@ Exto is a national artist-community exhibition calendar based in Arnhem, not an 
   Draft blurb EN: “At Wijnkoperij Europa’s warehouse in Amsterdam-Noord, taste more than 30 sparkling, white, red and dessert wines with bites, and find what fits your Christmas menu. Tickets are €25, refunded if you spend €150 or more on wine.”
   NL: “Bij de loods van Wijnkoperij Europa in Amsterdam-Noord proef je meer dan 30 mousserende, witte, rode en dessertwijnen met borrelhappen, en kies je wat past bij je kerstmenu. Tickets kosten €25, terugbetaald bij een wijnbestelling van €150 of meer.”
   Schedule: Fri 18 Dec, 16:00–20:00; Sat 19 Dec, 15:00–18:00.
+
+## From Alison's Karakter Wijnimport agenda lead, 6 Dec 2026 (https://karakterwijnimport.nl/pages/agenda)
+
+Venue: Karakter Wijnimport, a wine importer's warehouse and tasting room (loods / proeflokaal) at Grasweg 51, 1031 HX Amsterdam (Buiksloterham, Noord). Professional warehouse, not a bar. Contact hours weekdays 09:00–17:00. Instagram: @karakterwijnimport.
+
+Checked 6 Dec 2026 (Europe/Amsterdam). The December agenda lists only one event, in two sessions — the same Feestdagen Proeverij already banked above under Wijnkoperij Europa. No events in the live 7–13 Dec week. No other Amsterdam dates, and nothing for 21–27 Dec, 28 Dec–3 Jan, or later. No NYE listing.
+
+- Feestdagen proeverij bij Karakter, Grasweg 51. Fri 18 Dec 16:00–20:00 and Sat 19 Dec 15:00–18:00 (week of 14–20 Dec; Christmas-page candidate). Same dates, times, address and “30+ wijnen” as Wijnkoperij Europa's ticketed tasting (€25, refunded on a wine order of €150 or more; still on sale 6 Dec). Karakter's “Meer info” link (https://karakterwijnimport.nl/blogs/news/feestdagen-proeverij-bij-karakter-18-19-december) returns 404 and is not in the sitemap; price and booking are only on Europa's page: https://wijnkoperij-europa.nl/products/feestdagen-proeverij (also https://wijnkoperijeuropa.weticket.io/feestdagen-proeverij-18-19-december). Not added as a second listing. Keep the existing Europa bank entry and ticket link. Both sites call Grasweg 51 “onze loods”.
