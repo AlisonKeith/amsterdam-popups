@@ -4,7 +4,7 @@
 
 The guide is edited by hand and updated every week (Monday to Sunday). Each listing has a date, time, venue address, price and a link to the organiser's page. Past weeks stay in the Archive on the main site.
 
-## This week (7 – 13 Dec, 70 events)
+## This week (7 – 13 Dec, 71 events)
 
 - [This week's events as a plain list](https://www.amsterdampopups.com/this-week.html): every event with date, time, venue, price, organiser, description and link; readable without JavaScript
 - [Interactive guide](https://www.amsterdampopups.com/): map, category and day filters, English/Dutch toggle, archive
@@ -20,10 +20,10 @@ The guide is edited by hand and updated every week (Monday to Sunday). Each list
 - [Food this week](https://www.amsterdampopups.com/food/): 7 events (Dutch: [Eten](https://www.amsterdampopups.com/nl/eten/))
 - [Drink this week](https://www.amsterdampopups.com/drink/): 9 events (Dutch: [Drinken](https://www.amsterdampopups.com/nl/drinken/))
 - [Markets this week](https://www.amsterdampopups.com/markets/): 11 events (Dutch: [Markten](https://www.amsterdampopups.com/nl/markten/))
-- [Christmas this week](https://www.amsterdampopups.com/christmas-markets/): 23 events (Dutch: [Kerst](https://www.amsterdampopups.com/nl/kerstmarkten/))
+- [Christmas this week](https://www.amsterdampopups.com/christmas-markets/): 24 events (Dutch: [Kerst](https://www.amsterdampopups.com/nl/kerstmarkten/))
 - [Fashion & Vintage this week](https://www.amsterdampopups.com/fashion-vintage/): 4 events (Dutch: [Mode & Vintage](https://www.amsterdampopups.com/nl/mode-vintage/))
 - [Art & Design this week](https://www.amsterdampopups.com/art-design/): 14 events (Dutch: [Kunst & Design](https://www.amsterdampopups.com/nl/kunst-design/))
-- [Pop-up Shops this week](https://www.amsterdampopups.com/pop-up-shops/): 6 events (Dutch: [Pop-upwinkels](https://www.amsterdampopups.com/nl/pop-upwinkels/))
+- [Pop-up Shops this week](https://www.amsterdampopups.com/pop-up-shops/): 7 events (Dutch: [Pop-upwinkels](https://www.amsterdampopups.com/nl/pop-upwinkels/))
 - [Music this week](https://www.amsterdampopups.com/music/): 25 events (Dutch: [Muziek](https://www.amsterdampopups.com/nl/muziek/))
 - [Film this week](https://www.amsterdampopups.com/film/): 4 events (Dutch: [Film](https://www.amsterdampopups.com/nl/film/))
 - [Kids & Family this week](https://www.amsterdampopups.com/kids-family/): 10 events (Dutch: [Gezin & Kids](https://www.amsterdampopups.com/nl/gezin-kids/))
