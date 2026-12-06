@@ -731,3 +731,7 @@ For 21–27 Dec:
 Sold out, so not banked: Lofi Sunday by Malugi (13 Dec, this week) and Lofi Antal & HUNEE (18 Dec).
 
 Left out: Sven Väth at Lofi, Sat 12 Dec 15:00–22:00 — mainstream big-name set. Vault Sessions x Bassiani at RADION, Sat 12 Dec — the event URL now redirects to the programme index, so it could not be verified on its own page.
+
+## Held, Sun 6 Dec 2026 (nightlife publish)
+
+- VBX x Automatic at Shelter, Fri 11 Dec 23:00–06:00, 18+. Verified on the Shelter homepage with lineup (Automatic Writing, Cap b2b E.Lina, Morgan, Sonja Moonear), but there is no event-specific organiser page (tickets go to Fourvenues from the homepage). Alison said yes to the nightlife batch except this one; held, do not publish until there is an event page.
