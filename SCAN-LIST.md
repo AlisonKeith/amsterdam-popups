@@ -158,7 +158,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Felix Meritis | Grachtengordel, Centrum | https://felixmeritis.nl/programma/ | — | archive, git history | — |
 | Filmhuis Cavia | West | https://filmhuiscavia.nl/programma | — | archive | — |
 | Filmtheater De Uitkijk | Grachtengordel, Centrum | https://www.uitkijk.nl/ | — | archive | — |
-| Fosbury & Sons Amsterdam | Grachtengordel, Centrum | https://www.fosburyandsons.com/ | — | archive | — |
+| Fosbury & Sons Amsterdam | Grachtengordel, Centrum; Prinsengracht 769, 1017 JZ | https://www.fosburyamsterdam.com/community | @fosbury.amsterdam / @fosburysfestivefinds | archive; Amsterdam site confirmed 6 Dec 2026 | Members' club and coworking space in the former Prinsengracht Hospital, with a restaurant, bar and event spaces (Amsterdam operates independently from the Belgian brand site fosburyandsons.com). List public pop-ups and events only; skip members-only programming (community posts are often addressed to members). Annual Christmas pop-up: Fosbury's Festive Finds, curated by Eva Weijenberg (@evaweijenberg). The site's only Festive Finds page is the 2024 edition (https://www.fosburyamsterdam.com/community/fosbury-festive-finds); for the current year also check Instagram @fosburysfestivefinds. |
 | Framer Framed | Oost | https://framerframed.nl/agenda/ | — | archive | — |
 | Frascati | Centrum | https://www.frascatitheater.nl/nl/agenda | — | archive, git history | — |
 | Galerie Ron Mandos | Grachtengordel, Centrum | https://www.ronmandos.nl/ | — | archive | — |
