@@ -54,6 +54,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Reggae Lake Festival | Gaasperpark, Zuidoost | https://reggaelake.nl/ | — | archive | — |
 | Sunday Market | Westergas / Oostenburg | https://www.sundaymarket.nl/ | — | archive | — |
 | The Pizza Show | Various (Amsterdam only) | https://www.thepizzashow.amsterdam/ | @thepizzashow | approved by Alison 29 Nov 2026 | touring pop-up pizzeria in historic venues; Amsterdam editions every 2-3 months; check Coming Soon + Instagram @thepizzashow; Amsterdam only (they also play Rotterdam/The Hague). |
+| Thrift Park (Thriftpark) | West; Centrale Markthal, Jan van Galenstraat 6, 1051 KM | https://thriftpark.nl/ | @thriftparkamsterdam | added 6 Dec 2026 (Alison sent the vendors/workshops page; judged a clearly good source) | Curated vintage/flea-market festival with workshops, usually at Centrale Markthal. Scan the homepage, FAQ and https://thriftpark.nl/vendors-workshops-2026/ for new dates; tickets often via Paylogic from the homepage. Workshops are separate events only when a host page gives its own time, price and booking link (FAQ: most are walk-ins paid on site). Skip ordinary vendor applications. The only 2026 Amsterdam date on the site as of 6 Dec is Sat 5 Sep 2026 (already passed). Also @thriftparkfestival. |
 | Zuidermrkt | Oud-Zuid | https://www.zuidermrkt.nl/ | — | archive, git history | — |
 
 ## Shops, brands and shopping centres
