@@ -435,6 +435,7 @@ LEADS ONLY: verify each event on the organiser's own page; for city-run events t
 - Marie Claire NL weekendtips (example: https://marieclaire.nl/artikel/700997/weekendtips-21-22-november-2026): weekly URL changes; find the latest.
 - Beau Monde weekendtips (example: https://beaumonde.nl/artikel/700569/beau-mondes-weekendtips-week-46-november-2026): weekly URL changes; find the latest.
 - Nouveau weekendtips (example: https://nouveau.nl/lifestyle/kunst-kijken-koopjes-scoren-en-even-opladen-3-tips-voor-dit-weekend): weekly URL changes; find the latest.
+- Hotspot Finders (Linktree https://linktr.ee/hotspotfinders; Substack https://hotspotfinders.substack.com/; Instagram https://www.instagram.com/hotspotfinders/ and https://www.instagram.com/hotspotfindersnl/; TikTok https://www.tiktok.com/@hotspotfinders): Instagram weekend round-ups and a Substack with seasonal lists (December list published 6 Dec 2026; NYE guide due Sun 13 Dec). LEADS ONLY: never link Hotspot Finders as the organiser; verify each event on the organiser's own page. Skip restaurant openings, festive menus, beauty treatments, the paid Google Map and affiliate ticket links. Added 6 Dec 2026 from Alison's Linktree tip.
 
 ## LATER: papers to check (noted 21 Nov 2026, not yet active sources; check again and ask Alison before activating)
 - De Binnenk®ant (oudestadt.nl/buurtkranten): quarterly, Groot Waterloo, Amstelveld, Leidse/Wetering; relaunching with a new team.
