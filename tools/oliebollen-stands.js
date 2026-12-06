@@ -364,17 +364,24 @@ const OLIEBOLLEN_STANDS = [
   {
     id: "admiraal-de-ruijterweg",
     district: "West",
-    unconfirmed: true,
-    name: {en: "Oliebollenkraam Admiraal de Ruijterweg", nl: "Oliebollenkraam Admiraal de Ruijterweg"},
+    name: {en: "Bakkers Gebakkraam – Wiegbrug", nl: "Bakkers Gebakkraam – Wiegbrug"},
     location: {
-      en: "Admiraal de Ruijterweg / Willem de Zwijgerlaan",
-      nl: "Admiraal de Ruijterweg / Willem de Zwijgerlaan"
+      en: "Wiegbrug, Willem de Zwijgerlaan / Admiraal de Ruijterweg, De Baarsjes (West)",
+      nl: "Wiegbrug, Willem de Zwijgerlaan / Admiraal de Ruijterweg, De Baarsjes (West)"
     },
     note: {
-      en: "A seasonal municipal pitch at Admiraal de Ruijterweg / Willem de Zwijgerlaan this winter.",
-      nl: "Een seizoensstandplaats van de gemeente op de Admiraal de Ruijterweg / Willem de Zwijgerlaan deze winter."
+      en: "They also sell a tompoucebol, one of their luxury bollen.",
+      nl: "Ze verkopen ook een tompoucebol, een van hun luxe bollen."
     },
-    source: "https://maps.amsterdam.nl/staanplaatsen/",
+    hours: {
+      en: "Monday 10:00–19:00; Tuesday–Sunday 09:00–19:00. Holiday hours may vary.",
+      nl: "Maandag 10.00–19.00; dinsdag t/m zondag 09.00–19.00. Openingstijden rond de feestdagen kunnen afwijken."
+    },
+    price: {
+      en: "€1.50 each, 6 for €8, 10 for €14; luxury bollen and beignets €3.50, 4 for €12.50",
+      nl: "€1,50 per stuk, 6 voor €8, 10 voor €14; luxe bollen en beignets €3,50, 4 voor €12,50"
+    },
+    source: "https://www.bakkersgebakkraam.nl/contact",
     lat: 52.3708529, lng: 4.8638060
   },
   {
