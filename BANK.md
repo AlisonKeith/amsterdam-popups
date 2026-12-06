@@ -344,3 +344,20 @@ Out of scope this check:
 - Farah Coppola – I pizzini, only Thu 3 and Fri 4 Dec 2026 (this week, outside the 7 Dec window). https://www.scala-amsterdam.nl/voorstelling/farahcoppola
 - Moord & Mysterie: the 13 Dec “Happy holidays” date is no longer on the organiser page (it had been marked sold out). Next dates start Sun 17 Jan 2027 (€59.75 p.p. including a 3-course menu; in from 17:00, game at 18:00); 17 Jan is sold out, 7 and 21 Feb nearly full. Recurring special, not a holiday event, outside this window. https://www.scala-amsterdam.nl/voorstelling/moordmysterie
 - No NYE listing. January–April regular 20-minute shows not banked (outside the window, not holiday).
+
+## Sweep of 6 Dec 2026 (for the 7–13 Dec edition; staged on local branch update-2026-12-07 commit f3a4cc0, not pushed)
+Staged: 58 events for 7–13 Dec (12 already on main, 10 carry-over cards, 36 new). De Ceuvel Duurzame Kerstmarkt split by week: 12–13 Dec card in this edition, a separate 19–20 Dec card (week 2026-12-14, Christmas page) is already on the edition branch.
+Banked for later weeks (verified on organiser pages 6 Dec 2026 unless marked; not staged):
+- season: christmas. Circus Zanzara winter circus, Westergasfabriek (West): later dates up to Sun 3 Jan 2027 (12:30 on Fridays; 15:00 at weekends, per the organiser's schedule); price not stated on page. One card per week needed. For 14–20 Dec onwards.
+- season: christmas. Eline Selie & Rafaël van der Maarel – NOT SO Silent Night, Scala, Fri 18 Dec (see Scala section). For 14–20 Dec.
+- Meester Alex (Scala) 17, 19, 27, 28 Dec – see Scala section.
+- season: christmas. ALF Light Nights, Sat 19 Dec (same format as 12 Dec card alf-light-nights-1212). For 14–20 Dec.
+- season: christmas. EYE Filmmuseum, It's a Wonderful Life, Sun 20, Wed 23, Thu 24 Dec, €12.50. Film; classic re-screening. For 14–20 and 21–27 Dec.
+- season: christmas. Gelderlandplein Santa photos, Sat 19 Dec 11:00–17:00 (lead from centre agenda; recheck page). Kids & Family.
+- season: christmas. Osdorpplein kerstlunch, Sat 19 Dec (lead; time/price to read). Food, Family.
+- season: christmas. De Hallen Creative Lab Holiday Gift Shop runs to Sun 20 Dec (Tue–Sun 11:30–18:30): needs a 14–20 Dec card.
+- Het Sieraad events 18, 19 and 31 Dec (lead; recheck line-ups and prices).
+- Plein Theater, Bring Drag Back to the Theatre #5: Dirty Disco Bingo (with Lesbique), Fri 18 Dec 20:30–22:30, €17.50, Sajetplein 39 (Oost). https://plein-theater.nl/agenda/23250/bring-drag-back-to-the-theatre-5-dirty-disco-bingo . Queer, Comedy/Nightlife; numbered series (#5): needs Alison.
+Held for Alison this week (not staged): IJ-Hallen 12–13 Dec (monthly); Museum Market Kersteditie 13 Dec (monthly); De Hallen Art, Design & Vintage Markt 12 Dec (recurring, no price); OCCII pagan-Christmas shoegaze day festival 12 Dec €10.50 (religious/pagan theme); Boom Chicago 7 and 9 Dec (prices JS-only); LAB111 BSFF Black Soil Short Visionaries 12 Dec (price not shown); Filmhuis Cavia x Dyke March "Reel Dykes #1: The Activist Screening" Mon 7 Dec 20:00, €5 (activist/political, new series).
+Thin categories this week: Nightlife 0, Queer 0, Film 1, Fashion & Vintage 1 (Sinterklaas 0 is expected, retiring). Leads seen but not verified enough: WestWeelde Red Room indoor festival Sat 12 Dec 23:00–05:00 (no price on page); Sillage fundraiser party, Opel Shop, Fri 11 Dec 20:00–03:00 (weeztix page empty); Lesbique at Club Church Sat 12 Dec 22:00 (recurring).
+Not checked: 10 sources returned 403, 5 timed out (bot-blocked).
