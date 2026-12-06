@@ -491,3 +491,14 @@ Status: not banked. Added to SCAN-LIST. Watch the homepage for the next edition.
 
   Draft blurb EN (only if a public ticket page later confirms access and price): “The University of Amsterdam’s Fashion & Luxury Society hosts a one-off speaker evening on starting a career in fashion and luxury. Industry professionals are due to speak in a campus room at Roeterseiland; names were not listed on the announcement.”
   NL: “De Fashion & Luxury Society van de Universiteit van Amsterdam organiseert een eenmalige sprekersavond over starten in de mode- en luxebranche. Professionals uit de sector spreken in een zaal op de Roeterseilandcampus; namen stonden niet bij de aankondiging.”
+
+## Future lead (too far ahead): Pilates on the Canal — from Alison's Eventbrite/Instagram lead, 6 Dec 2026
+
+Sunnyside Amsterdam, Pilates on the Canal. Sat 13 and 20 Feb 2027, six one-hour sessions (13 Feb 09:00–10:00, 10:30–11:30, 12:00–13:00; same times on 20 Feb). Boarding at the H'ART Museum dock, Amstel 51, 1018 EJ Amsterdam (municipality; heated saloon boat by Rederij Nassau). Early bird €65 until Fri 25 Dec 2026, 09:00 Amsterdam, then €70; group of up to 9 for €525. Open to anyone, no membership; all six sessions on sale, not sold out (about 9 places per session). Verified 6 Dec 2026 on https://www.eventbrite.co.uk/e/tickets-pilates-on-the-canal-2004286181924 (organiser has no standalone site; Instagram is https://www.instagram.com/sunnysideamsterdam/). Limited Saturday series, not a weekly gym class.
+
+Status: future lead — outside the 3-week bank; not published and not banked for an edition. Recheck when the week of 8–14 Feb 2027 enters the window (about mid-January).
+
+Next step: ask Alison yes/no then — is €65–70 cheap enough under the Active & Outdoor rule (open to anyone, free or cheap, and special)?
+
+Draft blurb EN: “Sunnyside Amsterdam hosts a 45-minute Pilates class on a heated saloon boat, sailing from the H'ART Museum dock on the Amstel. Six one-hour sessions run on Saturday 13 and 20 February; mats, a towel and a water bottle are included.”
+NL: “Sunnyside Amsterdam geeft een pilatesles van 45 minuten op een verwarmde salonboot, die vertrekt bij het H'ART Museum aan de Amstel. Er zijn zes sessies van een uur, op zaterdag 13 en 20 februari; matten, een handdoek en een bidon zitten bij de prijs.”
