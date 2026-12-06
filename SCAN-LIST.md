@@ -21,6 +21,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Amsterdam Art | Citywide | https://amsterdamart.com/en/programme/ | — | archive; reconfirmed by Alison 16 Nov 2026 | gallery openings aggregator; verify each event on the venue's own page |
 | BASH | Citywide | https://bash.social/bash | — | core list | — |
 | Eventbrite (Amsterdam) | Citywide | https://www.eventbrite.nl/d/netherlands--amsterdam/events/ | — | core list, archive | Also scan https://www.eventbrite.nl/d/netherlands--amsterdam/sample-sales/ and https://www.eventbrite.com/d/netherlands--amsterdam/pop-ups/ (added 22 Nov 2026). Sample sales found here are held for Alison's review one by one (she approved Rhea individually). Plain sales stay out. |
+| Exto (exto.art) | Citywide (Netherlands-wide; use Amsterdam only) | https://www.exto.art/exposities.html | @exto.nl | added 6 Dec 2026 (Alison sent the page; judged a clearly good leads-only source) | National artist community and exhibition calendar, based in Arnhem, not a gallery. Artists often post the same event under many titles. Verify each listing on the organiser's own page. English index: https://www.exto.art/en/exposities.html. |
 | Fever (Amsterdam) | Citywide | https://feverup.com/nl/amsterdam | — | core list | — |
 | I amsterdam business calendar | Citywide | https://www.iamsterdam.com/en/business/calendar/events | — | approved by Alison 29 Nov 2026 | leads only; verify each event on the organiser's own page. Not the same list as I Amsterdam uitagenda, already listed below. |
 | I Amsterdam uitagenda | Citywide | https://www.iamsterdam.com/uit/agenda | — | archive | — |
@@ -182,6 +183,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Join The Wave | Oost | https://www.jointhewave.nl/ | — | archive | — |
 | Kanarie Club | Oud-West (De Hallen) | https://kanarieclub.nl/ | — | archive | — |
 | Kriterion | Weesperbuurt, Centrum | https://www.kriterion.nl/ | — | archive | — |
+| Kunst Traject | Staatsliedenbuurt and Zeeheldenbuurt, West | https://kunsttrajectamsterdam.nl/ | — | added 6 Dec 2026 (found via Alison's Exto lead; judged a clearly good source) | Neighbourhood foundation with art in shop windows. List openings, tours and short-run window shows; long members' exhibitions (often about 7 weeks) only if there is a special opening, tour or finissage. |
 | LAB111 | Oud-West | https://www.lab111.nl/programma/ | — | core list, archive | — |
 | Lellebel | Centrum | https://www.lellebel.nl/ | — | archive | — |
 | Lycka Buurtkamer | Oud-West | https://lycka.nl/ | — | archive | — |
@@ -234,6 +236,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Scala Foodbar & Theater | Staatsliedenbuurt, West (Van Hallstraat 286) | https://www.scala-amsterdam.nl/voorstellingen | — | archive | already on the list as an archive venue (Sharon Em, Aug 2026). Programme rechecked 3 Dec 2026. Intimate foodbar with 20-minute cabaret, comedy, music-theatre and magic shows in basement rooms; book 2 or 3 shows at €12.50 each. Skip ordinary opening hours; list short-run shows and specials only. High Theater is a monthly last-Sunday series; Alison yes 3 Dec 2026 for 27 Dec (21–27 Dec edition). |
 | Skatecafe | Noord | https://www.skatecafe.nl/ | — | archive | — |
 | Sociëteit De Kring | Leidseplein, Centrum | https://kring.nl/ | — | archive | — |
+| SOOP | Weesperbuurt / Plantage, Centrum; Nieuwe Kerkstraat 124 | https://www.soop.amsterdam/soop/h/2778/0/0/Exposities | — | added 6 Dec 2026 (found via Alison's Exto lead; judged a clearly good source) | 50+ neighbourhood house with a changing exhibition programme. List openings and short-run public events only; skip regular courses and long exhibitions. |
 | Space for Dance Art | Oud-West | https://spacefordanceart.nl/ | — | archive | — |
 | Stichting De Bonte Zwaan | Westpoort / Houthavens | https://www.bontezwaan.nl/ | — | archive | — |
 | STRAAT Museum | NDSM, Noord | https://www.straatmuseum.com/ | — | archive, git history | — |
@@ -267,6 +270,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Waterhouse Studios | Houthavens | https://waterhousestudios.nl/ | — | archive, git history | — |
 | Westergas (incl. Gashouder, Westergasfabriek) | Westerpark, West | https://www.westergas.nl/agenda/ | — | archive | — |
 | Westerkerk | Jordaan, Centrum | https://westerkerk.nl/ | — | archive | — |
+| WG Kunst | Oud-West; Marius van Bouwdijk Bastiaansestraat 28 | https://www.wgkunst.nl/tentoonstellingen/ | @wgkunst | added 6 Dec 2026 (found via Alison's Exto lead; judged a clearly good source) | Artist-run exhibition space with short shows and an annual ten-day Kerst Sale (usually early December). Skip ordinary opening hours. Kerst Sale page: https://www.wgkunst.nl/kerstsale-2026/. |
 | World Fashion Centre | West | URL unverified | — | archive | worldfashioncentre.nl returned an empty 202 response; no usable agenda page loaded. |
 | Zoku Amsterdam | Weesperbuurt, Centrum | https://livezoku.com/amsterdam/ | — | core list, archive | — |
 | Zuiderkerk | Centrum | https://zuiderkerkamsterdam.nl/ | — | archive | — |
