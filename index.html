@@ -114,6 +114,7 @@
   --c-nightlife:#3D3DC8;
   --c-sinterklaas:#BD2846;
   --hp-xmas-bg:#1F5E3E; --hp-xmas-accent:#4C9C70;
+  --hp-nye-bg:#0F2048; --hp-nye-accent:#E8C87A;
   --c-family:#D4A017;
   --c-sport:#2E6B9E;
   --c-queer:#E0218A;
@@ -377,6 +378,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 .house-promo:focus-visible{outline:3px solid var(--red-text); outline-offset:3px}
 .house-promo .hp-art{position:absolute; top:16px; right:16px; width:60px; height:60px}
 .hp-christmas{background:var(--hp-xmas-bg); color:#FFFFFF; border-left:6px solid var(--hp-xmas-accent)}
+.hp-nye{background:var(--hp-nye-bg); color:#FFFFFF; border-left:6px solid var(--hp-nye-accent)}
 .hp-sinterklaas{background:var(--c-sinterklaas); color:#FFFFFF; border-left:6px solid #F2C14E}
 .hp-tip{background:var(--red-tint); border-color:var(--red-tint-border); color:var(--red-deep)}
 
@@ -558,7 +560,7 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
              When AdSense goes in, set aria-label back to "Advertisements" (and its Dutch swap in tools/build-static.js). -->
         <aside class="rail" aria-label="Highlights">
           <div class="ad-slot ad-rail house-promo-slot" data-promo="0"><a class="house-promo hp-christmas" href="/christmas/" data-href-en="/christmas/" data-href-nl="/nl/kerst/"><span class="hp-kicker" data-i18n="hpXmasK">Christmas season</span><span class="hp-head" data-i18n="hpXmasH">Christmas pop-ups and events in Amsterdam</span><span class="hp-sub" data-i18n="hpXmasS">Markets, winter terraces, workshops and light walks, until early January.</span><span class="hp-cta"><span data-i18n="hpXmasC">See the Christmas list</span> <span aria-hidden="true">→</span></span></a></div>
-          <div class="ad-slot ad-rail house-promo-slot" data-promo="1"><a class="house-promo hp-tip" href="#tip" onclick="switchView('tip');return false"><span class="hp-kicker" data-i18n="hpTipK">Tip us</span><span class="hp-head" data-i18n="hpTipH">Know a pop-up?</span><span class="hp-sub" data-i18n="hpTipS">Spotted one we've missed, or running one yourself? Tell us and we'll check it out.</span><span class="hp-cta"><span data-i18n="hpTipC">Send a tip</span> <span aria-hidden="true">→</span></span></a></div>
+          <div class="ad-slot ad-rail house-promo-slot" data-promo="1"><a class="house-promo hp-nye" href="/new-years-eve/" data-href-en="/new-years-eve/" data-href-nl="/nl/oud-en-nieuw/"><span class="hp-kicker" data-i18n="hpNyeK">New Year's Eve</span><span class="hp-head" data-i18n="hpNyeH">New Year's Eve in Amsterdam</span><span class="hp-sub" data-i18n="hpNyeS">Parties, dinners and events to see in 2027.</span><span class="hp-cta"><span data-i18n="hpNyeC">See the NYE list</span> <span aria-hidden="true">→</span></span></a></div>
         </aside>
       </div>
     </section>
@@ -8205,6 +8207,7 @@ const I18N = {
     fThanks:"Thanks — tip received. We'll take a look.",
     aboutBody:"Amsterdam Pop-ups is a weekly guide to the city that leads with pop-ups: pop-up restaurants, shops and supper clubs, plus one-off events, markets, small gigs, film and shows. A new edition goes live every Monday.",
     hpXmasK:"Christmas season", hpXmasH:"Christmas pop-ups and events in Amsterdam", hpXmasS:"Markets, winter terraces, workshops and light walks, until early January.", hpXmasC:"See the Christmas list",
+    hpNyeK:"New Year's Eve", hpNyeH:"New Year's Eve in Amsterdam", hpNyeS:"Parties, dinners and events to see in 2027.", hpNyeC:"See the NYE list",
     hpSintK:"Until 5 December", hpSintH:"Sinterklaas in Amsterdam this week", hpSintS:"Sint visits, family days and workshops across the city.", hpSintC:"See what's on",
     hpTipK:"Tip us", hpTipH:"Know a pop-up?", hpTipS:"Spotted one we've missed, or running one yourself? Tell us and we'll check it out.", hpTipC:"Send a tip",
     hpWeekK:"Quick read", hpWeekH:"This week in one list", hpWeekS:"Every event with time, place and price, on one simple page.", hpWeekC:"Open the list",
@@ -8233,6 +8236,7 @@ const I18N = {
     fThanks:"Bedankt — tip ontvangen. We kijken ernaar.",
     aboutBody:"Amsterdam Pop-ups is een wekelijkse gids voor de stad met pop-ups voorop: pop-uprestaurants, pop-upwinkels en supperclubs, plus eenmalige events, markten, kleine optredens, film en voorstellingen. Elke maandag staat er een nieuwe editie online.",
     hpXmasK:"Kerstseizoen", hpXmasH:"Kerst pop-ups en evenementen in Amsterdam", hpXmasS:"Markten, winterterrassen, workshops en lichtwandelingen, tot begin januari.", hpXmasC:"Bekijk de kerstlijst",
+    hpNyeK:"Oud en nieuw", hpNyeH:"Oud en nieuw in Amsterdam", hpNyeS:"Feesten, diners en evenementen om 2027 in te luiden.", hpNyeC:"Bekijk de lijst",
     hpSintK:"Tot en met 5 december", hpSintH:"Sinterklaas in Amsterdam deze week", hpSintS:"Sintbezoekjes, familiedagen en workshops in de hele stad.", hpSintC:"Bekijk wat er is",
     hpTipK:"Tip ons", hpTipH:"Ken je een pop-up?", hpTipS:"Eentje gezien die wij missen, of organiseer je er zelf een? Laat het ons weten, dan checken we het.", hpTipC:"Stuur een tip",
     hpWeekK:"Snel lezen", hpWeekH:"Deze week in één lijst", hpWeekS:"Alle events met tijd, plek en prijs, op één simpele pagina.", hpWeekC:"Open de lijst",
@@ -9134,13 +9138,14 @@ function submitTip(e){
    When AdSense goes live (after consent), put the <ins class="adsbygoogle"> unit inside the same .ad-slot wrappers
    instead of calling housePromoHtml(); the wrappers keep their 250px height, so nothing shifts.
    Which banner shows where (dates are Europe/Amsterdam, via todayISO()):
-     PROMO_ORDER = Sinterklaas (through 5 Dec 2026), Christmas (through 6 Jan 2027), Tip us, This week as a list,
+     PROMO_ORDER = Sinterklaas (through 5 Dec 2026), Christmas (through 6 Jan 2027), New Year's Eve (through 31 Dec 2026), Tip us, This week as a list,
      minus any banner for the page you are on. Slot data-promo="0" gets the first, data-promo="1" the second:
      mobile: top under the map = 0, in-feed = 1;  desktop rail: both (0 and 1). */
-const PROMO_END = { sinterklaas:"2026-12-05", christmas:"2027-01-06" };
+const PROMO_END = { sinterklaas:"2026-12-05", christmas:"2027-01-06", nye:"2026-12-31" };
 const PROMOS = {
   sinterklaas:{ k:"hpSint", href:{en:"/sinterklaas/", nl:"/nl/sinterklaas/"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M16 58V30C16 17 24 9 32 4c8 5 16 13 16 26v28z" fill="#FFFFFF"/><rect x="16" y="50" width="32" height="8" fill="#F2C14E"/></svg>' },
   christmas:{ k:"hpXmas", href:{en:"/christmas/", nl:"/nl/kerst/"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 8l14 18h-7l11 14h-7l12 14H9l12-14h-7l11-14h-7z" fill="#8FDCA6"/><rect x="28" y="54" width="8" height="8" fill="#F2C14E"/><circle cx="32" cy="7" r="4" fill="#F2C14E"/></svg>' },
+  nye:{ k:"hpNye", href:{en:"/new-years-eve/", nl:"/nl/oud-en-nieuw/"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#F2C14E"><circle cx="28" cy="22" r="3"/><circle cx="28" cy="8" r="2.2"/><circle cx="28" cy="36" r="2.2"/><circle cx="14" cy="22" r="2.2"/><circle cx="42" cy="22" r="2.2"/><circle cx="18" cy="12" r="2"/><circle cx="38" cy="12" r="2"/><circle cx="18" cy="32" r="2"/><circle cx="38" cy="32" r="2"/></g><g fill="#FFFFFF"><circle cx="48" cy="44" r="2.4"/><circle cx="48" cy="36" r="1.5"/><circle cx="48" cy="52" r="1.5"/><circle cx="40" cy="44" r="1.5"/><circle cx="56" cy="44" r="1.5"/><circle cx="42.5" cy="38.5" r="1.2"/><circle cx="53.5" cy="38.5" r="1.2"/><circle cx="42.5" cy="49.5" r="1.2"/><circle cx="53.5" cy="49.5" r="1.2"/></g></svg>' },
   tip:{ k:"hpTip", view:"tip", art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 6c-11 0-20 9-20 20 0 15 20 32 20 32s20-17 20-32c0-11-9-20-20-20z" fill="currentColor"/><path d="M32 16v20M22 26h20" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></svg>' },
   week:{ k:"hpWeek", href:{en:"/this-week.html", nl:"/nl/deze-week.html"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="12" cy="16" r="4"/><circle cx="12" cy="32" r="4"/><circle cx="12" cy="48" r="4"/><rect x="22" y="13" width="34" height="6" rx="3"/><rect x="22" y="29" width="34" height="6" rx="3"/><rect x="22" y="45" width="34" height="6" rx="3"/></g></svg>' }
 };
@@ -9149,6 +9154,7 @@ function promoOrder(){
   const keys = [];
   if(d <= PROMO_END.sinterklaas) keys.push("sinterklaas");
   if(d <= PROMO_END.christmas) keys.push("christmas");
+  if(d <= PROMO_END.nye) keys.push("nye");
   keys.push("tip", "week");
   // never promote the page the visitor is already on
   return keys.filter(k => !PROMOS[k].href || (here !== PROMOS[k].href.en && here !== PROMOS[k].href.nl));
