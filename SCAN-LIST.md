@@ -164,6 +164,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Framer Framed | Oost | https://framerframed.nl/agenda/ | — | archive | — |
 | Frascati | Centrum | https://www.frascatitheater.nl/nl/agenda | — | archive, git history | — |
 | Galerie Ron Mandos | Grachtengordel, Centrum | https://www.ronmandos.nl/ | — | archive | — |
+| Garage Noord | Hamerkwartier, Noord; Gedempt Hamerkanaal 40, 1021 KM | https://www.garagenoord.com/club | @garagenoord | added 6 Dec 2026 (judged a clearly good source during the nightlife sweep) | Club and Bar40 in Amsterdam-Noord. Scan https://www.garagenoord.com/club and ticket shop https://garagenoord.weticket.io/. Skip members-only or application-only nights.
 | Grachtenmuseum | Grachtengordel, Centrum | https://grachten.museum/agenda/ | — | archive | — |
 | H'ART Museum | Centrum; Amstel 51 | https://www.hartmuseum.nl/en/activities/ (also https://www.hartmuseum.nl/activiteiten/) | — | archive; approved by Alison 24 Nov 2026 | Museum: short-run fairs, family workshops, festival tie-ins; check for Christmas/NYE. |
 | Harmony | Various / Melkweg and others | https://harmony.now/ | — | archive, git history | Series/organiser that appeared across several dates in the archive; also split from Super-Sonic in git history. |
@@ -191,6 +192,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Kunst Traject | Staatsliedenbuurt and Zeeheldenbuurt, West | https://kunsttrajectamsterdam.nl/ | — | added 6 Dec 2026 (found via Alison's Exto lead; judged a clearly good source) | Neighbourhood foundation with art in shop windows. List openings, tours and short-run window shows; long members' exhibitions (often about 7 weeks) only if there is a special opening, tour or finissage. |
 | LAB111 | Oud-West | https://www.lab111.nl/programma/ | — | core list, archive | — |
 | Lellebel | Centrum | https://www.lellebel.nl/ | — | archive | — |
+| Lofi | Sloterdijk, Nieuw-West; Basisweg 63, 1043 AN | https://lofi.amsterdam/events/ | @lofi.amsterdam | added 6 Dec 2026 (judged a clearly good source during the nightlife sweep) | Club at Basisweg 63. Scan the events page; tickets often via Weeztix. Also https://lofi.amsterdam/information/. 18+.
 | Lycka Buurtkamer | Oud-West | https://lycka.nl/ | — | archive | — |
 | Madam (A'DAM Toren) | Noord | URL unverified | — | archive | Guessed domains were empty or did not load; URL unverified. |
 | Maloe Melo | Jordaan, Centrum | https://www.maloemelo.com/nl/home-nl/ | — | archive | — |
@@ -240,6 +242,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Salon de Kunst | Looiersgracht, Centrum; Eerste Looiersdwarsstraat 28, 1016 VM | https://www.salondekunst.com/ | @salondekunst_artnaptt | added 6 Dec 2026 (from Alison’s Dog with Pearls lead; judged clearly good) | Artist-run project space with public exhibitions, a visitor workshop programme, and a meal-sharing café (coffee and Korean food). Open Tue–Sat 11:00–18:00, closed Sun & Mon. Scan the homepage; some workshops and maker sessions are also announced on Instagram or require sign-up. List public workshops, openings and one-off markets or pop-ups; skip ordinary opening hours, private space rentals, coaching or private sessions, and artist open calls (one deadline was 14 Dec 2026). Homepage on 6 Dec 2026 showed no upcoming visitor events. |
 | Sanctuary Atelier | Spaarndammerbuurt, West | https://sanctuaryatelier.com/ | — | archive | — |
 | Scala Foodbar & Theater | Staatsliedenbuurt, West (Van Hallstraat 286) | https://www.scala-amsterdam.nl/voorstellingen | — | archive | already on the list as an archive venue (Sharon Em, Aug 2026). Programme rechecked 3 Dec 2026. Intimate foodbar with 20-minute cabaret, comedy, music-theatre and magic shows in basement rooms; book 2 or 3 shows at €12.50 each. Skip ordinary opening hours; list short-run shows and specials only. High Theater is a monthly last-Sunday series; Alison yes 3 Dec 2026 for 27 Dec (21–27 Dec edition). |
+| Shelter | Noord; Overhoeksplein 3, under A'DAM Toren, 1031 KS | https://shelteramsterdam.nl/ | @shelteramsterdam | added 6 Dec 2026 (judged a clearly good source during the nightlife sweep) | Basement club under A'DAM Toren. Agenda is on the homepage; tickets via Fourvenues from each listing. 18+.
 | Skatecafe | Noord | https://www.skatecafe.nl/ | — | archive | — |
 | Sociëteit De Kring | Leidseplein, Centrum | https://kring.nl/ | — | archive | — |
 | SOOP | Weesperbuurt / Plantage, Centrum; Nieuwe Kerkstraat 124 | https://www.soop.amsterdam/soop/h/2778/0/0/Exposities | — | added 6 Dec 2026 (found via Alison's Exto lead; judged a clearly good source) | 50+ neighbourhood house with a changing exhibition programme. List openings and short-run public events only; skip regular courses and long exhibitions. |
@@ -260,6 +263,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | The Space Choir / IJzaal events | Noord | https://thespacechoir.com/ | — | archive | — |
 | Theater Bellevue | Leidseplein, Centrum | https://www.theaterbellevue.nl/agenda | — | archive | — |
 | Theater De Richel | Centrum | https://theaterderichel.nl/ | — | archive | — |
+| Thuishaven | Westelijk Havengebied, West; Contactweg 68, 1014 BW | https://thuishaven.nl/ | @thuishaven | added 6 Dec 2026 (judged a clearly good source during the nightlife sweep) | Daytime and Sunday house parties, often 13:00–23:00. Scan the homepage agenda and each event page (tickets via Weeztix). 18+.
 | Tilla Tec | West | https://www.tillatec.com/ | — | archive | — |
 | Toekomstmuziek | Houthavens | https://www.toekomstmuziek.nl/ | — | archive | — |
 | Tolhuistuin (incl. IJzaal) | Noord | https://tolhuistuin.nl/agenda/ | — | archive | — |
@@ -718,3 +722,7 @@ Added from Alison’s leads, without a separate yes (29 Nov rule: add clearly go
 
 ## Valentine's sweep, Sun 6 Dec 2026
 Checked for 12–14 Feb 2027: paradiso.nl, concertgebouw.nl, Eventbrite NL (Valentine searches), Hipsy, Weeztix, DJ Guide, Podiuminfo daily agenda (12–14 Feb), Boom Chicago, Fever Candlelight, Rembrandt van Wine, Lofi, Tolhuistuin via Paradiso. 8 events found and published on the Valentine's page. Recheck weekly until 14 Feb: Boom Chicago, Fever Candlelight, Rembrandt van Wine calendar, Lofi agenda, Kriterion (browser needed), Melkweg and Bimhuis for Valentine specials.
+
+## Nightlife sweep, Sun 6 Dec 2026 (for the 7–13 Dec edition)
+
+Staged on branch `nightlife-2026-12-07` (not merged): 10 verified one-off or special nights for 7–13 Dec. De School is closed (since Jan 2024). Resident Advisor blocked automated fetches. Added Shelter, Lofi, Garage Noord and Thuishaven to this list as clearly good sources.

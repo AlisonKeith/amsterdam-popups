@@ -699,3 +699,35 @@ Verified on https://www.antoinettenausikaa.com/christmas-backdoor-open-studio (n
 - **Sun 20 Dec 2026, 11:00–17:00**, same studio: WG-plein 9, WG-terrein, Oud-West (via the courtyard or the main entrance of Pavilion 19). Free entry. Organiser: Antoinette Nausikaä, https://www.antoinettenausikaa.com/. Event page as above.
 - The staged Christmas-page listing already includes both 13 and 20 Dec in the schedule and `days`. For the 14–20 Dec edition, add a this-week card (week `2026-12-14`) so 20 Dec appears on that week’s main list. Do not invent a second event; reuse the same listing or a week card as with other multi-week Christmas events.
 - Status: verified; banked for 14–20 Dec.
+
+## Nightlife sweep, Sun 6 Dec 2026 (Christmas / later dates; verified on organiser pages)
+
+Clear later nights, banked for their own weeks. Already on the NYE page (do not relist): Shelter NYE, Palet × Lofi NYE, FURTHER NYE at RADION, Vunzige Deuntjes NYE at WestWeelde.
+
+For 14–20 Dec:
+
+- Fun House X-mas edition, WestWeelde (three rooms), Sat 19 Dec 22:00–07:00, queer Christmas party by Rapido & Fun House, with GSP. Price not stated on the WestWeelde page; tickets also linked from Club Rapido. https://www.westweelde.nl/events/fun-house-x-mas-edition-2026-2026-12-19 (and https://www.clubrapido.com/events-tickets/funhouse-xmas-edition-19-12-2026/). Also for the Christmas page.
+- Shelter: Job de Jong b2b Dennis Quin (all night), Fri 18 Dec 23:00–06:00 (Restroom 00:00–05:00), 18+. Price not stated on the organiser homepage. https://shelteramsterdam.nl/
+- Shelter presents CLUB.RECORD, Sat 19 Dec 23:00–06:00, with DJ Spit b2b Victor, Estrella b2b Vasco, S-candalo and Kevin Lo b2b Pelanoir. Price not stated. https://shelteramsterdam.nl/
+- Lofi Winterbloesem, Sat 19 Dec 22:00–05:00 (doors close 03:00), 18+, with Benny Rodrigues, Bitter Babe, Diffrent, Doppelgang, Mixolydian, Olive Anguz b2b Kara Okay and Tina Turnup. Price not stated on the events page. https://lofi.amsterdam/events/
+- RADION: PAX-ROMANA Saturnalia III, Fri 18 Dec 23:00–10:00, from €22.50 (then €26.50 and €31.50). https://radion.amsterdam/program/pax-romana-saturnalia-iii/
+- RADION Invites SPANDAU20, Sat 19 Dec 23:00–07:00, from €16.50 (then €21.50), with Elli Acula, FJAAK, I-RO and STERAC. https://radion.amsterdam/program/radion-invites-spandau20/
+- Thuishaven w/ Michel de Hey 10HRS, Sat 19 Dec 13:00–23:00, 18+, house. Price not stated on the event page. https://thuishaven.nl/19-dec-michel-de-hey-10hrs-hou/
+- Thuishaven w/ Mall Grab, Milion, Lucky Done Gone and more, Sun 20 Dec 13:00–23:00, 18+. Price not stated. https://thuishaven.nl/20-dec-thuishaven-w-mall-grab-milion-lucky-done-gone-more/
+- Garage Noord x South of North, Fri 18 Dec from 23:30, with pebblle, Magic Pony Productions, Vladimir Ivkovic, Fry Ry and Marathon Man; Bar40 hosted by SUBURBIA. Price not stated. https://www.garagenoord.com/club/gn-x-south-of-north-w-pebblle-magic-pony-productions-vladimir-ivkovic-fry-ry-marathon-man-bar40-hosted-by-suburbia
+- Femme Bass Mafia at Garage Noord, Sat 19 Dec from 23:30, with silver pearl, Yushh and Soa420 b2b Dangermami. Price not stated. https://www.garagenoord.com/club/femme-bass-mafia-w-silver-pearl-yushh-soa420-b2b-dangermami
+- Kebra Ethiopia Sound System on Covenant Sound, Garage Noord, Sun 20 Dec 16:00–23:00, €20, reggae sound-system session (closing night of Kebra's Survival tour). https://www.garagenoord.com/club/kebra-ethiopia-sound-system-on-covenant-sound
+
+For 21–27 Dec:
+
+- Shelter Club Night, Fri 25 Dec (Christmas Day) 23:00–06:00, with Kyra Khaldi, Sam Girling b2b Julian Anthony, Lizz.e, No:ah and Tykov. Regular Shelter format on a holiday date. Price not stated. https://shelteramsterdam.nl/
+- Shelter 10SERIES, Midas Field curates, Sat 26 Dec 23:00–06:00, with Emmz, Midas Field and Running Hot. Price not stated. https://shelteramsterdam.nl/
+- Lofi FSTM with Moodymann, Sun 27 Dec 22:00–06:00 (doors close 04:00), 18+, with Fafi Abdel Nour b2b ISAbella, Gabrielle Kwarteng, Moodymann and Vuur. Price not stated. https://lofi.amsterdam/events/
+- RADION Invites VULGED, Sat 26 Dec 23:00–07:00, from €16.50 (then €21.50). https://radion.amsterdam/program/radion-invites-vulged/
+- Thuishaven w/ Prunk, Benny Rodrigues, Boss Priester and more, Sun 27 Dec 13:00–23:00, 18+. Price not stated. https://thuishaven.nl/27-dec-prunk-benny-rodrigues-boss-priester-more-hou/
+- Yalda w/ Jooon, Garage Noord, Fri 25 Dec from 23:30. Price not stated. https://www.garagenoord.com/club/yalda-w-jooon
+- Pacific Ondergronds x KRUISPUNT Kerst, Garage Noord, Sat 26 Dec from 23:30. Christmas-tagged club night. Price not stated. https://www.garagenoord.com/club/pacific-ondergronds-x-kruispunt
+
+Sold out, so not banked: Lofi Sunday by Malugi (13 Dec, this week) and Lofi Antal & HUNEE (18 Dec).
+
+Left out: Sven Väth at Lofi, Sat 12 Dec 15:00–22:00 — mainstream big-name set. Vault Sessions x Bassiani at RADION, Sat 12 Dec — the event URL now redirects to the programme index, so it could not be verified on its own page.
