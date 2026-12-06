@@ -289,6 +289,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.amsterdampopups.com/nightlife/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/nightlife/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/nachtleven/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/nightlife/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amsterdampopups.com/nl/nachtleven/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/nightlife/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/nachtleven/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/nightlife/"/>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.amsterdampopups.com/film/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/film/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/film/"/>
