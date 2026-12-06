@@ -663,7 +663,7 @@ ${NAV_DROP_JS}
 }
 
 // One plain list page (this week, or a category). alt = {en, nl} paths of the two language versions.
-function mapSection(L, events){
+function mapSection(L, events, opts = {}){
   const mappable = events.filter(e => typeof e.lat === "number" && typeof e.lng === "number");
   if(!mappable.length) return "";
   const heading = L === "nl" ? "Kaart van de events" : "Map of the events";
@@ -682,7 +682,7 @@ function mapSection(L, events){
     <script type="application/json" id="map-events">${data}</script>
   </section>
   <script>
-${SEASON_MAP_JS}
+${opts.heartPins ? seasonMapJs({heartPins:true}) : SEASON_MAP_JS}
   </script>
 `;
 }
@@ -843,6 +843,13 @@ function initSeasonMap(){
 
 `;
 
+function seasonMapJs(opts = {}){
+  if(!opts.heartPins) return SEASON_MAP_JS;
+  const from = `L.divIcon({className:"", iconSize:[16,16], iconAnchor:[8,8], html:'<div class="pin" aria-hidden="true">' + badge + "</div>"})`;
+  const to = `L.divIcon({className:"", iconSize:[20,18], iconAnchor:[10,17], html:'<div class="pin pin-heart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="18" focusable="false"><path fill="#d6203a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" transform="translate(12 12.2) scale(0.82) translate(-12 -12)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' + badge + "</div>"})`;
+  if(!SEASON_MAP_JS.includes(from)) throw new Error("season map pin markup changed; update seasonMapJs");
+  return SEASON_MAP_JS.replace(from, to);
+}
 
 const NYE_CHIP_STYLE = `<style>
 :root{--chip-text:#3a3733}
@@ -851,6 +858,14 @@ const NYE_CHIP_STYLE = `<style>
 .chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
 .chip .chip-n{font-variant-numeric:tabular-nums;opacity:.75}
 .chip.on .chip-n{opacity:.9}
+</style>`;
+
+// Valentine's map pins only: red hearts instead of the usual round blobs.
+// White stroke and drop-shadow keep contrast on light and dark tiles.
+const VAL_PIN_STYLE = `<style>
+.pin.pin-heart{width:20px;height:18px;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));overflow:visible}
+.pin.pin-heart svg{display:block;width:20px;height:18px;overflow:visible}
+.pin.pin-heart .pin-badge{top:-6px;right:-8px}
 </style>`;
 
 const NYE_FILTER_TAGS = [
@@ -956,7 +971,7 @@ const NYE_FILTER_JS = `(function(){
 })();
 `;
 
-function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, carry, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText}){
+function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, carry, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText, heartPins}){
 
   const T = TXT[L], url = alt[L];
   return `<!DOCTYPE html>
@@ -971,7 +986,7 @@ ${GENERATED}
 ${keywords ? `<meta name="keywords" content="${esc(keywords)}" />\n` : ""}${robots ? `<meta name="robots" content="${robots}" />\n` : ""}<link rel="canonical" href="${SITE}${url}" />
 ${hreflang(alt)}
 ${socialMeta({L, title, desc, url, imageAlt})}
-${GA_HEAD}${STYLE}${nyeFilters ? NYE_CHIP_STYLE : ""}
+${GA_HEAD}${STYLE}${nyeFilters ? NYE_CHIP_STYLE : ""}${heartPins ? VAL_PIN_STYLE : ""}
 ${ld}${faq ? faqLd(faq) : ""}</head>
 <body>
 ${siteChrome(L, {alt, skipHref: skipHref || "#list", skipText: skipText || T.skip})}
@@ -980,7 +995,7 @@ ${siteChrome(L, {alt, skipHref: skipHref || "#list", skipText: skipText || T.ski
   <h1>${esc(h1)}</h1>
 ${headerExtra ? `  <p>${headerExtra.replace(/^\s*·\s*/, "")}</p>
 ` : ""}${lead}
-${hideList ? "" : (nyeFilters ? nyeFilterBar(L, events, Array.isArray(nyeFilters) ? nyeFilters : undefined) : "")}${hideList ? "" : (showMap ? mapSection(L, events) : "")}${hideList ? "" : events.length ? `  <p id="from-today" hidden role="status">${esc(T.fromToday)}</p>
+${hideList ? "" : (nyeFilters ? nyeFilterBar(L, events, Array.isArray(nyeFilters) ? nyeFilters : undefined) : "")}${hideList ? "" : (showMap ? mapSection(L, events, heartPins ? {heartPins:true} : {}) : "")}${hideList ? "" : events.length ? `  <p id="from-today" hidden role="status">${esc(T.fromToday)}</p>
   <ol id="list">
 ${(carry || []).map(e => item(e, L, "h2").replace("<li ", `<li data-until="${carryDay}T${CARRY_UNTIL}" `)).concat(events.map(e => item(e, L, "h2"))).join("\n")}
   </ol>
@@ -1185,7 +1200,8 @@ const valEn = listPage({
   keywords:"Valentine's Day pop-ups Amsterdam, Valentine's Day pop ups, Valentine's popups, things to do Valentine's Day Amsterdam, date night Amsterdam",
   imageAlt:"Amsterdam Pop-ups — Valentine's Day popups and one-off events in Amsterdam",
   showMap:true,
-  nyeFilters:VAL_FILTER_TAGS
+  nyeFilters:VAL_FILTER_TAGS,
+  heartPins:true
 });
 const valNl = listPage({
   L:"nl", alt:VAL_ALT,
@@ -1199,7 +1215,8 @@ const valNl = listPage({
   keywords:"Valentijnsdag pop-ups Amsterdam, Valentijnsdag pop ups, Valentijn popups, uitjes Valentijnsdag Amsterdam, date night Amsterdam",
   imageAlt:"Amsterdam Pop-ups — popups en eenmalige evenementen voor Valentijnsdag in Amsterdam",
   showMap:true,
-  nyeFilters:VAL_FILTER_TAGS
+  nyeFilters:VAL_FILTER_TAGS,
+  heartPins:true
 });
 writes.push([path.join("valentines-day", "index.html"), valEn], [path.join("nl", "valentijnsdag", "index.html"), valNl]);
 writes.push(...buildOliebollenPages({

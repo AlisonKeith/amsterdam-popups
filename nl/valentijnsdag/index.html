@@ -158,6 +158,10 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
 .chip.on{background:var(--red);border-color:var(--red);color:#fff;font-weight:500}
 .chip .chip-n{font-variant-numeric:tabular-nums;opacity:.75}
 .chip.on .chip-n{opacity:.9}
+</style><style>
+.pin.pin-heart{width:20px;height:18px;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));overflow:visible}
+.pin.pin-heart svg{display:block;width:20px;height:18px;overflow:visible}
+.pin.pin-heart .pin-badge{top:-6px;right:-8px}
 </style>
 <script type="application/ld+json">
 {
@@ -716,7 +720,7 @@ function initSeasonMap(){
       var ev = group[0];
       var count = group.length;
       var badge = count > 1 ? "<span class=\"pin-badge\">" + count + "</span>" : "";
-      var pin = L.divIcon({className:"", iconSize:[16,16], iconAnchor:[8,8], html:'<div class="pin" aria-hidden="true">' + badge + "</div>"});
+      var pin = L.divIcon({className:"", iconSize:[20,18], iconAnchor:[10,17], html:'<div class="pin pin-heart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="18" focusable="false"><path fill="#d6203a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" transform="translate(12 12.2) scale(0.82) translate(-12 -12)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' + badge + "</div>"});
       var title = count > 1 ? mapListTitle(count) : ev.name;
       var html;
       if(count > 1){
