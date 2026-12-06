@@ -243,6 +243,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | STRAAT Museum | NDSM, Noord | https://www.straatmuseum.com/ | — | archive, git history | — |
 | Stretch & Fold | Nieuw-West / various | https://www.stretchandfold.nl/ | — | archive | — |
 | Studio 150 Bethlehemkerk | West | https://studio150.nl/ | — | archive | — |
+| Studio 88 | Grachtengordel, Centrum; Herengracht 215, 1016 BG | https://www.studio88amsterdam.nl/pop-up | @studio88amsterdam | added 6 Dec 2026 (Alison sent a Christmas pop-up lead; judged a clearly good source) | Daylight photo studio (about 70 m²) that also hosts fashion pop-ups, launches and short-run shops. Homepage and pop-up page do not keep a public agenda; also check Instagram @studio88amsterdam and the hosting brand's own page. Site: https://www.studio88amsterdam.nl/ |
 | Studio K | Indische Buurt, Oost | https://studio-k.nu/ | — | archive | — |
 | Sukha Yoga | De Pijp | https://www.sukhayoga.com/ | — | archive | — |
 | Supper Dining & Club | Centrum | URL unverified | — | archive | supper.amsterdam did not load; Instagram redirected to a login wall. |
