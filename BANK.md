@@ -690,3 +690,12 @@ Checked the 18-item @weekly_ams carousel (posted about 4 Dec) against live main 
 ### Other live-week find, not staged
 
 - **Amsterdam Light Night** at Wereldmuseum, Sat 12 Dec, programme 16:00–19:00 (museum closes 19:00): live music by Ntjam Rosie and an artist talk with Rafael Lozano-Hemmer. Registration required (Enviso ticket widget, QR confirmation). Price not visible on the static page, so not staged. Same official page as the evening series above. This is separate from the already-listed canal Light Festival Light Nights.
+
+
+## Christmas Backdoor Open Studio – Antoinette Nausikaä, banked for 14–20 Dec, Mon 7 Dec 2026
+
+Verified on https://www.antoinettenausikaa.com/christmas-backdoor-open-studio (not re-verified beyond a quick check on 7 Dec). Alison yes 17:30, 7 Dec, to publish the 13 Dec date in the 7–13 Dec edition and on the Christmas page (staged on branch `antoinette-nausikaa-open-studio-1207`, not pushed to main).
+
+- **Sun 20 Dec 2026, 11:00–17:00**, same studio: WG-plein 9, WG-terrein, Oud-West (via the courtyard or the main entrance of Pavilion 19). Free entry. Organiser: Antoinette Nausikaä, https://www.antoinettenausikaa.com/. Event page as above.
+- The staged Christmas-page listing already includes both 13 and 20 Dec in the schedule and `days`. For the 14–20 Dec edition, add a this-week card (week `2026-12-14`) so 20 Dec appears on that week’s main list. Do not invent a second event; reuse the same listing or a week card as with other multi-week Christmas events.
+- Status: verified; banked for 14–20 Dec.
