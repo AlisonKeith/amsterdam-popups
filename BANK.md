@@ -735,3 +735,17 @@ Left out: Sven Väth at Lofi, Sat 12 Dec 15:00–22:00 — mainstream big-name s
 ## Held, Sun 6 Dec 2026 (nightlife publish)
 
 - VBX x Automatic at Shelter, Fri 11 Dec 23:00–06:00, 18+. Verified on the Shelter homepage with lineup (Automatic Writing, Cap b2b E.Lina, Morgan, Sonja Moonear), but there is no event-specific organiser page (tickets go to Fourvenues from the homepage). Alison said yes to the nightlife batch except this one; held, do not publish until there is an event page.
+
+
+## Club Moins Cher Christmas gala and pop-up dinner — banked for 14–20 Dec, Tue 8 Dec 2026
+
+Alison yes, 8 Dec 2026: publish on the Christmas page now, and bank for the 14–20 Dec edition (Sunday 13 Dec). Published on the Christmas page only, main commit `11ab4f4`, week tag `2026-12-14`, season `"christmas"`. Not on the 7–13 Dec main page or this-week list.
+
+- **Sat 19 Dec 2026, 19:00–02:00**. Dinner arrival 19:00–19:30 (5-course Christmas dinner, meat or pescatarian). Christmas gala / dance floor from 23:00, live music and DJs, until 02:00.
+- Tolhuis, Buiksloterweg 7, 1031 CC, Amsterdam-Noord. Hood: Noord. Coordinates used: 52.3831, 4.9049.
+- Price: €49 (+€1 fee). Paid ticket, not a free RSVP.
+- Organiser: Club Moins Cher. Event page: https://club-moins-cher.weticket.io/pop-up-christmas-special-19-december
+- Image: https://weticket.ams3.digitaloceanspaces.com/event/pop-up-christmas-special-19-december__by_club-moins-cher__cover_photo-01a1f924-d6b7-7fdf-8a01-ae52655e384c.png
+- Categories: food, music. Christmas season page: yes. Not tagged christmas-markets.
+- For the Sunday 13 Dec edition: the listing is already in the data with week `2026-12-14`, so it should appear on the main page and this-week list automatically when that week becomes current. Do not add a second event.
+- Status: verified; on the Christmas page; banked for the 14–20 Dec edition.
