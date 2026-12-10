@@ -1,0 +1,73 @@
+name: Deploy public site to GitHub Pages
+
+# Publishes ONLY the public site files. Internal files stay in the repo but are
+# not uploaded: *.md notes (WEEKLY-CHECKLIST.md, HANDOVER.md, ...), tools/,
+# image-licence notes (unmissable/images/SOURCES.txt), dotfiles (.gitignore,
+# .nojekyll) and this workflow folder. The build script is NOT run here; the
+# committed pages are published as they are.
+# Needs Settings > Pages > Source = "GitHub Actions".
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Collect public site files
+        run: |
+          set -euo pipefail
+          rm -rf _site && mkdir _site
+          git ls-files -z | python3 -c '
+          import os, sys, shutil
+          excluded = []
+          for p in sys.stdin.buffer.read().decode().split("\0"):
+              if not p:
+                  continue
+              parts = p.split("/")
+              internal = (
+                  p.endswith(".md")
+                  or parts[0] in ("tools", ".github")
+                  or any(x.startswith(".") for x in parts)
+                  or p == "unmissable/images/SOURCES.txt"
+              )
+              if internal:
+                  excluded.append(p)
+                  continue
+              os.makedirs(os.path.dirname(os.path.join("_site", p)) or "_site", exist_ok=True)
+              shutil.copy2(p, os.path.join("_site", p))
+          print("Excluded (stay in repo, not published):")
+          for p in excluded:
+              print("  " + p)
+          '
+          # Safety checks: fail rather than publish internal files or an empty site.
+          if [ -n "$(find _site \( -name '*.md' -o -name '.*' -o -path '*/tools/*' \) -print)" ]; then
+            echo "::error::Internal file found in _site"; exit 1
+          fi
+          for f in index.html this-week.html privacy.html sitemap.xml robots.txt llms.txt nl/index.html CNAME; do
+            test -f "_site/$f" || { echo "::error::Missing public file $f"; exit 1; }
+          done
+          echo "Files to publish: $(find _site -type f | wc -l)"
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
