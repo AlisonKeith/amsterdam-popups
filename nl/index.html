@@ -9960,13 +9960,16 @@ function schemaOffer(e){
   if(e.price === null) return {"@type":"Offer","price":"0","priceCurrency":"EUR","url":e.url};
   const txt = (e.price && e.price.en) || "";
   const amt = x => x.replace(",", ".");
-  const avail = /last tickets|final tickets/i.test(txt) ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock";
+  const soldOut = /^(sold out|uitverkocht|full \(waitlist\)|vol \(wachtlijst\))/i.test(txt.trim());
+  const avail = soldOut ? "https://schema.org/SoldOut" : (/last tickets|final tickets/i.test(txt) ? "https://schema.org/LimitedAvailability" : "https://schema.org/InStock");
   const base = {"priceCurrency":"EUR","url":e.url,"availability":avail,"description":txt};
-  if(/^free\b/i.test(txt) && !/^free registration/i.test(txt)) return Object.assign({"@type":"Offer","price":"0"}, base);
+  const freeSegment = txt.split(/[;.]/).some(x => /^(free|gratis)$/i.test(x.trim()));
+  if((/^free\b/i.test(txt) || freeSegment) && !/^free registration/i.test(txt)) return Object.assign({"@type":"Offer","price":"0"}, base);
   const range = txt.match(/^€\s?(\d+(?:[.,]\d+)?)\s?[–-]\s?€?\s?(\d+(?:[.,]\d+)?)/);
   if(range) return Object.assign({"@type":"AggregateOffer","lowPrice":amt(range[1]),"highPrice":amt(range[2])}, base);
   const one = txt.match(/€\s?(\d+(?:[.,]\d+)?)/);
   if(one && !/^free registration/i.test(txt)) return Object.assign({"@type":"Offer","price":amt(one[1])}, base);
+  if(soldOut) return Object.assign({"@type":"Offer"}, base);
   return null;
 }
 // Text fields follow the page language at load (English on /, Dutch on /nl/).
