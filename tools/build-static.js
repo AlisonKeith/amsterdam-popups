@@ -1452,10 +1452,11 @@ function top5RowsFor(weekId, today){
   const rows = [];
   for(const pick of picks){
     const ev = EVENTS.find(e => e.id === pick.id);
-    if(!ev || ev.week !== weekId || !top5StillOn(ev, today)) return [];
+    if(!ev || ev.week !== weekId) return [];
+    if(!top5StillOn(ev, today)) continue;
     rows.push({ev, pick});
   }
-  return rows.length === picks.length ? rows : [];
+  return rows;
 }
 
 function isBannedOrganizer(name){
@@ -1646,18 +1647,33 @@ function renderTop5Page(DATA, L, COPY){
   }
   var raw = DATA.weeks[weekId] || [];
   var rows = [];
-  var i, ev, ok = raw.length > 0;
+  var i, ev;
   for(i = 0; i < raw.length; i++){
     ev = raw[i];
-    if(!stillOn(ev, today)) { ok = false; break; }
+    if(!stillOn(ev, today)) continue;
     rows.push(ev);
   }
+  var ok = rows.length > 0;
   var weekEl = document.getElementById("top5-week");
   var emptyEl = document.getElementById("top5-empty");
   var listEl = document.getElementById("top5-picks");
   function syncLd(){
     var el = document.getElementById("top5-ld");
     var data = ok && DATA.ld && DATA.ld[weekId];
+    if(data){
+      var keep = {};
+      for(i = 0; i < rows.length; i++) if(rows[i].url) keep[rows[i].url] = true;
+      var items = (data.itemListElement || []).filter(function(el){
+        return el.item && keep[el.item.url];
+      }).map(function(el, idx){
+        var copy = {};
+        for(var k in el) copy[k] = el[k];
+        copy.position = idx + 1;
+        return copy;
+      });
+      data = Object.assign({}, data, {numberOfItems: items.length, itemListElement: items});
+      if(!items.length) data = null;
+    }
     if(!data){
       if(el) el.parentNode.removeChild(el);
       return;
