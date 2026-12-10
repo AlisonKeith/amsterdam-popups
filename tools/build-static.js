@@ -1601,7 +1601,8 @@ function top5Payload(L){
     pool,
     labels: Object.fromEntries(WEEKS.map(w => [w.id, w.label])),
     ld,
-    exclude: Array.from(TOP5_TOPUP_EXCLUDE)
+    exclude: Array.from(TOP5_TOPUP_EXCLUDE),
+    emptyHtml: L ? TOP5_COPY[L].empty : ""
   };
 }
 function eventDisplayName(e, L){
@@ -1800,6 +1801,13 @@ function renderTop5Page(DATA, L, COPY){
   }
   if(!ok){
     if(weekEl){ weekEl.textContent = ""; weekEl.hidden = true; }
+    if(!emptyEl && listEl && listEl.parentNode){
+      emptyEl = document.createElement("p");
+      emptyEl.className = "top5-empty";
+      emptyEl.id = "top5-empty";
+      emptyEl.innerHTML = DATA.emptyHtml || "";
+      listEl.parentNode.insertBefore(emptyEl, listEl);
+    }
     if(emptyEl) emptyEl.hidden = false;
     if(listEl){ listEl.innerHTML = ""; listEl.hidden = true; }
     syncLd();
@@ -1810,7 +1818,7 @@ function renderTop5Page(DATA, L, COPY){
     weekEl.textContent = label;
     weekEl.hidden = !label;
   }
-  if(emptyEl) emptyEl.hidden = true;
+  if(emptyEl && emptyEl.parentNode) emptyEl.parentNode.removeChild(emptyEl);
   if(listEl){
     listEl.innerHTML = rows.map(function(ev, i){
       var name = evName(ev, L);
@@ -1886,7 +1894,8 @@ ${siteChrome(L, {alt:TOP5_ALT, skipHref:"#unmissable", skipText:C.skip})}
   <h1>${C.h1Html}</h1>
   <p class="top5-lede">${esc(C.intro)}</p>
   <p class="top5-week" id="top5-week"${rows.length && weekLabel ? "" : " hidden"}>${rows.length ? esc(weekLabel) : ""}</p>
-  <p class="top5-empty" id="top5-empty"${rows.length ? " hidden" : ""}>${C.empty}</p>
+${rows.length ? "" : `  <p class="top5-empty" id="top5-empty">${C.empty}</p>
+`}
   <ol class="top5-picks" id="top5-picks"${rows.length ? "" : " hidden"}>
 ${cards}
   </ol>
