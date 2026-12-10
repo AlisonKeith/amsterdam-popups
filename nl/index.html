@@ -9335,8 +9335,7 @@ function top5LivePicks(){
   const picks = TOP5_BY_WEEK[currentWeek.id] || [];
   if(!picks.length) return [];
   const live = new Set(thisWeekEvents().map(e => e.id));
-  if(!picks.every(p => live.has(p.id))) return [];
-  return picks;
+  return picks.filter(p => live.has(p.id));
 }
 function renderTop5(){
   const wrap = document.getElementById("top5-home");
@@ -9351,7 +9350,12 @@ function renderTop5(){
   }
   const href = lang === "nl" ? "/nl/onmisbaar/" : "/unmissable/";
   a.href = withDateQuery(href);
-  a.textContent = lang === "nl" ? "5 onmisbaar deze week →" : "5 unmissable this week →";
+  const n = picks.length;
+  const txtEn = n + " unmissable this week →";
+  const txtNl = n + " onmisbaar deze week →";
+  a.setAttribute("data-txt-en", txtEn);
+  a.setAttribute("data-txt-nl", txtNl);
+  a.textContent = lang === "nl" ? txtNl : txtEn;
   wrap.hidden = false;
   wrap.removeAttribute("aria-hidden");
 }
