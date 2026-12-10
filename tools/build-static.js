@@ -1446,15 +1446,63 @@ function top5StillOn(ev, today){
   const last = days.reduce((a,b) => a > b ? a : b);
   return last >= today;
 }
+const TOP5_TOPUP_EXCLUDE = new Set([
+  "epicenter-xmas-drinks-1210",
+  "lab111-labyrinth-sing-along-1211"
+]);
+function top5TextBlob(v){
+  if(!v) return "";
+  if(typeof v === "string") return v;
+  return [v.en, v.nl].filter(Boolean).join(" ");
+}
+function top5BlockedForTopUp(ev){
+  if(!ev) return true;
+  if(TOP5_TOPUP_EXCLUDE.has(ev.id)) return true;
+  if((ev.cats || []).includes("queer")) return true;
+  const s = top5TextBlob(ev.price).toLowerCase();
+  if(/\b(sold out|uitverkocht)\b/.test(s) && !/workshop is sold out|salsa/.test(s)) return true;
+  return false;
+}
+function top5NextDay(ev, today){
+  const days = (ev.days || []).filter(d => d >= today).sort();
+  return days.length ? days[0] : "9999-99-99";
+}
+function top5CompareCandidates(a, b, today){
+  const ra = a.recur === "regular" ? 1 : 0;
+  const rb = b.recur === "regular" ? 1 : 0;
+  if(ra !== rb) return ra - rb;
+  const na = top5NextDay(a, today);
+  const nb = top5NextDay(b, today);
+  if(na !== nb) return na < nb ? -1 : 1;
+  if(a.id !== b.id) return a.id < b.id ? -1 : 1;
+  return 0;
+}
+function top5FallbackPick(ev){
+  return { id: ev.id, venue: ev.addr || ev.hood || {en:"", nl:""}, why: ev.blurb || {en:"", nl:""} };
+}
 function top5RowsFor(weekId, today){
   const picks = TOP5_BY_WEEK[weekId] || [];
   if(!picks.length) return [];
   const rows = [];
+  const seen = new Set();
   for(const pick of picks){
     const ev = EVENTS.find(e => e.id === pick.id);
     if(!ev || ev.week !== weekId) return [];
     if(!top5StillOn(ev, today)) continue;
     rows.push({ev, pick});
+    seen.add(ev.id);
+  }
+  if(rows.length >= 5) return rows;
+  const candidates = EVENTS.filter(ev =>
+    ev.week === weekId &&
+    !seen.has(ev.id) &&
+    top5StillOn(ev, today) &&
+    !top5BlockedForTopUp(ev)
+  ).sort((a,b) => top5CompareCandidates(a, b, today));
+  for(const ev of candidates){
+    if(rows.length >= 5) break;
+    rows.push({ev, pick: top5FallbackPick(ev)});
+    seen.add(ev.id);
   }
   return rows;
 }
@@ -1523,6 +1571,24 @@ function top5Payload(L){
       };
     });
   }
+  const pool = {};
+  for(const weekId of Object.keys(TOP5_BY_WEEK)){
+    pool[weekId] = EVENTS.filter(ev => ev.week === weekId).map(ev => {
+      const media = top5MediaOf(ev.id);
+      const pick = top5FallbackPick(ev);
+      const row = {ev, pick};
+      return {
+        id:ev.id, week:ev.week, name:ev.name, when:ev.when, time:ev.time || null,
+        price:ev.price, url:ev.url, days:ev.days || [], org:ev.org || null,
+        cats:ev.cats || [], recur:ev.recur || "oneoff",
+        venue:pick.venue, why:pick.why,
+        image:media.image || null,
+        instagram:media.instagram || null,
+        tiktok:media.tiktok || null,
+        schema: L ? top5ItemList([row], L).itemListElement[0].item : null
+      };
+    });
+  }
   const ld = {};
   if(L){
     for(const weekId of Object.keys(weeks)){
@@ -1532,8 +1598,10 @@ function top5Payload(L){
   }
   return {
     weeks,
+    pool,
     labels: Object.fromEntries(WEEKS.map(w => [w.id, w.label])),
-    ld
+    ld,
+    exclude: Array.from(TOP5_TOPUP_EXCLUDE)
   };
 }
 function eventDisplayName(e, L){
@@ -1648,10 +1716,50 @@ function renderTop5Page(DATA, L, COPY){
   var raw = DATA.weeks[weekId] || [];
   var rows = [];
   var i, ev;
+  var seen = {};
   for(i = 0; i < raw.length; i++){
     ev = raw[i];
     if(!stillOn(ev, today)) continue;
     rows.push(ev);
+    seen[ev.id] = true;
+  }
+  if(rows.length < 5 && raw.length){
+    var exclude = {};
+    var ex = DATA.exclude || [];
+    for(i = 0; i < ex.length; i++) exclude[ex[i]] = true;
+    var pool = (DATA.pool && DATA.pool[weekId]) || [];
+    var cands = [];
+    for(i = 0; i < pool.length; i++){
+      ev = pool[i];
+      if(seen[ev.id]) continue;
+      if(!stillOn(ev, today)) continue;
+      if(exclude[ev.id]) continue;
+      if((ev.cats || []).indexOf("queer") >= 0) continue;
+      var priceBlob = "";
+      if(typeof ev.price === "string") priceBlob = ev.price;
+      else if(ev.price) priceBlob = [ev.price.en, ev.price.nl].filter(Boolean).join(" ");
+      priceBlob = priceBlob.toLowerCase();
+      if(/\b(sold out|uitverkocht)\b/.test(priceBlob) && !/workshop is sold out|salsa/.test(priceBlob)) continue;
+      cands.push(ev);
+    }
+    cands.sort(function(a, b){
+      var ra = a.recur === "regular" ? 1 : 0;
+      var rb = b.recur === "regular" ? 1 : 0;
+      if(ra !== rb) return ra - rb;
+      function nextDay(e){
+        var days = e.days || [], best = null, k;
+        for(k = 0; k < days.length; k++) if(days[k] >= today && (!best || days[k] < best)) best = days[k];
+        return best || "9999-99-99";
+      }
+      var na = nextDay(a), nb = nextDay(b);
+      if(na !== nb) return na < nb ? -1 : 1;
+      if(a.id !== b.id) return a.id < b.id ? -1 : 1;
+      return 0;
+    });
+    for(i = 0; i < cands.length && rows.length < 5; i++){
+      rows.push(cands[i]);
+      seen[cands[i].id] = true;
+    }
   }
   var ok = rows.length > 0;
   var weekEl = document.getElementById("top5-week");
@@ -1660,19 +1768,23 @@ function renderTop5Page(DATA, L, COPY){
   function syncLd(){
     var el = document.getElementById("top5-ld");
     var data = ok && DATA.ld && DATA.ld[weekId];
-    if(data){
-      var keep = {};
-      for(i = 0; i < rows.length; i++) if(rows[i].url) keep[rows[i].url] = true;
-      var items = (data.itemListElement || []).filter(function(el){
-        return el.item && keep[el.item.url];
-      }).map(function(el, idx){
-        var copy = {};
-        for(var k in el) copy[k] = el[k];
-        copy.position = idx + 1;
-        return copy;
-      });
-      data = Object.assign({}, data, {numberOfItems: items.length, itemListElement: items});
-      if(!items.length) data = null;
+    if(ok){
+      var poolById = {};
+      var poolAll = (DATA.pool && DATA.pool[weekId]) || [];
+      for(i = 0; i < poolAll.length; i++) poolById[poolAll[i].id] = poolAll[i];
+      var items = [];
+      for(i = 0; i < rows.length; i++){
+        var src = poolById[rows[i].id];
+        var schema = src && src.schema;
+        if(!schema) continue;
+        items.push({"@type":"ListItem","position":items.length + 1,"item":schema});
+      }
+      if(items.length){
+        var base = data || {"@context":"https://schema.org","@type":"ItemList"};
+        data = Object.assign({}, base, {numberOfItems: items.length, itemListElement: items});
+      } else {
+        data = null;
+      }
     }
     if(!data){
       if(el) el.parentNode.removeChild(el);

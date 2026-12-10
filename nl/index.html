@@ -9331,11 +9331,57 @@ function applyDateQueryLinks(){
   if(en) en.setAttribute("href", "/" + q);
   if(nl) nl.setAttribute("href", "/nl/" + q);
 }
+const TOP5_TOPUP_EXCLUDE = new Set([
+  "epicenter-xmas-drinks-1210",
+  "lab111-labyrinth-sing-along-1211"
+]);
+function top5TextBlob(v){
+  if(!v) return "";
+  if(typeof v === "string") return v;
+  return [v.en, v.nl].filter(Boolean).join(" ");
+}
+function top5BlockedForTopUp(ev){
+  if(!ev) return true;
+  if(TOP5_TOPUP_EXCLUDE.has(ev.id)) return true;
+  if((ev.cats || []).includes("queer")) return true;
+  const s = top5TextBlob(ev.price).toLowerCase();
+  if(/\b(sold out|uitverkocht)\b/.test(s) && !/workshop is sold out|salsa/.test(s)) return true;
+  return false;
+}
+function top5NextDay(ev, today){
+  const days = (ev.days || []).filter(d => d >= today).sort();
+  return days.length ? days[0] : "9999-99-99";
+}
+function top5CompareCandidates(a, b, today){
+  const ra = a.recur === "regular" ? 1 : 0;
+  const rb = b.recur === "regular" ? 1 : 0;
+  if(ra !== rb) return ra - rb;
+  const na = top5NextDay(a, today);
+  const nb = top5NextDay(b, today);
+  if(na !== nb) return na < nb ? -1 : 1;
+  if(a.id !== b.id) return a.id < b.id ? -1 : 1;
+  return 0;
+}
 function top5LivePicks(){
   const picks = TOP5_BY_WEEK[currentWeek.id] || [];
   if(!picks.length) return [];
-  const live = new Set(thisWeekEvents().map(e => e.id));
-  return picks.filter(p => live.has(p.id));
+  const liveList = thisWeekEvents();
+  const live = new Set(liveList.map(e => e.id));
+  const rows = picks.filter(p => live.has(p.id));
+  if(rows.length >= 5) return rows;
+  const seen = new Set(rows.map(p => p.id));
+  const today = todayISO();
+  const candidates = liveList.filter(ev =>
+    ev.week === currentWeek.id &&
+    !seen.has(ev.id) &&
+    !top5BlockedForTopUp(ev)
+  ).sort((a,b) => top5CompareCandidates(a, b, today));
+  for(const ev of candidates){
+    if(rows.length >= 5) break;
+    rows.push({id: ev.id});
+    seen.add(ev.id);
+  }
+  return rows;
 }
 function renderTop5(){
   const wrap = document.getElementById("top5-home");
