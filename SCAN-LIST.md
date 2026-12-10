@@ -168,7 +168,7 @@ At first build: **221 sources** (12 aggregators, 17 festivals/markets, 30 shops 
 | Grachtenmuseum | Grachtengordel, Centrum | https://grachten.museum/agenda/ | — | archive | — |
 | H'ART Museum | Centrum; Amstel 51 | https://www.hartmuseum.nl/en/activities/ (also https://www.hartmuseum.nl/activiteiten/) | — | archive; approved by Alison 24 Nov 2026 | Museum: short-run fairs, family workshops, festival tie-ins; check for Christmas/NYE. |
 | Harmony | Various / Melkweg and others | https://harmony.now/ | — | archive, git history | Series/organiser that appeared across several dates in the archive; also split from Super-Sonic in git history. |
-| Hartwig Proxy | Zuidas, Zuid | https://hartwigproxy.nl/programme | — | archive, git history | — |
+| Hartwig Proxy | Zuidas, Zuid | https://hartwigproxy.nl/programme (also December at Hartwig Proxy: https://www.hartwigartfoundation.nl/nl/programmes/festive-hartwig-proxy/) | — | archive, git history; December page added 10 Dec 2026 | The main /programme list missed the December events; also scan the December at Hartwig Proxy page. No separate January 2027 programme page found on hartwigartfoundation.nl/programmes or hartwigproxy.nl (checked 10 Dec 2026). January items sit on the main programme list, e.g. Proxy Kitchen, 29 & 31 Jan 2027. |
 | Hearth Amsterdam | Oost | https://www.hearthamsterdam.com/ | — | archive | — |
 | Heineken Hoek Grand Café | Leidseplein, Centrum | https://heinekenhoek.amsterdam/nl/agenda/ | @heinekenhoek.amsterdam | archive, git history | — |
 | Het Amsterdamse Bostheater | Amsterdamse Bos, Amstelveen | https://bostheater.nl/ | — | archive | — |
