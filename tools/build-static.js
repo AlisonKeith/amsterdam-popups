@@ -1460,7 +1460,7 @@ function top5BlockedForTopUp(ev){
   if(TOP5_TOPUP_EXCLUDE.has(ev.id)) return true;
   if((ev.cats || []).includes("queer")) return true;
   const s = top5TextBlob(ev.price).toLowerCase();
-  if(/\b(sold out|uitverkocht)\b/.test(s) && !/workshop is sold out|salsa/.test(s)) return true;
+  if((/\b(sold out|uitverkocht)\b|\b(full \(waitlist\)|vol \(wachtlijst\))(?![\w])/).test(s) && !/workshop is sold out|salsa/.test(s)) return true;
   return false;
 }
 function top5NextDay(ev, today){
@@ -1740,7 +1740,7 @@ function renderTop5Page(DATA, L, COPY){
       if(typeof ev.price === "string") priceBlob = ev.price;
       else if(ev.price) priceBlob = [ev.price.en, ev.price.nl].filter(Boolean).join(" ");
       priceBlob = priceBlob.toLowerCase();
-      if(/\b(sold out|uitverkocht)\b/.test(priceBlob) && !/workshop is sold out|salsa/.test(priceBlob)) continue;
+      if((/\b(sold out|uitverkocht)\b|\b(full \(waitlist\)|vol \(wachtlijst\))(?![\w])/).test(priceBlob) && !/workshop is sold out|salsa/.test(priceBlob)) continue;
       cands.push(ev);
     }
     cands.sort(function(a, b){

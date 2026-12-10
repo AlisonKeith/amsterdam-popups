@@ -1286,7 +1286,7 @@ const EVENTS = [
     hood:{"en": "Oostelijk Havengebied, Oost", "nl": "Oostelijk Havengebied, Oost"}, lat:52.3772, lng:4.9183,
     when:{"en": "Thu 10 Dec", "nl": "do 10 dec"}, time:{"en": "Drinks from 18:00 (until 22:00); co-working during the day", "nl": "Borrel vanaf 18:00 (tot 22:00); overdag samen werken"},
     days:["2026-12-10"],
-    addr:{"en": "Epicenter, Piet Heinkade 99, Amsterdam", "nl": "Epicenter, Piet Heinkade 99, Amsterdam"}, price:{"en": "Free; register", "nl": "Gratis; aanmelden"},
+    addr:{"en": "Epicenter, Piet Heinkade 99, Amsterdam", "nl": "Epicenter, Piet Heinkade 99, Amsterdam"}, price:{"en": "Full (waitlist); see organiser page; Free; register", "nl": "Vol (wachtlijst); zie de site van de organisator; Gratis; aanmelden"},
     blurb:{"en": "The tech hub Epicenter opens up for a day of co-working and Christmas drinks; members and newcomers are both welcome.", "nl": "Techhub Epicenter stelt een dag open om samen te werken, met een kerstborrel; leden en nieuwkomers zijn welkom."},
     url:"https://luma.com/uteug6lz",
     org:{"name": "Epicenter", "url": "https://luma.com/uteug6lz"} },
@@ -1443,7 +1443,7 @@ const EVENTS = [
     when:{"en": "Fri 11 Dec", "nl": "vr 11 dec"}, time:{en:"20:30 (101 min)",nl:"20:30 (101 min)"},
     days:["2026-12-11"],
     addr:{en:"LAB111, Arie Biemondstraat 111, Amsterdam",nl:"LAB111, Arie Biemondstraat 111, Amsterdam"},
-    price:{en:"€15.50 (Cineville €5)",nl:"€15,50 (Cineville €5)"},
+    price:{"en": "Sold out; see organiser page; €15.50 (Cineville €5)", "nl": "Uitverkocht; zie de site van de organisator; €15,50 (Cineville €5)"},
     blurb:{en:"A sing-along screening of Jim Henson’s 1986 cult fantasy Labyrinth, with David Bowie as the Goblin King. Singing and dancing are welcome; there are no subtitles.",
            nl:"Een sing-alongvertoning van Jim Henson’s cultfantasy Labyrinth uit 1986, met David Bowie als de Goblin King. Zingen en dansen mag; er is geen ondertiteling."},
     url:"https://www.lab111.nl/sing-along-labyrinth/",
@@ -9474,7 +9474,7 @@ function top5BlockedForTopUp(ev){
   if(TOP5_TOPUP_EXCLUDE.has(ev.id)) return true;
   if((ev.cats || []).includes("queer")) return true;
   const s = top5TextBlob(ev.price).toLowerCase();
-  if(/\b(sold out|uitverkocht)\b/.test(s) && !/workshop is sold out|salsa/.test(s)) return true;
+  if((/\b(sold out|uitverkocht)\b|\b(full \(waitlist\)|vol \(wachtlijst\))(?![\w])/).test(s) && !/workshop is sold out|salsa/.test(s)) return true;
   return false;
 }
 function top5NextDay(ev, today){
