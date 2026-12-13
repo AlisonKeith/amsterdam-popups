@@ -757,4 +757,13 @@ Added at the parent's request on 13 Dec 2026, from the 11 Dec scan finds. Scan e
 | MidWest agenda | De Baarsjes, West; Cabralstraat 1 | https://www.inmidwest.nl/agenda/ | — | added 13 Dec 2026 | Social enterprise and neighbourhood venue. LEADS ONLY: verify each event on the organiser's own page. |
 | Roze Stadsdorp agenda | Citywide | https://rozestadsdorp.amsterdam/rozestadsdorp/Agenda | — | added 13 Dec 2026 | Queer seniors' network. Every item goes to Alison first, one at a time, before it is listed. |
 
-Not added (pending Alison): I amsterdam business calendar, Net Impact, AI Builders, Mezrab, raam.
+Added 13 Dec 2026, approved by Alison. Scan each for the whole programme, including Christmas, NYE and other holiday events.
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Net Impact Amsterdam (Luma host) | Citywide | https://luma.com/user/NetImpactAms | — | approved by Alison 13 Dec 2026 | Business and sustainability workshops (e.g. Doughnut Economics Workshop for Businesses, luma.com/8em8giap). |
+| AI Builders Amsterdam (Luma calendar) | Centrum; StartDock Coworking, Prins Hendrikkade | https://luma.com/ai-builders (host of lu.ma/ams-dec16) | — | approved by Alison 13 Dec 2026 | Monthly AI builders meet-up. |
+| Mezrab events | Oostelijk Havengebied | https://mezrab.nl/events/ | — | approved by Alison 13 Dec 2026 | Events page of Mezrab, already on the list as https://mezrab.nl/. |
+| raam art space events | Oosterdok, Centrum | https://www.raamartspace.com/events | — | approved by Alison 13 Dec 2026 | Events page of raam art space, already on the list as https://www.raamartspace.com/. |
+
+I amsterdam business calendar (https://www.iamsterdam.com/en/business/calendar/events) was already on the list above (approved by Alison 29 Nov 2026), so it was not added again.
