@@ -1313,6 +1313,58 @@ const TOP5_OG = {
 // Images: only Commons files with an explicit reuse licence, or official press-kit images.
 // Socials: only accounts linked from the organiser's own website (or clearly official).
 const TOP5_MEDIA = {
+  "lab111-10th-anniversary-1218": {
+    image: {
+      src: "/unmissable/images/lab111-1200.webp",
+      srcset: "/unmissable/images/lab111-800.webp 800w, /unmissable/images/lab111-1200.webp 1200w",
+      sizes: "(max-width: 720px) calc(100vw - 36px), 684px",
+      width: 1200, height: 800,
+      alt: {
+        en: "The brick former pathology laboratory at Arie Biemondstraat 111, now LAB111, seen across the Jacob van Lennepkanaal from the Hennetjesbrug",
+        nl: "Het bakstenen voormalige pathologisch laboratorium aan de Arie Biemondstraat 111, nu LAB111, gezien over het Jacob van Lennepkanaal vanaf de Hennetjesbrug"
+      },
+      credit: {
+        en: "Photo: Paul Berendsen · CC BY-SA 4.0, Wikimedia Commons",
+        nl: "Foto: Paul Berendsen · CC BY-SA 4.0, Wikimedia Commons"
+      },
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Hennetjesbrug-Lab.jpg"
+    },
+    instagram: {handle: "lab_111", url: "https://www.instagram.com/lab_111/"}
+  },
+  "hart-artist-first-1218": {
+    image: {
+      src: "/unmissable/images/hart-amstelhof-1200.webp",
+      srcset: "/unmissable/images/hart-amstelhof-800.webp 800w, /unmissable/images/hart-amstelhof-1200.webp 1200w",
+      sizes: "(max-width: 720px) calc(100vw - 36px), 684px",
+      width: 1200, height: 800,
+      alt: {
+        en: "The long brick Amstelhof building of H'ART Museum on the far bank of the Amstel, seen across the river with boats and bicycles in the foreground",
+        nl: "Het lange bakstenen Amstelhof-gebouw van H'ART Museum aan de overkant van de Amstel, gezien over de rivier met boten en fietsen op de voorgrond"
+      },
+      credit: {
+        en: "Photo: Txllxt TxllxT · CC BY-SA 4.0, Wikimedia Commons",
+        nl: "Foto: Txllxt TxllxT · CC BY-SA 4.0, Wikimedia Commons"
+      },
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Amstel_-_View_on_river_Amstel_%26_Museum_Hermitage_Amsterdam.jpg"
+    }
+  },
+  "westerkerk-grootkoor-kerstconcert-1219": {
+    image: {
+      src: "/unmissable/images/westerkerk-1200.webp",
+      srcset: "/unmissable/images/westerkerk-800.webp 800w, /unmissable/images/westerkerk-1200.webp 1200w",
+      sizes: "(max-width: 720px) calc(100vw - 36px), 684px",
+      width: 1200, height: 800,
+      alt: {
+        en: "The white interior of the Westerkerk with its gilded organ, brass chandeliers and rows of red chairs",
+        nl: "Het witte interieur van de Westerkerk met het vergulde orgel, koperen kroonluchters en rijen rode stoelen"
+      },
+      credit: {
+        en: "Photo: Zairon · CC BY-SA 4.0, Wikimedia Commons",
+        nl: "Foto: Zairon · CC BY-SA 4.0, Wikimedia Commons"
+      },
+      creditUrl: "https://commons.wikimedia.org/wiki/File:Amsterdam_Westerkerk_Innen_Langhaus_West_2.jpg"
+    }
+  },
   "lab111-labyrinth-sing-along-1204": {
     image: {
       src: "/unmissable/images/lab111-1200.webp",

@@ -60,3 +60,23 @@ do not scrape organiser or Instagram photos):
      (https://drive.google.com/drive/folders/1j_VgtSsqkZPKDD090puFFxi3fx9K_cUo?usp=sharing)
      and other images via info@dehallen-amsterdam.nl; not used, as the organiser is
      The Creative Lab rather than De Hallen, and the kit terms were not inspected here.
+
+5. hart-amstelhof-1200.webp, hart-amstelhof-800.webp
+   Event: Artist First! art fair, H'ART Museum (week of 14 Dec 2026)
+   Source file: Amsterdam - Amstel - View on river Amstel & Museum Hermitage Amsterdam.jpg
+   Source URL: https://commons.wikimedia.org/wiki/File:Amsterdam_-_Amstel_-_View_on_river_Amstel_%26_Museum_Hermitage_Amsterdam.jpg
+   Author: Txllxt TxllxT
+   Licence: Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)
+   Licence URL: https://creativecommons.org/licenses/by-sa/4.0/
+   Credit: Photo: Txllxt TxllxT · CC BY-SA 4.0, Wikimedia Commons
+   Note: cropped to 3:2 and resized.
+
+6. westerkerk-1200.webp, westerkerk-800.webp
+   Event: Christmas concert Grootkoor Amsterdam, Westerkerk (19 Dec 2026)
+   Source file: Amsterdam Westerkerk Innen Langhaus West 2.jpg
+   Source URL: https://commons.wikimedia.org/wiki/File:Amsterdam_Westerkerk_Innen_Langhaus_West_2.jpg
+   Author: Zairon
+   Licence: Creative Commons Attribution-Share Alike 4.0 International (CC BY-SA 4.0)
+   Licence URL: https://creativecommons.org/licenses/by-sa/4.0/
+   Credit: Photo: Zairon · CC BY-SA 4.0, Wikimedia Commons
+   Note: cropped to 3:2 and resized.
