@@ -140,7 +140,10 @@ function readConst(name){
 }
 const WEEKS = readConst("WEEKS");
 const CATEGORIES = readConst("CATEGORIES");
-const EVENTS = readConst("EVENTS");
+const ALL_EVENTS = readConst("EVENTS");
+// seasonOnly:true marks events that belong on a season page only (e.g. museum holiday programmes on the Christmas page).
+// EVENTS, used for every week listing (this week, categories, carry-over, Top 5, llms.txt), leaves them out.
+const EVENTS = ALL_EVENTS.filter(e => !e.seasonOnly);
 
 // The JSON-LD helpers (SCHEMA_TYPE, schemaPlace, schemaOffer) are taken from index.html itself,
 // so the static pages and the live page describe events the same way.
@@ -1081,7 +1084,7 @@ for(const c of pageCats){
 // Events marked season:"christmas" whose last date has not yet passed. Sorted by first date.
 // They can sit in future week ids (and so stay off This week and the Archive until that week is published).
 const todayISO = new Date().toLocaleDateString("en-CA", {timeZone: "Europe/Amsterdam"});
-const xmasList = EVENTS
+const xmasList = ALL_EVENTS
   .filter(e => e.season === "christmas" && lastDayOf(e) && lastDayOf(e) >= todayISO)
   .map((e, i) => ({e, i, first: firstDayOf(e)}))
   .sort((a, b) => a.first.localeCompare(b.first) || a.i - b.i)
@@ -1118,7 +1121,7 @@ writes.push([path.join("christmas", "index.html"), xmasEn], [path.join("nl", "ke
 // ---- season-long New Year's Eve pages ----
 // Events marked season:"nye" whose last date has not yet passed. Sorted by first date.
 // They can sit in future week ids (and so stay off This week and the Archive until that week is published).
-const nyeList = EVENTS
+const nyeList = ALL_EVENTS
   .filter(e => e.season === "nye" && lastDayOf(e) && lastDayOf(e) >= todayISO)
   .map((e, i) => ({e, i, first: firstDayOf(e)}))
   .sort((a, b) => a.first.localeCompare(b.first) || a.i - b.i)
@@ -1182,7 +1185,7 @@ writes.push([path.join("new-years-eve", "index.html"), nyeEn], [path.join("nl", 
 // ---- season-long Valentine's Day pages ----
 // Events marked season:"valentines" whose last date has not yet passed. Sorted by first date.
 // Like the NYE events, they sit in a future week id (and stay off This week until that week is published).
-const valList = EVENTS
+const valList = ALL_EVENTS
   .filter(e => e.season === "valentines" && lastDayOf(e) && lastDayOf(e) >= todayISO)
   .map((e, i) => ({e, i, first: firstDayOf(e)}))
   .sort((a, b) => a.first.localeCompare(b.first) || a.i - b.i)

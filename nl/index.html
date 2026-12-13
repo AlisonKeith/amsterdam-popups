@@ -1684,6 +1684,27 @@ const EVENTS = [
     url:"https://www.melkweg.nl/nl/agenda/stomp-queer-line-dance-16-12-2026/",
     org:{"name":"Melkweg","url":"https://www.melkweg.nl/"} },
 
+  // ---- Museum Christmas-holiday programmes, Christmas page only (seasonOnly), approved by Alison 13 Dec ----
+  { id:"scheepvaartmuseum-kerstvakantie-1219", week:"2026-12-14", cats:["family","christmas"], recur:"oneoff", season:"christmas", seasonOnly:true,
+    name:{"en":"Christmas Holidays at Het Scheepvaartmuseum","nl":"Kerstvakantie in Het Scheepvaartmuseum"},
+    hood:{"en":"Kattenburg, Centrum","nl":"Kattenburg, Centrum"}, lat:52.3713, lng:4.9148,
+    when:{"en":"Daily, Sat 19 Dec – Sun 3 Jan (closed 25 Dec and 1 Jan)","nl":"dagelijks, za 19 dec – zo 3 jan (gesloten 25 dec en 1 jan)"}, time:{"en":"10:00–17:00","nl":"10:00–17:00"},
+    days:["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"],
+    addr:{"en":"Het Scheepvaartmuseum, Kattenburgerplein 1, Amsterdam","nl":"Het Scheepvaartmuseum, Kattenburgerplein 1, Amsterdam"}, price:{"en":"Included with a museum ticket","nl":"Inbegrepen bij een museumticket"},
+    blurb:{"en":"A family holiday programme with the cyanotype drop-in workshop, the family whisper tour, a Taartrovers show and cinemini.","nl":"Een vakantieprogramma voor families met de cyanotype-inloopworkshop, de familiefluisterrondleiding, een voorstelling van Taartrovers en cinemini."},
+    url:"https://www.hetscheepvaartmuseum.nl/doen/agenda/kerstvakantie",
+    org:{"name":"Het Scheepvaartmuseum","url":"https://www.hetscheepvaartmuseum.nl/"} },
+
+  { id:"rijksmuseum-kerstvakantie-1219", week:"2026-12-14", cats:["family","christmas"], recur:"oneoff", season:"christmas", seasonOnly:true,
+    name:{"en":"Christmas Holidays at the Rijksmuseum","nl":"Kerstvakantie in het Rijksmuseum"},
+    hood:{"en":"Museumkwartier, Zuid","nl":"Museumkwartier, Zuid"}, lat:52.36, lng:4.8852,
+    when:{"en":"Daily, Sat 19 Dec – Sun 3 Jan","nl":"dagelijks, za 19 dec – zo 3 jan"}, time:{"en":"During museum opening hours","nl":"Tijdens de openingstijden van het museum"},
+    days:["2026-12-19", "2026-12-20", "2026-12-21", "2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25", "2026-12-26", "2026-12-27", "2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", "2027-01-01", "2027-01-02", "2027-01-03"],
+    addr:{"en":"Rijksmuseum, Museumstraat 1, Amsterdam","nl":"Rijksmuseum, Museumstraat 1, Amsterdam"}, price:{"en":"Free up to 18; adults €25 (€26.50 from 2027); some activities €2.50–€15 extra","nl":"Gratis t/m 18 jaar; volwassenen €25 (€26,50 vanaf 2027); sommige activiteiten €2,50–€15 extra"},
+    blurb:{"en":"A winter holiday programme for families: make winter decorations, follow the Pim en Pom trail or the family route, and join family workshops and tours.","nl":"Een winters vakantieprogramma voor families: maak winterversieringen, volg de Pim en Pom speurroute of de familieroute, en doe mee aan familieworkshops en rondleidingen."},
+    url:"https://www.rijksmuseum.nl/nl/zien-en-doen/families-kinderen/kerstvakantie",
+    org:{"name":"Rijksmuseum","url":"https://www.rijksmuseum.nl/"} },
+
   // ---- Previous week (7 – 13 Dec) ----
 
   { id:"closecall-passion-deez-1210", week:"2026-12-07", cats:["nightlife","music"], recur:"oneoff",
@@ -9970,7 +9991,7 @@ function resolveCurrentWeek(){
   if (isSunday) {
     const nextMon = new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
     const published = WEEKS.find(w => w.id === nextMon);
-    if (published && EVENTS.some(e => e.week === nextMon)) return published;
+    if (published && EVENTS.some(e => e.week === nextMon && !e.seasonOnly)) return published;
   }
   return WEEKS.find(w => w.id === thisMon) || WEEKS[0];
 }
@@ -10312,11 +10333,11 @@ function carryoverState(){
   const empty = { list:[], hidden:new Set(), extraDays:{} };
   const prev = WEEKS.find(w => w.id === addDaysISO(currentWeek.id, -7));
   if(!KEEP_TODAY || !prev || todayISO() >= currentWeek.id || !carryWindowOpen()) return empty;
-  const cur = EVENTS.filter(e => e.week === currentWeek.id);
+  const cur = EVENTS.filter(e => e.week === currentWeek.id && !e.seasonOnly);
   const twin = {};
   cur.forEach(e => { twin[weekTwinKey(e)] = e; twin[eventName(e, "en")] = e; });
   const st = { list:[], hidden:new Set(), extraDays:{} };
-  EVENTS.filter(e => e.week === prev.id && eventStillOn(e) && (e.days || []).includes(todayISO())).forEach(e => {
+  EVENTS.filter(e => e.week === prev.id && !e.seasonOnly && eventStillOn(e) && (e.days || []).includes(todayISO())).forEach(e => {
     st.hidden.add(e.id);
     const tw = twin[weekTwinKey(e)] || twin[eventName(e, "en")];
     if(tw) st.extraDays[tw.id] = (st.extraDays[tw.id] || []).concat(e.days || []);
@@ -10326,7 +10347,7 @@ function carryoverState(){
 }
 function thisWeekEvents(){
   const carry = carryoverState();
-  const cur = weekStillLive(currentWeek.id) ? EVENTS.filter(e => e.week === currentWeek.id && eventStillOn(e)) : [];
+  const cur = weekStillLive(currentWeek.id) ? EVENTS.filter(e => e.week === currentWeek.id && !e.seasonOnly && eventStillOn(e)) : [];
   const seen = new Set();
   return carry.list.concat(cur).filter(e => !seen.has(e.id) && seen.add(e.id));
 }
@@ -10621,7 +10642,7 @@ function renderArchive(){
   let html = "", any = false;
   const shownThisWeek = carryoverState().hidden;
   WEEKS.forEach(w => {
-    const list = EVENTS.filter(e => e.week === w.id && eventHasEnded(e) && !shownThisWeek.has(e.id) && match(e));
+    const list = EVENTS.filter(e => e.week === w.id && !e.seasonOnly && eventHasEnded(e) && !shownThisWeek.has(e.id) && match(e));
     if(!list.length) return;
     any = true;
     html += `<div class="weekgroup"><div class="weeklabel">${w.label[lang]}${w.id===currentWeek.id && weekStillLive(w.id)?` <small>${t("thisweek").toLowerCase()}</small>`:""}</div><div class="cards">${list.map(cardHtml).join("")}</div></div>`;
