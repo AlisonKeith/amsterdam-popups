@@ -767,3 +767,14 @@ Added 13 Dec 2026, approved by Alison. Scan each for the whole programme, includ
 | raam art space events | Oosterdok, Centrum | https://www.raamartspace.com/events | — | approved by Alison 13 Dec 2026 | Events page of raam art space, already on the list as https://www.raamartspace.com/. |
 
 I amsterdam business calendar (https://www.iamsterdam.com/en/business/calendar/events) was already on the list above (approved by Alison 29 Nov 2026), so it was not added again.
+
+## New sources added Mon 21 Dec 2026 (for the 21 – 27 Dec edition, branch update-2026-12-21)
+Added 21 Dec 2026 (clearly good sources, noted to Alison in chat). Scan each for the whole programme, including Christmas, NYE and other holiday events.
+
+| Name | Neighbourhood | Agenda URL | Instagram | Source | Notes |
+| --- | --- | --- | --- | --- | --- |
+| Splendor Amsterdam | Uilenburg, Centrum; Nieuwe Uilenburgerstraat 116 | https://splendoramsterdam.com/en/agenda | — | added 21 Dec 2026 | Musicians' collective concert hall in a former bathhouse; intimate chamber, jazz and seasonal concerts. |
+| Amsterdam International Community (AIC) | Citywide | https://aicexpat.nl/ | — | added 21 Dec 2026 | International community meetups, language exchanges and cultural museum outings. |
+| Comedy Cafe Amsterdam & Southend Comedy Club | Centrum / IJdok | https://www.comedycafe.nl/upcoming-shows/ | — | added 21 Dec 2026 | English and Dutch stand-up comedy nights and specials. |
+| ARTIS Amsterdam (Dagagenda & Holiday Specials) | Plantage, Centrum | https://www.artis.nl/nl/kerstvakantie-2026 | — | added 21 Dec 2026 | Holiday specials, planetarium shows and family programmes (check current holiday URL). |
+| Paleis van de Weemoed (Zeedijk Music Bingos & Specials) | Zeedijk, Centrum; Oudezijds Voorburgwal 15 | https://www.eventbrite.com/e/zeedijk-christmas-muziek-bingo-3012-tickets-2005980156648 | — | added 21 Dec 2026 | Cabaret dining theatre hosting Zeedijk music bingos and seasonal specials. |
