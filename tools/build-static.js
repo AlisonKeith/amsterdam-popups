@@ -552,14 +552,14 @@ const HOLIDAY_LINKS = {
   en:[
     ["christmas", "/christmas/", "Christmas"],
     ["nye", "/new-years-eve/", "New Year's Eve"],
-    ["tulip", "/national-tulip-day/", "National Tulip Day"],
+    ["tulip", "/tulips-in-amsterdam/", "Tulips in Amsterdam"],
     ["valentines", "/valentines-day/", "Valentine's Day"],
     ["oliebollen", "/oliebollen/", "Oliebollen"]
   ],
   nl:[
     ["christmas", "/nl/kerst/", "Kerst"],
     ["nye", "/nl/oud-en-nieuw/", "Oud en nieuw"],
-    ["tulip", "/nl/nationale-tulpendag/", "Nationale Tulpendag"],
+    ["tulip", "/nl/tulpen-in-amsterdam/", "Tulpen in Amsterdam"],
     ["valentines", "/nl/valentijnsdag/", "Valentijnsdag"],
     ["oliebollen", "/nl/oliebollen/", "Oliebollen"]
   ]
@@ -567,7 +567,7 @@ const HOLIDAY_LINKS = {
 const HOLIDAY_CURRENT = {
   "/christmas/":"christmas", "/nl/kerst/":"christmas",
   "/new-years-eve/":"nye", "/nl/oud-en-nieuw/":"nye",
-  "/national-tulip-day/":"tulip", "/nl/nationale-tulpendag/":"tulip",
+  "/tulips-in-amsterdam/":"tulip", "/nl/tulpen-in-amsterdam/":"tulip",
   "/valentines-day/":"valentines", "/nl/valentijnsdag/":"valentines",
   "/oliebollen/":"oliebollen", "/nl/oliebollen/":"oliebollen"
 };
@@ -1215,7 +1215,7 @@ const tulipList = ALL_EVENTS
   .map((e, i) => ({e, i, first: firstDayOf(e)}))
   .sort((a, b) => a.first.localeCompare(b.first) || a.i - b.i)
   .map(x => x.e);
-const TULIP_ALT = {en:"/national-tulip-day/", nl:"/nl/nationale-tulpendag/"};
+const TULIP_ALT = {en:"/tulips-in-amsterdam/", nl:"/nl/tulpen-in-amsterdam/"};
 const tulipDetailsEn = `  <section class="tulip-details" aria-labelledby="tulip-details-h">
     <h2 id="tulip-details-h">Practical details</h2>
     <dl>
@@ -1238,39 +1238,47 @@ const tulipDetailsNl = `  <section class="tulip-details" aria-labelledby="tulip-
   </section>`;
 const tulipEn = listPage({
   L:"en", alt:TULIP_ALT,
-  title:"National Tulip Day in Amsterdam 2027 · Amsterdam Pop-ups",
-  desc:"National Tulip Day in Amsterdam on Saturday 16 January 2027: free 200,000-tulip picking garden on Museumplein from 13:00, with practical tips, map and organiser link.",
+  title:"Tulips in Amsterdam 2027: National Tulip Day & Events · Amsterdam Pop-ups",
+  desc:"Where to see and pick tulips in Amsterdam in 2027, starting with National Tulip Day on Saturday 16 January on Museumplein, plus tulip pop-ups, workshops and seasonal events.",
   headerExtra:` · <a href="/this-week.html">${TXT.en.allWeek}</a>`,
-  h1:"National Tulip Day in Amsterdam",
-  lead:`  <p>National Tulip Day returns to Amsterdam on Saturday 16 January 2027, bringing the free tulip-picking garden on Museumplein alongside tulip pop-ups, workshops and special events across the city. Always check the organiser's page before you go — we add new events as they are announced.</p>
+  h1:"Tulips in Amsterdam",
+  lead:`  <p>Where to see and pick tulips in Amsterdam in 2027. The season kicks off on National Tulip Day (Saturday 16 January) with the free picking garden on Museumplein, plus tulip pop-ups and workshops across the city — and we'll add spring tulip displays and fields as they open. Always check the organiser's page before you go.</p>
 ${tulipDetailsEn}
   <p class="tulip-more">Want the history of the tulip too? Visit the <a href="https://amsterdamtulipmuseum.com/" target="_blank" rel="noopener noreferrer">Amsterdam Tulip Museum</a> on Prinsengracht. Looking for more to do before or after? See <a href="/this-week.html">what else is on in Amsterdam this week</a>.</p>
   <p>${tulipList.length} ${tulipList.length === 1 ? "event" : "events"}, listed by date.</p>`,
   events:tulipList, ld:jsonLd(tulipList, "en"),
-  footerText:"A guide to National Tulip Day in Amsterdam on Saturday 16 January 2027.",
-  keywords:"National Tulip Day Amsterdam, National Tulip Day 2027, Museumplein tulip picking garden, free tulips Amsterdam, Amsterdam January events",
+  footerText:"A guide to tulips in Amsterdam in 2027, starting with National Tulip Day on Saturday 16 January.",
+  keywords:"tulips in Amsterdam, National Tulip Day Amsterdam, National Tulip Day 2027, Museumplein tulip picking garden, free tulips Amsterdam, Amsterdam January events",
   imageAlt:"Amsterdam Pop-ups — National Tulip Day 2027 in Amsterdam",
   showMap:true,
   tulipPins:true
 });
 const tulipNl = listPage({
   L:"nl", alt:TULIP_ALT,
-  title:"Nationale Tulpendag in Amsterdam 2027 · Amsterdam Pop-ups",
-  desc:"Nationale Tulpendag in Amsterdam op zaterdag 16 januari 2027: gratis tulpenpluktuin met 200.000 tulpen op het Museumplein vanaf 13:00, met praktische tips, kaart en link naar de organisator.",
+  title:"Tulpen in Amsterdam 2027: Nationale Tulpendag & tips · Amsterdam Pop-ups",
+  desc:"Waar je in 2027 tulpen ziet en plukt in Amsterdam, te beginnen met Nationale Tulpendag op zaterdag 16 januari op het Museumplein, plus tulpenpop-ups en workshops.",
   headerExtra:` · <a href="/nl/deze-week.html">${TXT.nl.allWeek}</a>`,
-  h1:"Nationale Tulpendag in Amsterdam",
-  lead:`  <p>Op zaterdag 16 januari 2027 is het weer Nationale Tulpendag in Amsterdam, met de gratis tulpenpluktuin op het Museumplein én tulpenpop-ups, workshops en speciale activiteiten door de hele stad. Controleer altijd de pagina van de organisator voor je vertrekt — we voegen nieuwe activiteiten toe zodra ze bekend zijn.</p>
+  h1:"Tulpen in Amsterdam",
+  lead:`  <p>Waar je in 2027 tulpen ziet en plukt in Amsterdam. Het seizoen begint op Nationale Tulpendag (zaterdag 16 januari) met de gratis pluktuin op het Museumplein, plus tulpenpop-ups en workshops door de stad — en zodra de voorjaarsbloemen en tulpenvelden open zijn, zetten we die erbij. Controleer altijd de pagina van de organisator voor je vertrekt.</p>
 ${tulipDetailsNl}
   <p class="tulip-more">Ook benieuwd naar de geschiedenis van de tulp? Bezoek het <a href="https://amsterdamtulipmuseum.com/" target="_blank" rel="noopener noreferrer">Amsterdam Tulip Museum</a> aan de Prinsengracht. Nog iets te doen voor of na de pluktuin? Bekijk <a href="/nl/deze-week.html">wat er deze week nog meer te doen is in Amsterdam</a>.</p>
   <p>${TXT.nl.count(tulipList.length)}, op datum.</p>`,
   events:tulipList, ld:jsonLd(tulipList, "nl"),
-  footerText:"Een gids voor Nationale Tulpendag in Amsterdam op zaterdag 16 januari 2027.",
-  keywords:"Nationale Tulpendag Amsterdam, Nationale Tulpendag 2027, tulpenpluktuin Museumplein, gratis tulpen Amsterdam, uitjes januari Amsterdam",
+  footerText:"Een gids voor tulpen in Amsterdam in 2027, te beginnen met Nationale Tulpendag op zaterdag 16 januari.",
+  keywords:"tulpen in Amsterdam, Nationale Tulpendag Amsterdam, Nationale Tulpendag 2027, tulpenpluktuin Museumplein, gratis tulpen Amsterdam, uitjes januari Amsterdam",
   imageAlt:"Amsterdam Pop-ups — Nationale Tulpendag 2027 in Amsterdam",
   showMap:true,
   tulipPins:true
 });
-writes.push([path.join("national-tulip-day", "index.html"), tulipEn], [path.join("nl", "nationale-tulpendag", "index.html"), tulipNl]);
+writes.push([path.join("tulips-in-amsterdam", "index.html"), tulipEn], [path.join("nl", "tulpen-in-amsterdam", "index.html"), tulipNl]);
+
+// Old National Tulip Day URLs: static redirect stubs (not in the sitemap).
+function redirectStub(L, to){
+  const u = SITE + to;
+  const t = L === "nl" ? "Deze pagina is verhuisd naar" : "This page has moved to";
+  return '<!DOCTYPE html>\n<html lang="' + L + '">\n<head>\n<meta charset="utf-8" />\n<title>' + (L === "nl" ? "Tulpen in Amsterdam" : "Tulips in Amsterdam") + '</title>\n<meta http-equiv="refresh" content="0; url=' + to + '" />\n<link rel="canonical" href="' + u + '" />\n<meta name="robots" content="noindex, follow" />\n</head>\n<body>\n<p>' + t + ' <a href="' + to + '">' + u + '</a>.</p>\n</body>\n</html>\n';
+}
+writes.push([path.join("national-tulip-day", "index.html"), redirectStub("en", "/tulips-in-amsterdam/")], [path.join("nl", "nationale-tulpendag", "index.html"), redirectStub("nl", "/nl/tulpen-in-amsterdam/")]);
 
 // ---- season-long Valentine's Day pages ----
 // Events marked season:"valentines" whose last date has not yet passed. Sorted by first date.
@@ -2166,7 +2174,7 @@ const browseBlock = `<!-- build-static:browse:start -->
     <p class="plain-list-link"><a href="/this-week.html" data-href-en="/this-week.html" data-href-nl="/nl/deze-week.html" data-txt-en="This week's events as a plain list" data-txt-nl="De events van deze week als gewone lijst">This week's events as a plain list</a></p>
     <p class="plain-list-link"><a href="/christmas/" data-href-en="/christmas/" data-href-nl="/nl/kerst/" data-txt-en="Christmas pop-ups and events in Amsterdam" data-txt-nl="Kerst pop-ups en evenementen in Amsterdam">Christmas pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/new-years-eve/" data-href-en="/new-years-eve/" data-href-nl="/nl/oud-en-nieuw/" data-txt-en="New Year's Eve pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor oud en nieuw in Amsterdam">New Year's Eve pop-ups and events in Amsterdam</a></p>
-    <p class="plain-list-link"><a href="/national-tulip-day/" data-href-en="/national-tulip-day/" data-href-nl="/nl/nationale-tulpendag/" data-txt-en="National Tulip Day in Amsterdam" data-txt-nl="Nationale Tulpendag in Amsterdam">National Tulip Day in Amsterdam</a></p>
+    <p class="plain-list-link"><a href="/tulips-in-amsterdam/" data-href-en="/tulips-in-amsterdam/" data-href-nl="/nl/tulpen-in-amsterdam/" data-txt-en="Tulips in Amsterdam" data-txt-nl="Tulpen in Amsterdam">Tulips in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/valentines-day/" data-href-en="/valentines-day/" data-href-nl="/nl/valentijnsdag/" data-txt-en="Valentine's Day pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor Valentijnsdag in Amsterdam">Valentine's Day pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/oliebollen/" data-href-en="/oliebollen/" data-href-nl="/nl/oliebollen/" data-txt-en="Oliebollen stands in Amsterdam" data-txt-nl="Oliebollenkramen in Amsterdam">Oliebollen stands in Amsterdam</a></p>
     <h2 id="browse-h" data-txt-en="${TXT.en.browse}" data-txt-nl="${TXT.nl.browse}">${TXT.en.browse}</h2>
@@ -2298,7 +2306,7 @@ The guide is edited by hand and updated every week (Monday to Sunday). Each list
 - Dutch versions: [interactive guide](${SITE}/nl/), [plain list](${SITE}/nl/deze-week.html), and each category page below under /nl/
 - [Christmas pop-ups and events in Amsterdam](${SITE}/christmas/): season-long list of short-run Christmas markets, winter terraces, workshops and light-festival walks (Dutch: [Kerst pop-ups en evenementen in Amsterdam](${SITE}/nl/kerst/))
 - [New Year's Eve pop-ups and events in Amsterdam](${SITE}/new-years-eve/): New Year's Eve and New Year's Day pop-ups, one-off parties, club nights, special dinners and free fireworks shows (Dutch: [Oud en nieuw pop-ups en evenementen in Amsterdam](${SITE}/nl/oud-en-nieuw/))
-- [National Tulip Day in Amsterdam](${SITE}/national-tulip-day/): National Tulip Day on Saturday 16 January 2027, with the free Museumplein tulip-picking garden, practical tips, map and related tulip events (Dutch: [Nationale Tulpendag in Amsterdam](${SITE}/nl/nationale-tulpendag/))
+- [Tulips in Amsterdam](${SITE}/tulips-in-amsterdam/): National Tulip Day on Saturday 16 January 2027, with the free Museumplein tulip-picking garden, practical tips, map and related tulip events (Dutch: [Tulpen in Amsterdam](${SITE}/nl/tulpen-in-amsterdam/))
 - [Valentine's Day pop-ups and events in Amsterdam](${SITE}/valentines-day/): Valentine's Day pop-ups and one-off events around 14 February 2027, such as concerts, workshops and nights out (Dutch: [Valentijnsdag pop-ups en evenementen in Amsterdam](${SITE}/nl/valentijnsdag/))
 - [Oliebollen stands in Amsterdam](${SITE}/oliebollen/): seasonal oliebollen stands for winter 2026, with a map, hours, prices and source links (Dutch: [Oliebollenkramen in Amsterdam](${SITE}/nl/oliebollen/))
 - [Sinterklaas in Amsterdam](${SITE}/sinterklaas/): Sinterklaas events return in mid-November 2027; until then the page points to Christmas pop-ups (Dutch: [Sinterklaas in Amsterdam](${SITE}/nl/sinterklaas/))
@@ -2339,8 +2347,8 @@ ${[
   urlEntry("/nl/kerst/", lastmod, "weekly", "0.8", XMAS_ALT),
   urlEntry("/new-years-eve/", lastmod, "weekly", "0.8", NYE_ALT),
   urlEntry("/nl/oud-en-nieuw/", lastmod, "weekly", "0.8", NYE_ALT),
-  urlEntry("/national-tulip-day/", lastmod, "weekly", "0.8", TULIP_ALT),
-  urlEntry("/nl/nationale-tulpendag/", lastmod, "weekly", "0.8", TULIP_ALT),
+  urlEntry("/tulips-in-amsterdam/", lastmod, "weekly", "0.8", TULIP_ALT),
+  urlEntry("/nl/tulpen-in-amsterdam/", lastmod, "weekly", "0.8", TULIP_ALT),
   urlEntry("/valentines-day/", lastmod, "weekly", "0.8", VAL_ALT),
   urlEntry("/nl/valentijnsdag/", lastmod, "weekly", "0.8", VAL_ALT),
   urlEntry("/oliebollen/", lastmod, "weekly", "0.8", OLIEBOLLEN_ALT),
