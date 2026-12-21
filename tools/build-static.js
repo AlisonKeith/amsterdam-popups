@@ -890,6 +890,9 @@ const TULIP_PIN_STYLE = `<style>
 .tulip-details dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14px;line-height:1.5}
 .tulip-details dt{font-weight:600;color:var(--ink)}
 .tulip-details dd{margin:0;color:var(--prose-text,var(--ink))}
+.tulip-more{margin:0 0 20px;font-size:14px;line-height:1.5;color:var(--ink)}
+.tulip-more a{color:var(--red-text)}
+.tulip-more a:focus-visible{outline:2px solid var(--red-text);outline-offset:2px}
 @media (max-width:540px){.tulip-details dl{grid-template-columns:1fr;gap:2px 0}.tulip-details dd{margin-bottom:8px}}
 </style>`;
 
@@ -1241,6 +1244,7 @@ const tulipEn = listPage({
   h1:"National Tulip Day in Amsterdam",
   lead:`  <p>National Tulip Day returns to Amsterdam on Saturday 16 January 2027, bringing the free tulip-picking garden on Museumplein alongside tulip pop-ups, workshops and special events across the city. Always check the organiser's page before you go — we add new events as they are announced.</p>
 ${tulipDetailsEn}
+  <p class="tulip-more">Want the history of the tulip too? Visit the <a href="https://amsterdamtulipmuseum.com/" target="_blank" rel="noopener noreferrer">Amsterdam Tulip Museum</a> on Prinsengracht. Looking for more to do before or after? See <a href="/this-week.html">what else is on in Amsterdam this week</a>.</p>
   <p>${tulipList.length} ${tulipList.length === 1 ? "event" : "events"}, listed by date.</p>`,
   events:tulipList, ld:jsonLd(tulipList, "en"),
   footerText:"A guide to National Tulip Day in Amsterdam on Saturday 16 January 2027.",
@@ -1257,6 +1261,7 @@ const tulipNl = listPage({
   h1:"Nationale Tulpendag in Amsterdam",
   lead:`  <p>Op zaterdag 16 januari 2027 is het weer Nationale Tulpendag in Amsterdam, met de gratis tulpenpluktuin op het Museumplein én tulpenpop-ups, workshops en speciale activiteiten door de hele stad. Controleer altijd de pagina van de organisator voor je vertrekt — we voegen nieuwe activiteiten toe zodra ze bekend zijn.</p>
 ${tulipDetailsNl}
+  <p class="tulip-more">Ook benieuwd naar de geschiedenis van de tulp? Bezoek het <a href="https://amsterdamtulipmuseum.com/" target="_blank" rel="noopener noreferrer">Amsterdam Tulip Museum</a> aan de Prinsengracht. Nog iets te doen voor of na de pluktuin? Bekijk <a href="/nl/deze-week.html">wat er deze week nog meer te doen is in Amsterdam</a>.</p>
   <p>${TXT.nl.count(tulipList.length)}, op datum.</p>`,
   events:tulipList, ld:jsonLd(tulipList, "nl"),
   footerText:"Een gids voor Nationale Tulpendag in Amsterdam op zaterdag 16 januari 2027.",
