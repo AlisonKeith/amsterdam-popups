@@ -3,6 +3,7 @@
 //   this-week.html         plain HTML list of this week's events (with Event JSON-LD), for crawlers, AI search and readers without JavaScript
 //   christmas/index.html   season-long Christmas page (EN);  nl/kerst/index.html  Dutch pair
 //   new-years-eve/index.html  season-long New Year's Eve page (EN);  nl/oud-en-nieuw/index.html  Dutch pair
+//   national-tulip-day/index.html  season-long National Tulip Day page (EN);  nl/nationale-tulpendag/index.html  Dutch pair
 //   valentines-day/index.html  season-long Valentine's Day page (EN);  nl/valentijnsdag/index.html  Dutch pair
 //   oliebollen/index.html  season-long oliebollen stands page (EN);  nl/oliebollen/index.html  Dutch pair
 //   unmissable/index.html  weekly '5 unmissable pop-ups' shortlist (EN);  nl/onmisbaar/index.html  Dutch pair
@@ -274,6 +275,9 @@ function eventName(e, L){
   if(n && typeof n === "object") return n[L] || n.en || "";
   return n || "";
 }
+function eventUrl(e, L){
+  return (L === "nl" && e.urlNl) ? e.urlNl : e.url;
+}
 
 // Same fields as injectEventSchema() in index.html; organiser and image only when the data names them.
 // startDate includes a local time (Europe/Amsterdam) when the listing's time field has a clock.
@@ -283,7 +287,7 @@ function schemaEvent(e, L){
     "name":eventName(e, L),
     "keywords":e.cats.map(id => catBy[id].label[L]).join(", "),
     "description":e.blurb[L],
-    "url":e.url,
+    "url":eventUrl(e, L),
     "eventStatus":"https://schema.org/EventScheduled",
     "eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode",
     "location":schemaPlace(e)
@@ -350,7 +354,7 @@ ${e.org ? `          <dt>${T.org}</dt><dd>${e.org.url ? `<a href="${esc(e.org.ur
 ${e.schedule && e.schedule.length ? `        <ul class="schedule" aria-label="${L === "nl" ? "Programma" : "Programme"}">
 ${e.schedule.map(s => `          <li>${esc(s[L])}</li>`).join("\n")}
         </ul>
-` : ""}        <p><a href="${esc(e.url)}">${esc(T.details(eventName(e, L)))}<span class="sr-only">${T.detailsSr}</span></a></p>
+` : ""}        <p><a href="${esc(eventUrl(e, L))}">${esc(T.details(eventName(e, L)))}<span class="sr-only">${T.detailsSr}</span></a></p>
       </article>
     </li>`; };
 
@@ -548,12 +552,14 @@ const HOLIDAY_LINKS = {
   en:[
     ["christmas", "/christmas/", "Christmas"],
     ["nye", "/new-years-eve/", "New Year's Eve"],
+    ["tulip", "/national-tulip-day/", "National Tulip Day"],
     ["valentines", "/valentines-day/", "Valentine's Day"],
     ["oliebollen", "/oliebollen/", "Oliebollen"]
   ],
   nl:[
     ["christmas", "/nl/kerst/", "Kerst"],
     ["nye", "/nl/oud-en-nieuw/", "Oud en nieuw"],
+    ["tulip", "/nl/nationale-tulpendag/", "Nationale Tulpendag"],
     ["valentines", "/nl/valentijnsdag/", "Valentijnsdag"],
     ["oliebollen", "/nl/oliebollen/", "Oliebollen"]
   ]
@@ -561,6 +567,7 @@ const HOLIDAY_LINKS = {
 const HOLIDAY_CURRENT = {
   "/christmas/":"christmas", "/nl/kerst/":"christmas",
   "/new-years-eve/":"nye", "/nl/oud-en-nieuw/":"nye",
+  "/national-tulip-day/":"tulip", "/nl/nationale-tulpendag/":"tulip",
   "/valentines-day/":"valentines", "/nl/valentijnsdag/":"valentines",
   "/oliebollen/":"oliebollen", "/nl/oliebollen/":"oliebollen"
 };
@@ -673,7 +680,7 @@ function mapSection(L, events, opts = {}){
   const label = L === "nl" ? "Kaart met de locaties van de events op deze pagina" : "Map of the event locations on this page";
   const data = JSON.stringify(mappable.map(e => {
     const row = {
-      id:e.id, name:eventName(e, L), lat:e.lat, lng:e.lng, url:e.url,
+      id:e.id, name:eventName(e, L), lat:e.lat, lng:e.lng, url:eventUrl(e, L),
       when:e.when[L], time:(e.time && e.time[L]) || "", addr:e.addr[L]
     };
     if(Array.isArray(e.nyeTags) && e.nyeTags.length) row.nyeTags = e.nyeTags;
@@ -685,7 +692,7 @@ function mapSection(L, events, opts = {}){
     <script type="application/json" id="map-events">${data}</script>
   </section>
   <script>
-${opts.heartPins ? seasonMapJs({heartPins:true}) : SEASON_MAP_JS}
+${(opts.heartPins || opts.tulipPins) ? seasonMapJs(opts) : SEASON_MAP_JS}
   </script>
 `;
 }
@@ -847,9 +854,11 @@ function initSeasonMap(){
 `;
 
 function seasonMapJs(opts = {}){
-  if(!opts.heartPins) return SEASON_MAP_JS;
+  if(!opts.heartPins && !opts.tulipPins) return SEASON_MAP_JS;
   const from = `L.divIcon({className:"", iconSize:[16,16], iconAnchor:[8,8], html:'<div class="pin" aria-hidden="true">' + badge + "</div>"})`;
-  const to = `L.divIcon({className:"", iconSize:[20,18], iconAnchor:[10,17], html:'<div class="pin pin-heart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="18" focusable="false"><path fill="#d6203a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" transform="translate(12 12.2) scale(0.82) translate(-12 -12)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' + badge + "</div>"})`;
+  const to = opts.tulipPins
+    ? `L.divIcon({className:"", iconSize:[24,27], iconAnchor:[12,26], html:'<div class="pin pin-tulip" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 72" width="24" height="27" focusable="false"><g fill="#fff" stroke="#fff" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"><path d="M32 7C39 14 43 23 42 35C41 44 37 49 32 50C27 49 23 44 22 35C21 23 25 14 32 7Z"/><path d="M15 15C22 17 28 24 30 35C31 44 29 49 24 50C17 49 12 41 11 30C10.5 23 12 18 15 15Z"/><path d="M49 15C42 17 36 24 34 35C33 44 35 49 40 50C47 49 52 41 53 30C53.5 23 52 18 49 15Z"/><path d="M32 49L32 65"/><path d="M32 62C25 60 19 55 16 49C22 50 28 53 32 58Z"/><path d="M32 62C39 60 45 55 48 49C42 50 36 53 32 58Z"/></g><path d="M32 48L32 65" fill="none" stroke="#2E6F4B" stroke-width="3.6" stroke-linecap="round"/><path d="M31.5 62.5C24.5 60.5 18.8 55.2 15.8 48.8C22.2 49.8 28 53.2 31.8 58.2Z" fill="#4C9C70"/><path d="M32.5 62.5C39.5 60.5 45.2 55.2 48.2 48.8C41.8 49.8 36 53.2 32.2 58.2Z" fill="#4C9C70"/><path d="M32 7C39 14 43 23 42 35C41 44 37 49 32 50C27 49 23 44 22 35C21 23 25 14 32 7Z" fill="#B80F16"/><path d="M15 15C22.5 17.5 29.5 25 32 37C32.8 44 31 49.5 25.5 50.2C17.5 49.8 11.8 41.5 11.2 30.2C10.8 23.2 12.2 18 15 15Z" fill="#DA1219"/><path d="M49 15C41.5 17.5 34.5 25 32 37C31.2 44 33 49.5 38.5 50.2C46.5 49.8 52.2 41.5 52.8 30.2C53.2 23.2 51.8 18 49 15Z" fill="#DA1219"/><path d="M16.4 20.5C14.4 25.5 14.6 33.5 17.5 40.5C18.4 42.6 20.2 44.2 21.8 45C19.6 40.2 18.6 33.2 19.4 26.2C19.8 23.2 18.2 21.2 16.4 20.5Z" fill="#fff" opacity="0.16"/></svg>' + badge + "</div>"})`
+    : `L.divIcon({className:"", iconSize:[20,18], iconAnchor:[10,17], html:'<div class="pin pin-heart" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="18" focusable="false"><path fill="#d6203a" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" transform="translate(12 12.2) scale(0.82) translate(-12 -12)" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>' + badge + "</div>"})`;
   if(!SEASON_MAP_JS.includes(from)) throw new Error("season map pin markup changed; update seasonMapJs");
   return SEASON_MAP_JS.replace(from, to);
 }
@@ -869,6 +878,19 @@ const VAL_PIN_STYLE = `<style>
 .pin.pin-heart{width:20px;height:18px;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));overflow:visible}
 .pin.pin-heart svg{display:block;width:20px;height:18px;overflow:visible}
 .pin.pin-heart .pin-badge{top:-6px;right:-8px}
+</style>`;
+
+// National Tulip Day map pins & practical details card.
+const TULIP_PIN_STYLE = `<style>
+.pin.pin-tulip{width:24px;height:27px;border:0;border-radius:0;background:transparent;box-shadow:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));overflow:visible}
+.pin.pin-tulip svg{display:block;width:24px;height:27px;overflow:visible}
+.pin.pin-tulip .pin-badge{top:-6px;right:-8px}
+.tulip-details{margin:16px 0 20px;padding:16px 18px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.tulip-details h2{margin:0 0 10px;font-size:1.05rem}
+.tulip-details dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;font-size:14px;line-height:1.5}
+.tulip-details dt{font-weight:600;color:var(--ink)}
+.tulip-details dd{margin:0;color:var(--prose-text,var(--ink))}
+@media (max-width:540px){.tulip-details dl{grid-template-columns:1fr;gap:2px 0}.tulip-details dd{margin-bottom:8px}}
 </style>`;
 
 const NYE_FILTER_TAGS = [
@@ -974,7 +996,7 @@ const NYE_FILTER_JS = `(function(){
 })();
 `;
 
-function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, carry, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText, heartPins}){
+function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, carry, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText, heartPins, tulipPins}){
 
   const T = TXT[L], url = alt[L];
   return `<!DOCTYPE html>
@@ -989,7 +1011,7 @@ ${GENERATED}
 ${keywords ? `<meta name="keywords" content="${esc(keywords)}" />\n` : ""}${robots ? `<meta name="robots" content="${robots}" />\n` : ""}<link rel="canonical" href="${SITE}${url}" />
 ${hreflang(alt)}
 ${socialMeta({L, title, desc, url, imageAlt})}
-${GA_HEAD}${STYLE}${nyeFilters ? NYE_CHIP_STYLE : ""}${heartPins ? VAL_PIN_STYLE : ""}
+${GA_HEAD}${STYLE}${nyeFilters ? NYE_CHIP_STYLE : ""}${heartPins ? VAL_PIN_STYLE : ""}${tulipPins ? TULIP_PIN_STYLE : ""}
 ${ld}${faq ? faqLd(faq) : ""}</head>
 <body>
 ${siteChrome(L, {alt, skipHref: skipHref || "#list", skipText: skipText || T.skip})}
@@ -998,7 +1020,7 @@ ${siteChrome(L, {alt, skipHref: skipHref || "#list", skipText: skipText || T.ski
   <h1>${esc(h1)}</h1>
 ${headerExtra ? `  <p>${headerExtra.replace(/^\s*·\s*/, "")}</p>
 ` : ""}${lead}
-${hideList ? "" : (nyeFilters ? nyeFilterBar(L, events, Array.isArray(nyeFilters) ? nyeFilters : undefined) : "")}${hideList ? "" : (showMap ? mapSection(L, events, heartPins ? {heartPins:true} : {}) : "")}${hideList ? "" : events.length ? `  <p id="from-today" hidden role="status">${esc(T.fromToday)}</p>
+${hideList ? "" : (nyeFilters ? nyeFilterBar(L, events, Array.isArray(nyeFilters) ? nyeFilters : undefined) : "")}${hideList ? "" : (showMap ? mapSection(L, events, heartPins ? {heartPins:true} : (tulipPins ? {tulipPins:true} : {})) : "")}${hideList ? "" : events.length ? `  <p id="from-today" hidden role="status">${esc(T.fromToday)}</p>
   <ol id="list">
 ${(carry || []).map(e => item(e, L, "h2").replace("<li ", `<li data-until="${carryDay}T${CARRY_UNTIL}" `)).concat(events.map(e => item(e, L, "h2"))).join("\n")}
   </ol>
@@ -1181,6 +1203,69 @@ const nyeNl = listPage({
   nyeFilters:true
 });
 writes.push([path.join("new-years-eve", "index.html"), nyeEn], [path.join("nl", "oud-en-nieuw", "index.html"), nyeNl]);
+
+// ---- season-long National Tulip Day pages ----
+// Events marked season:"tulip" whose last date has not yet passed. Sorted by first date.
+// They sit in a future week id (and stay off This week until that week is published).
+const tulipList = ALL_EVENTS
+  .filter(e => e.season === "tulip" && lastDayOf(e) && lastDayOf(e) >= todayISO)
+  .map((e, i) => ({e, i, first: firstDayOf(e)}))
+  .sort((a, b) => a.first.localeCompare(b.first) || a.i - b.i)
+  .map(x => x.e);
+const TULIP_ALT = {en:"/national-tulip-day/", nl:"/nl/nationale-tulpendag/"};
+const tulipDetailsEn = `  <section class="tulip-details" aria-labelledby="tulip-details-h">
+    <h2 id="tulip-details-h">Practical details</h2>
+    <dl>
+      <dt>Date</dt><dd>Saturday 16 January 2027</dd>
+      <dt>Time</dt><dd>Picking garden opens at 13:00 and closes once the tulips run out (scheduled until 17:00)</dd>
+      <dt>Location</dt><dd>Museumplein, Amsterdam Zuid (between the Rijksmuseum, Van Gogh Museum and Concertgebouw)</dd>
+      <dt>Price</dt><dd>Free — up to 10 tulips per person</dd>
+      <dt>Good to know</dt><dd>Join the queue early (average wait is about 60 minutes, with a live brass band while you wait). A free biodegradable tulip bag is handed out at the entrance; leave your own shopping bag out of the garden and watch for sharp pins in the crates. Wheelchair users can enter via the VIP entrance with help from volunteers in orange jackets.</dd>
+    </dl>
+  </section>`;
+const tulipDetailsNl = `  <section class="tulip-details" aria-labelledby="tulip-details-h">
+    <h2 id="tulip-details-h">Praktische informatie</h2>
+    <dl>
+      <dt>Datum</dt><dd>Zaterdag 16 januari 2027</dd>
+      <dt>Tijd</dt><dd>De pluktuin opent om 13:00 en sluit zodra de tulpen op zijn (gepland tot 17:00)</dd>
+      <dt>Locatie</dt><dd>Museumplein, Amsterdam Zuid (tussen het Rijksmuseum, Van Gogh Museum en Concertgebouw)</dd>
+      <dt>Prijs</dt><dd>Gratis — maximaal 10 tulpen per persoon</dd>
+      <dt>Handig om te weten</dt><dd>Sluit op tijd aan in de rij (de gemiddelde wachttijd is ongeveer 60 minuten, met muziek van een dweilorkest). Bij de ingang krijg je een gratis biologisch afbreekbare tulpentas; neem geen eigen boodschappentas mee de tuin in en let op scherpe pinnen in de kratten. Rolstoelgebruikers kunnen naar binnen via de VIP-ingang met hulp van vrijwilligers in oranje jassen.</dd>
+    </dl>
+  </section>`;
+const tulipEn = listPage({
+  L:"en", alt:TULIP_ALT,
+  title:"National Tulip Day in Amsterdam 2027 · Amsterdam Pop-ups",
+  desc:"National Tulip Day in Amsterdam on Saturday 16 January 2027: free 200,000-tulip picking garden on Museumplein from 13:00, with practical tips, map and organiser link.",
+  headerExtra:` · <a href="/this-week.html">${TXT.en.allWeek}</a>`,
+  h1:"National Tulip Day in Amsterdam",
+  lead:`  <p>National Tulip Day returns to Amsterdam on Saturday 16 January 2027, bringing the free tulip-picking garden on Museumplein alongside tulip pop-ups, workshops and special events across the city. Always check the organiser's page before you go — we add new events as they are announced.</p>
+${tulipDetailsEn}
+  <p>${tulipList.length} ${tulipList.length === 1 ? "event" : "events"}, listed by date.</p>`,
+  events:tulipList, ld:jsonLd(tulipList, "en"),
+  footerText:"A guide to National Tulip Day in Amsterdam on Saturday 16 January 2027.",
+  keywords:"National Tulip Day Amsterdam, National Tulip Day 2027, Museumplein tulip picking garden, free tulips Amsterdam, Amsterdam January events",
+  imageAlt:"Amsterdam Pop-ups — National Tulip Day 2027 in Amsterdam",
+  showMap:true,
+  tulipPins:true
+});
+const tulipNl = listPage({
+  L:"nl", alt:TULIP_ALT,
+  title:"Nationale Tulpendag in Amsterdam 2027 · Amsterdam Pop-ups",
+  desc:"Nationale Tulpendag in Amsterdam op zaterdag 16 januari 2027: gratis tulpenpluktuin met 200.000 tulpen op het Museumplein vanaf 13:00, met praktische tips, kaart en link naar de organisator.",
+  headerExtra:` · <a href="/nl/deze-week.html">${TXT.nl.allWeek}</a>`,
+  h1:"Nationale Tulpendag in Amsterdam",
+  lead:`  <p>Op zaterdag 16 januari 2027 is het weer Nationale Tulpendag in Amsterdam, met de gratis tulpenpluktuin op het Museumplein én tulpenpop-ups, workshops en speciale activiteiten door de hele stad. Controleer altijd de pagina van de organisator voor je vertrekt — we voegen nieuwe activiteiten toe zodra ze bekend zijn.</p>
+${tulipDetailsNl}
+  <p>${TXT.nl.count(tulipList.length)}, op datum.</p>`,
+  events:tulipList, ld:jsonLd(tulipList, "nl"),
+  footerText:"Een gids voor Nationale Tulpendag in Amsterdam op zaterdag 16 januari 2027.",
+  keywords:"Nationale Tulpendag Amsterdam, Nationale Tulpendag 2027, tulpenpluktuin Museumplein, gratis tulpen Amsterdam, uitjes januari Amsterdam",
+  imageAlt:"Amsterdam Pop-ups — Nationale Tulpendag 2027 in Amsterdam",
+  showMap:true,
+  tulipPins:true
+});
+writes.push([path.join("national-tulip-day", "index.html"), tulipEn], [path.join("nl", "nationale-tulpendag", "index.html"), tulipNl]);
 
 // ---- season-long Valentine's Day pages ----
 // Events marked season:"valentines" whose last date has not yet passed. Sorted by first date.
@@ -2076,6 +2161,7 @@ const browseBlock = `<!-- build-static:browse:start -->
     <p class="plain-list-link"><a href="/this-week.html" data-href-en="/this-week.html" data-href-nl="/nl/deze-week.html" data-txt-en="This week's events as a plain list" data-txt-nl="De events van deze week als gewone lijst">This week's events as a plain list</a></p>
     <p class="plain-list-link"><a href="/christmas/" data-href-en="/christmas/" data-href-nl="/nl/kerst/" data-txt-en="Christmas pop-ups and events in Amsterdam" data-txt-nl="Kerst pop-ups en evenementen in Amsterdam">Christmas pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/new-years-eve/" data-href-en="/new-years-eve/" data-href-nl="/nl/oud-en-nieuw/" data-txt-en="New Year's Eve pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor oud en nieuw in Amsterdam">New Year's Eve pop-ups and events in Amsterdam</a></p>
+    <p class="plain-list-link"><a href="/national-tulip-day/" data-href-en="/national-tulip-day/" data-href-nl="/nl/nationale-tulpendag/" data-txt-en="National Tulip Day in Amsterdam" data-txt-nl="Nationale Tulpendag in Amsterdam">National Tulip Day in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/valentines-day/" data-href-en="/valentines-day/" data-href-nl="/nl/valentijnsdag/" data-txt-en="Valentine's Day pop-ups and events in Amsterdam" data-txt-nl="Pop-ups en evenementen voor Valentijnsdag in Amsterdam">Valentine's Day pop-ups and events in Amsterdam</a></p>
     <p class="plain-list-link"><a href="/oliebollen/" data-href-en="/oliebollen/" data-href-nl="/nl/oliebollen/" data-txt-en="Oliebollen stands in Amsterdam" data-txt-nl="Oliebollenkramen in Amsterdam">Oliebollen stands in Amsterdam</a></p>
     <h2 id="browse-h" data-txt-en="${TXT.en.browse}" data-txt-nl="${TXT.nl.browse}">${TXT.en.browse}</h2>
@@ -2207,6 +2293,7 @@ The guide is edited by hand and updated every week (Monday to Sunday). Each list
 - Dutch versions: [interactive guide](${SITE}/nl/), [plain list](${SITE}/nl/deze-week.html), and each category page below under /nl/
 - [Christmas pop-ups and events in Amsterdam](${SITE}/christmas/): season-long list of short-run Christmas markets, winter terraces, workshops and light-festival walks (Dutch: [Kerst pop-ups en evenementen in Amsterdam](${SITE}/nl/kerst/))
 - [New Year's Eve pop-ups and events in Amsterdam](${SITE}/new-years-eve/): New Year's Eve and New Year's Day pop-ups, one-off parties, club nights, special dinners and free fireworks shows (Dutch: [Oud en nieuw pop-ups en evenementen in Amsterdam](${SITE}/nl/oud-en-nieuw/))
+- [National Tulip Day in Amsterdam](${SITE}/national-tulip-day/): National Tulip Day on Saturday 16 January 2027, with the free Museumplein tulip-picking garden, practical tips, map and related tulip events (Dutch: [Nationale Tulpendag in Amsterdam](${SITE}/nl/nationale-tulpendag/))
 - [Valentine's Day pop-ups and events in Amsterdam](${SITE}/valentines-day/): Valentine's Day pop-ups and one-off events around 14 February 2027, such as concerts, workshops and nights out (Dutch: [Valentijnsdag pop-ups en evenementen in Amsterdam](${SITE}/nl/valentijnsdag/))
 - [Oliebollen stands in Amsterdam](${SITE}/oliebollen/): seasonal oliebollen stands for winter 2026, with a map, hours, prices and source links (Dutch: [Oliebollenkramen in Amsterdam](${SITE}/nl/oliebollen/))
 - [Sinterklaas in Amsterdam](${SITE}/sinterklaas/): Sinterklaas events return in mid-November 2027; until then the page points to Christmas pop-ups (Dutch: [Sinterklaas in Amsterdam](${SITE}/nl/sinterklaas/))
@@ -2247,6 +2334,8 @@ ${[
   urlEntry("/nl/kerst/", lastmod, "weekly", "0.8", XMAS_ALT),
   urlEntry("/new-years-eve/", lastmod, "weekly", "0.8", NYE_ALT),
   urlEntry("/nl/oud-en-nieuw/", lastmod, "weekly", "0.8", NYE_ALT),
+  urlEntry("/national-tulip-day/", lastmod, "weekly", "0.8", TULIP_ALT),
+  urlEntry("/nl/nationale-tulpendag/", lastmod, "weekly", "0.8", TULIP_ALT),
   urlEntry("/valentines-day/", lastmod, "weekly", "0.8", VAL_ALT),
   urlEntry("/nl/valentijnsdag/", lastmod, "weekly", "0.8", VAL_ALT),
   urlEntry("/oliebollen/", lastmod, "weekly", "0.8", OLIEBOLLEN_ALT),
