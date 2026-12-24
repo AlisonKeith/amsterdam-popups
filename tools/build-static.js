@@ -1179,7 +1179,7 @@ const nyeFaqNl = [
 ];
 const nyeEn = listPage({
   L:"en", alt:NYE_ALT,
-  title:"New Year's Eve in Amsterdam 2026: parties, dinners and events",
+  title:"New Year's Eve Amsterdam 2026: fireworks, parties & dinners",
   desc:"New Year's Eve in Amsterdam 2026: pop-ups, one-off parties, club nights, special dinners and free fireworks shows, with times, prices, a map and organiser links.",
   headerExtra:` · <a href="/this-week.html">${TXT.en.allWeek}</a>`,
   h1:"New Year's Eve pop-ups and events in Amsterdam",
@@ -1193,7 +1193,7 @@ const nyeEn = listPage({
 });
 const nyeNl = listPage({
   L:"nl", alt:NYE_ALT,
-  title:"Oud en nieuw pop-ups en evenementen in Amsterdam 2026",
+  title:"Oud en nieuw Amsterdam 2026: vuurwerk, feesten & diners",
   desc:"Oud en nieuw in Amsterdam 2026: pop-ups, eenmalige feesten, clubnachten, speciale diners en gratis vuurwerkshows, met tijden, prijzen, kaart en links naar de organisator.",
   headerExtra:` · <a href="/nl/deze-week.html">${TXT.nl.allWeek}</a>`,
   h1:"Pop-ups en evenementen voor oud en nieuw in Amsterdam",
