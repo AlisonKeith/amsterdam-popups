@@ -325,6 +325,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.amsterdampopups.com/film/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/film/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/film/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/film/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amsterdampopups.com/nl/film/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/film/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/film/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/film/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://www.amsterdampopups.com/kids-family/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/kids-family/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/gezin-kids/"/>
@@ -428,6 +446,24 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/workshops/"/>
     <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/workshops/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/workshops/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amsterdampopups.com/queer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/queer/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/queer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/queer/"/>
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.amsterdampopups.com/nl/queer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.amsterdampopups.com/queer/"/>
+    <xhtml:link rel="alternate" hreflang="nl" href="https://www.amsterdampopups.com/nl/queer/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.amsterdampopups.com/queer/"/>
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

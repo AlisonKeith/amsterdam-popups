@@ -662,12 +662,14 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
       <li><a href="/nl/pop-upwinkels/" data-href-en="/pop-up-shops/" data-href-nl="/nl/pop-upwinkels/" data-txt-en="Pop-up Shops" data-txt-nl="Pop-upwinkels">Pop-upwinkels</a></li>
       <li><a href="/nl/muziek/" data-href-en="/music/" data-href-nl="/nl/muziek/" data-txt-en="Music" data-txt-nl="Muziek">Muziek</a></li>
       <li><a href="/nl/nachtleven/" data-href-en="/nightlife/" data-href-nl="/nl/nachtleven/" data-txt-en="Nightlife" data-txt-nl="Nachtleven">Nachtleven</a></li>
+      <li><a href="/nl/film/" data-href-en="/film/" data-href-nl="/nl/film/" data-txt-en="Film" data-txt-nl="Film">Film</a></li>
       <li><a href="/nl/gezin-kids/" data-href-en="/kids-family/" data-href-nl="/nl/gezin-kids/" data-txt-en="Kids &amp; Family" data-txt-nl="Gezin &amp; Kids">Gezin &amp; Kids</a></li>
       <li><a href="/nl/sport/" data-href-en="/sport/" data-href-nl="/nl/sport/" data-txt-en="Sport" data-txt-nl="Sport">Sport</a></li>
       <li><a href="/nl/actief-buiten/" data-href-en="/active-outdoor/" data-href-nl="/nl/actief-buiten/" data-txt-en="Active &amp; Outdoor" data-txt-nl="Actief &amp; Buiten">Actief &amp; Buiten</a></li>
       <li><a href="/nl/theater-dans/" data-href-en="/theatre-dance/" data-href-nl="/nl/theater-dans/" data-txt-en="Theatre &amp; Dance" data-txt-nl="Theater &amp; Dans">Theater &amp; Dans</a></li>
       <li><a href="/nl/comedy-cabaret/" data-href-en="/comedy/" data-href-nl="/nl/comedy-cabaret/" data-txt-en="Comedy" data-txt-nl="Comedy/Cabaret">Comedy/Cabaret</a></li>
       <li><a href="/nl/workshops/" data-href-en="/workshops/" data-href-nl="/nl/workshops/" data-txt-en="Workshops" data-txt-nl="Workshops">Workshops</a></li>
+      <li><a href="/nl/queer/" data-href-en="/queer/" data-href-nl="/nl/queer/" data-txt-en="Queer" data-txt-nl="Queer">Queer</a></li>
       <li><a href="/nl/zakelijk/" data-href-en="/business/" data-href-nl="/nl/zakelijk/" data-txt-en="Business" data-txt-nl="Zakelijk">Zakelijk</a></li>
       <li><a href="/nl/netwerken/" data-href-en="/networking/" data-href-nl="/nl/netwerken/" data-txt-en="Networking" data-txt-nl="Netwerken">Netwerken</a></li>
     </ul>
@@ -740,6 +742,15 @@ const CATEGORIES = [
 ];
 
 const EVENTS = [
+  {"id":"girl-who-wrote-the-world-1229","week":"2026-12-28","cats":["dance","family"],"recur":"oneoff","name":{"en":"The Girl Who Wrote the World (English Spoken)","nl":"The Girl Who Wrote the World (Engelstalig)"},"hood":{"en":"Osdorp, Nieuw-West","nl":"Osdorp, Nieuw-West"},"lat":52.3589,"lng":4.8074,"when":{"en":"Tue 29 & Wed 30 Dec","nl":"di 29 & wo 30 dec"},"time":{"en":"See schedule","nl":"Zie schema"},"days":["2026-12-29","2026-12-30"],"addr":{"en":"De Meervaart (Blauwe Zaal), Meer en Vaart 300, Amsterdam","nl":"De Meervaart (Blauwe Zaal), Meer en Vaart 300, Amsterdam"},"price":{"en":"€15; Stadspas €3.50; €2 booking fee per booking","nl":"€15; Stadspas €3,50; €2 boekingskosten per boeking"},"blurb":{"en":"English-spoken immersive puppet performance (6+) by Cézanne Tegelberg & Company at De Meervaart: you walk a moving labyrinth wearing headphones as Imi writes her way into a magical world. About 45 minutes.","nl":"Engelstalige, immersieve poppenvoorstelling (6+) van Cézanne Tegelberg & Company in De Meervaart: je loopt met een koptelefoon door een bewegend labyrint terwijl Imi zich een magische wereld in schrijft. Ongeveer 45 minuten."},"schedule":[{"en":"Tue 29 Dec, 20:00","nl":"di 29 dec, 20:00"},{"en":"Wed 30 Dec, 12:00","nl":"wo 30 dec, 12:00"}],"url":"https://meervaart.nl/agenda/het-meisje-dat-de-wereld-schreef-engels","org":{"name":"De Meervaart","url":"https://meervaart.nl/"}},
+  {"id":"krakeling-de-kersthaas-1229","week":"2026-12-28","cats":["dance","family"],"recur":"oneoff","name":{"en":"De Kersthaas (4+)","nl":"De Kersthaas (4+)"},"hood":{"en":"Westerpark","nl":"Westerpark"},"lat":52.3861,"lng":4.8735,"when":{"en":"Tue 29 & Wed 30 Dec","nl":"di 29 & wo 30 dec"},"time":{"en":"See schedule","nl":"Zie schema"},"days":["2026-12-29","2026-12-30"],"addr":{"en":"Theater De Krakeling, Pazzanistraat 15, Amsterdam","nl":"Theater De Krakeling, Pazzanistraat 15, Amsterdam"},"price":{"en":"€1–€18.50","nl":"€1–€18,50"},"blurb":{"en":"Holiday children's theatre (4+) by Theatergroep De Grote Haay at Theater De Krakeling, about the son of Father Christmas who would rather become the Easter Bunny. Short holiday run, with a giant pop-up set.","nl":"Kindervoorstelling (4+) van Theatergroep De Grote Haay in Theater De Krakeling, over de zoon van de Kerstman die liever Paashaas wil worden. Korte vakantieserie, met een reusachtig pop-updecor."},"schedule":[{"en":"Tue 29 Dec, 14:30","nl":"di 29 dec, 14:30"},{"en":"Wed 30 Dec, 11:00","nl":"wo 30 dec, 11:00"},{"en":"Wed 30 Dec, 14:30","nl":"wo 30 dec, 14:30"}],"url":"https://krakeling.nl/programma/de-kersthaas","org":{"name":"Theater De Krakeling","url":"https://krakeling.nl/"}},
+  {"id":"club-church-bi-zonderbroek-0102","week":"2026-12-28","cats":["queer","nightlife"],"recur":"regular","name":{"en":"(BI)zonderbroek","nl":"(BI)zonderbroek"},"hood":{"en":"Grachtengordel, Centrum","nl":"Grachtengordel, Centrum"},"lat":52.3652055,"lng":4.8856002,"when":{"en":"Sat 2 Jan","nl":"za 2 jan"},"time":{"en":"22:00–05:00","nl":"22:00–05:00"},"days":["2027-01-02"],"addr":{"en":"Club Church, Kerkstraat 52, Amsterdam","nl":"Club Church, Kerkstraat 52, Amsterdam"},"price":{"en":"€17 incl. coat check","nl":"€17 incl. garderobe"},"blurb":{"en":"Monthly all-gender underwear and fetish club night at Club Church. Strict dress code: underwear, lingerie, fetishwear or sexy drag only (no street clothes). Strictly adults only (18+).","nl":"Maandelijkse ondergoed- en fetisjclubnacht voor alle genders bij Club Church. Strikte dresscode: alleen ondergoed, lingerie, fetisjkleding of sexy drag (geen gewone kleding). Strikt alleen voor volwassenen (18+)."},"url":"https://clubchurch.nl/parties/biZonderbroek","org":{"name":"Club Church","url":"https://clubchurch.nl/"}},
+  {"id":"alf-avondmarkt-amstel1-0102","week":"2026-12-28","cats":["markets","food","drink"],"recur":"regular","name":{"en":"ALF Avondmarkt (The Food Line-up)","nl":"ALF Avondmarkt (The Food Line-up)"},"hood":{"en":"Waterlooplein, Centrum","nl":"Waterlooplein, Centrum"},"lat":52.3677,"lng":4.9002,"when":{"en":"Sat 2 Jan","nl":"za 2 jan"},"time":{"en":"12:00–21:00","nl":"12:00–21:00"},"days":["2027-01-02"],"addr":{"en":"De Lichtstraat, Amstel1, Waterlooplein 4C, Amsterdam","nl":"De Lichtstraat, Amstel1, Waterlooplein 4C, Amsterdam"},"price":{"en":"Free entry","nl":"Gratis entree"},"blurb":{"en":"Indoor street-food market by The Food Line-up in De Lichtstraat at Amstel1, with dishes from around the world and drinks, an easy stop before or after an Amsterdam Light Festival walk.","nl":"Overdekte streetfoodmarkt van The Food Line-up in De Lichtstraat van Amstel1, met gerechten uit alle windstreken en een borrel, een makkelijke stop voor of na een wandeling langs het Amsterdam Light Festival."},"url":"https://amstel1.nl/agenda/avondmarkt-1-januari/","org":{"name":"Amstel1","url":"https://amstel1.nl/"}},
+  {"id":"sunday-market-westergas-0103","week":"2026-12-28","cats":["markets","art","fashion"],"recur":"regular","name":{"en":"Sunday Market Westergas","nl":"Sunday Market Westergas"},"hood":{"en":"Westergas, West","nl":"Westergas, West"},"lat":52.3868,"lng":4.8692,"when":{"en":"Sun 3 Jan","nl":"zo 3 jan"},"time":{"en":"12:00–18:00","nl":"12:00–18:00"},"days":["2027-01-03"],"addr":{"en":"Westergas, Pazzanistraat 33, Amsterdam","nl":"Westergas, Pazzanistraat 33, Amsterdam"},"price":{"en":"Free entry","nl":"Gratis entree"},"blurb":{"en":"Monthly makers' and design market at Westergas, with independent art, fashion, vintage, homewares and food stalls in the cultural park.","nl":"Maandelijkse makers- en designmarkt op Westergas, met onafhankelijke kunst, mode, vintage, woonaccessoires en eetkramen in het culturele park."},"url":"https://www.sundaymarket.nl/markt/sunday-market-westergas-2027-01-03/","org":{"name":"Sunday Market","url":"https://www.sundaymarket.nl/"}},
+  {"id":"studio-k-jazz-in-k-1230","week":"2026-12-28","cats":["music"],"recur":"regular","name":{"en":"Jazz in /K","nl":"Jazz in /K"},"hood":{"en":"Indische Buurt, Oost","nl":"Indische Buurt, Oost"},"lat":52.3651,"lng":4.9362,"when":{"en":"Wed 30 Dec","nl":"wo 30 dec"},"time":{"en":"22:00","nl":"22:00"},"days":["2026-12-30"],"addr":{"en":"Studio/K, Timorplein 62, Amsterdam","nl":"Studio/K, Timorplein 62, Amsterdam"},"price":{"en":"Free entry","nl":"Gratis entree"},"blurb":{"en":"Last-Wednesday-of-the-month live jazz night in Studio/K's restaurant, led by drummer and Royal Conservatoire faculty member Felix Schlarmann.","nl":"Live jazzavond op de laatste woensdag van de maand in het restaurant van Studio/K, geleid door drummer Felix Schlarmann, docent aan het Koninklijk Conservatorium."},"url":"https://studio-k.nu/studiok-events/jazz-in-k-6/","org":{"name":"Studio/K","url":"https://studio-k.nu/"}},
+  {"id":"muna-tiny-thrift-concert-0102","week":"2026-12-28","cats":["music"],"recur":"regular","name":{"en":"Tiny Thrift Concert: Simone Don & Irwan van Wingerden","nl":"Tiny Thrift Concert: Simone Don & Irwan van Wingerden"},"hood":{"en":"Nieuw-West","nl":"Nieuw-West"},"lat":52.3556968,"lng":4.8409959,"when":{"en":"Sat 2 Jan","nl":"za 2 jan"},"time":{"en":"15:00–16:00","nl":"15:00–16:00"},"days":["2027-01-02"],"addr":{"en":"Muna, Koningin Wilhelminaplein 1, Amsterdam","nl":"Muna, Koningin Wilhelminaplein 1, Amsterdam"},"price":{"en":"Free; sign-up required","nl":"Gratis; aanmelden verplicht"},"blurb":{"en":"Intimate afternoon concert tucked inside Muna's café and thrift shop in Nieuw-West, with Simone Don and Irwan van Wingerden. Free entry; sign up in advance.","nl":"Intiem middagconcert tussen de kringloopspullen van Muna, café en kringloop in Nieuw-West, met Simone Don en Irwan van Wingerden. Gratis; vooraf aanmelden."},"url":"https://www.muna.nl/events/tiny-thrift-concert-simone-irwan","org":{"name":"Muna","url":"https://www.muna.nl/"}},
+  {"id":"zonnehuis-cinema-big-lebowski-0102","week":"2026-12-28","cats":["film"],"recur":"regular","name":{"en":"Cinema Zonnescherm: The Big Lebowski","nl":"Cinema Zonnescherm: The Big Lebowski"},"hood":{"en":"Tuindorp Oostzaan, Noord","nl":"Tuindorp Oostzaan, Noord"},"lat":52.4135,"lng":4.8913,"when":{"en":"Sat 2 Jan","nl":"za 2 jan"},"time":{"en":"20:00","nl":"20:00"},"days":["2027-01-02"],"addr":{"en":"Het Zonnehuis, Zonneplein 30, Amsterdam","nl":"Het Zonnehuis, Zonneplein 30, Amsterdam"},"price":{"en":"Free; reservation required","nl":"Gratis; reserveren verplicht"},"blurb":{"en":"Free neighbourhood film-club screening of the Coen brothers' cult classic The Big Lebowski at Het Zonnehuis in Noord. Reserve a seat online.","nl":"Gratis buurtfilmclub met de cultklassieker The Big Lebowski van de gebroeders Coen in Het Zonnehuis in Noord. Reserveer vooraf een plek."},"url":"https://zonnehuis.amsterdam/voorstelling/cinema-zonnescherm-the-big-lebowski/178380","org":{"name":"Het Zonnehuis","url":"https://zonnehuis.amsterdam/"}},
+  {"id":"zonnehuis-sowhat-feest-0103","week":"2026-12-28","cats":["family","music"],"recur":"regular","name":{"en":"SoWhat Familieconcert – Feeeeest!!!!","nl":"SoWhat Familieconcert – Feeeeest!!!!"},"hood":{"en":"Tuindorp Oostzaan, Noord","nl":"Tuindorp Oostzaan, Noord"},"lat":52.4135,"lng":4.8913,"when":{"en":"Sun 3 Jan","nl":"zo 3 jan"},"time":{"en":"11:00","nl":"11:00"},"days":["2027-01-03"],"addr":{"en":"Het Zonnehuis, Zonneplein 30, Amsterdam","nl":"Het Zonnehuis, Zonneplein 30, Amsterdam"},"price":{"en":"Adults €9.50, children €7; Stadspas €4 / €3","nl":"Volwassenen €9,50, kinderen €7; Stadspas €4 / €3"},"blurb":{"en":"Lively Sunday-morning live music concert for families and young children at Het Zonnehuis, with a festive New Year theme.","nl":"Levendig zondagochtendconcert met livemuziek voor gezinnen en jonge kinderen in Het Zonnehuis, met een feestelijk nieuwjaarsthema."},"url":"https://zonnehuis.amsterdam/voorstelling/sowhat-familieconcert-feeeeest/176695","org":{"name":"Het Zonnehuis","url":"https://zonnehuis.amsterdam/"}},
   {"id":"wintermarkt-leidseplein-1228","week":"2026-12-28","cats":["christmas","markets","food","drink","family","active"],"recur":"oneoff","name":"Winter Market Leidseplein","hood":{"en":"Leidseplein, Centrum","nl":"Leidseplein, Centrum"},"lat":52.3633,"lng":4.8835,"when":{"en":"Daily, Mon 28 Dec – Sun 3 Jan (last day Sun 3 Jan)","nl":"dagelijks, ma 28 dec – zo 3 jan (laatste dag zo 3 jan)"},"time":{"en":"Mon–Fri 12:00–23:00; Sat & Sun 11:00–23:00","nl":"ma–vr 12:00–23:00; za & zo 11:00–23:00"},"days":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03"],"addr":{"en":"Leidseplein & Kleine-Gartmanplantsoen, Amsterdam","nl":"Leidseplein & Kleine-Gartmanplantsoen, Amsterdam"},"price":{"en":"Free entry; pay per stall","nl":"Gratis entree; betalen per kraam"},"blurb":{"en":"Wooden chalets on Leidseplein and the Kleine-Gartmanplantsoen selling Christmas decorations, gifts, cheese, oliebollen and hot snacks, with a mulled-wine tower and a big Christmas tree. Runs until 3 January.","nl":"Houten chalets op het Leidseplein en het Kleine-Gartmanplantsoen met kerstversiering, cadeaus, kaas, oliebollen en warme snacks, plus een glühweintoren en een grote kerstboom. Tot 3 januari."},"url":"https://www.ijsbaan.amsterdam/evenementen/ijsbaan-leidseplein-amsterdam/","org":{"name":"IJsbaan Amsterdam","url":"https://www.ijsbaan.amsterdam/"}},
   {"id":"amsterdam-light-festival-15-1228","week":"2026-12-28","cats":["art","family","christmas","active"],"recur":"oneoff","name":"Amsterdam Light Festival — Edition 15","hood":{"en":"Centrum","nl":"Centrum"},"lat":52.3676,"lng":4.9002,"when":{"en":"Daily, Mon 28 Dec – Sun 3 Jan (runs until 17 Jan)","nl":"dagelijks, ma 28 dec – zo 3 jan (loopt t/m 17 jan)"},"time":{"en":"Lights 16:30–23:00 (31 Dec until 21:00)","nl":"Licht 16:30–23:00 (31 dec tot 21:00)"},"days":["2026-12-28","2026-12-29","2026-12-30","2026-12-31","2027-01-01","2027-01-02","2027-01-03"],"addr":{"en":"Walking route through the city centre (info point at Amstel 1 / Waterlooplein 6, Amsterdam)","nl":"Wandelroute door het centrum (infopunt bij Amstel 1 / Waterlooplein 6, Amsterdam)"},"price":{"en":"The 4.5 km route is in public space; paid app, guided walks and cruises sold separately","nl":"De route van 4,5 km loopt door de openbare ruimte; betaalde app, rondleidingen en cruises apart"},"blurb":{"en":"The fifteenth Amsterdam Light Festival places new light artworks above, beside and in the canals, from late November to mid-January. Walk the 4.5 km route yourself, or book a guided walk or cruise. On 26 November, 12 and 19 December the route also has Light Nights, with pop-up performances and storytellers.","nl":"Het vijftiende Amsterdam Light Festival zet nieuwe lichtkunstwerken boven, langs en in de grachten, van eind november tot half januari. Je kunt de route van 4,5 km zelf lopen, of een rondleiding of cruise boeken. Op 26 november, 12 en 19 december zijn er Light Nights, met pop-upoptredens en verhalenvertellers."},"url":"https://amsterdamlightfestival.com/en/edition-15","org":{"name":"Amsterdam Light Festival","url":"https://amsterdamlightfestival.com/"}},
   {"id":"alf-oyster-walk-1228","week":"2026-12-28","cats":["food","drink","art","active"],"recur":"oneoff","name":"Amsterdam Light Festival — Oyster Walk","hood":{"en":"Centrum","nl":"Centrum"},"lat":52.3676,"lng":4.9002,"when":{"en":"Thu 31 Dec – Sat 2 Jan (Thu–Sat until 16 Jan)","nl":"do 31 dec – za 2 jan (do–za t/m 16 jan)"},"time":{"en":"Take-away walk; festival app included","nl":"Take-awaywandeling; festivalapp inbegrepen"},"days":["2026-12-31","2027-01-01","2027-01-02"],"addr":{"en":"4.5 km walking route past four restaurants, Amsterdam centre (details with the ticket)","nl":"Wandelroute van 4,5 km langs vier restaurants in Amsterdam-centrum (details bij het ticket)"},"price":{"en":"€39.50","nl":"€39,50"},"blurb":{"en":"A 4.5 km take-away walk along this winter's Light Festival artworks, collecting six oysters and two drinks from four restaurants on the way. The festival app, with an audio guide, is included. Thursdays, Fridays and Saturdays through the festival.","nl":"Een take-awaywandeling van 4,5 km langs de lichtkunst van het Light Festival, waarbij je onderweg bij vier restaurants zes oesters en twee drankjes ophaalt. De festivalapp met audiotour is inbegrepen. Donderdag, vrijdag en zaterdag gedurende het festival."},"url":"https://amsterdamlightfestival.com/en/taste","org":{"name":"Amsterdam Light Festival","url":"https://amsterdamlightfestival.com/"}},
@@ -6584,17 +6595,6 @@ const EVENTS = [
            nl:"Encore op oudejaarsavond in de Melkweg, van 22:00 tot 06:00. Regular tickets kosten €51,75, aan de deur €65, of €180 voor een groep van vier."},
     url:"https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026/",
     org:{name:"Melkweg",url:"https://www.melkweg.nl/"} },
-  { id:"sieraad-olivier-weiter-nye-2026", week:"2026-12-28", cats:["nightlife","music"], recur:"oneoff", nyeTags:["club-only"], season:"nye",
-    name:{en:"New Year's Eve at Het Sieraad with Olivier Weiter and Miss Melera",nl:"Oudejaarsavond in Het Sieraad met Olivier Weiter en Miss Melera"},
-    hood:{en:"West",nl:"West"}, lat:52.366, lng:4.8555,
-    when:{en:"Thu 31 Dec",nl:"do 31 dec"}, time:{en:"22:00–05:00",nl:"22:00–05:00"},
-    days:["2026-12-31"],
-    addr:{en:"Het Sieraad, Postjesweg 1, Amsterdam",nl:"Het Sieraad, Postjesweg 1, Amsterdam"},
-    price:{en:"€54",nl:"€54"},
-    blurb:{en:"House DJs Olivier Weiter and Miss Melera play back to back all night, at their fifth New Year's Eve party at Het Sieraad. Ages 21 and up.",
-           nl:"House-dj's Olivier Weiter en Miss Melera draaien de hele nacht back-to-back, op hun vijfde oudejaarsfeest in Het Sieraad. Vanaf 21 jaar."},
-    url:"https://hetsieraad.nl/events/olivier-weiter-b2b-miss-melera-all-night-long-191447",
-    org:{name:"Het Sieraad",url:"https://hetsieraad.nl/"} },
   { id:"vunzige-deuntjes-nye-2026", week:"2026-12-28", cats:["nightlife","music"], recur:"oneoff", nyeTags:["club-only"], season:"nye",
     name:"Vunzige Deuntjes NYE",
     hood:{en:"Westerpark, West",nl:"Westerpark, West"}, lat:52.387014, lng:4.869915,
@@ -6650,17 +6650,6 @@ const EVENTS = [
            nl:"Teletech op nieuwjaarsdag in AFAS Live. De deuren gaan om 16:00 open en de nacht eindigt rond 01:00. Tickets kosten €50,50. Een combi met de oudejaarsavond kost €95,50."},
     url:"https://www.afaslive.nl/agenda/teletech-new-years",
     org:{name:"AFAS Live",url:"https://www.afaslive.nl/"} },
-  { id:"palet-lofi-nye-2026", week:"2026-12-28", cats:["nightlife","music"], recur:"oneoff", nyeTags:["club-only"], season:"nye",
-    name:"Palet x Lofi NYE",
-    hood:{en:"Sloterdijk, Nieuw-West",nl:"Sloterdijk, Nieuw-West"}, lat:52.391255, lng:4.824222,
-    when:{en:"Thu 31 Dec",nl:"do 31 dec"}, time:{en:"21:00–06:00",nl:"21:00–06:00"},
-    days:["2026-12-31"],
-    addr:{en:"Lofi, Basisweg 63, Amsterdam",nl:"Lofi, Basisweg 63, Amsterdam"},
-    price:{en:"€31 before 22:30, €45 before 23:30, €55 before 03:00, all incl. fees",nl:"€31 vóór 22:30, €45 vóór 23:30, €55 vóór 03:00, alle incl. servicekosten"},
-    blurb:{en:"Palet and Lofi spend New Year's Eve at Lofi, from 21:00 to 06:00. Tickets are €31 before 22:30, €45 before 23:30 and €55 before 03:00, all including fees.",
-           nl:"Palet en Lofi vieren oud en nieuw bij Lofi, van 21:00 tot 06:00. Tickets kosten €31 vóór 22:30, €45 vóór 23:30 en €55 vóór 03:00, allemaal inclusief servicekosten."},
-    url:"https://lofi.amsterdam/events/",
-    org:{name:"Lofi",url:"https://lofi.amsterdam/"} },
   { id:"olieboulen-nye-mooie-boules-2026", week:"2026-12-28", cats:["nightlife","drink"], recur:"oneoff", nyeTags:["club-only","all-inclusive"], season:"nye",
     name:"Olieboulen NYE",
     hood:{en:"Houthavens, West",nl:"Houthavens, West"}, lat:52.397482, lng:4.877668,
@@ -6938,23 +6927,11 @@ const EVENTS = [
     when:{en:"Thu 31 Dec",nl:"do 31 dec"}, time:{en:"19:00–03:00",nl:"19:00–03:00"},
     days:["2026-12-31"],
     addr:{en:"Orchid House, Linnaeusstraat 2c, Amsterdam",nl:"Orchid House, Linnaeusstraat 2c, Amsterdam"},
-    price:{en:"€125 pp dinner show and party; party-only tickets sold separately",nl:"€125 p.p. dinnershow en feest; losse feesttickets apart verkrijgbaar"},
-    blurb:{en:"A glamorous NYE at Orchid House: three-course dinner, live performances and a midnight countdown, then DJs and cocktails until 03:00.",
-           nl:"Een glamoureuze oudejaarsavond bij Orchid House: driegangendiner, live optredens en een midnight countdown, daarna dj's en cocktails tot 03:00."},
+    price:{en:"Dinner sold out; party tickets still available",nl:"Diner uitverkocht; feesttickets nog beschikbaar"},
+    blurb:{en:"A glamorous NYE at Orchid House: three-course dinner, live performances and a midnight countdown, then DJs and cocktails until 03:00. The dinner is sold out; party tickets are still available.",
+           nl:"Een glamoureuze oudejaarsavond bij Orchid House: driegangendiner, live optredens en een midnight countdown, daarna dj's en cocktails tot 03:00. Het diner is uitverkocht; feesttickets zijn nog beschikbaar."},
     url:"https://orchid-house.nl/en/nye/",
     org:{name:"Orchid House",url:"https://orchid-house.nl/"} },
-
-  { id:"cima-rooftop-nye-2026", week:"2026-12-28", cats:["nightlife","drink"], recur:"oneoff", nyeTags:["club-only"], season:"nye",
-    name:{en:"CIMA Rooftop New Year's Eve Party",nl:"CIMA Rooftop oudejaarsfeest"},
-    hood:{en:"Centrum",nl:"Centrum"}, lat:52.3775827, lng:4.8947085,
-    when:{en:"Thu 31 Dec",nl:"do 31 dec"}, time:{en:"22:00–02:00",nl:"22:00–02:00"},
-    days:["2026-12-31"],
-    addr:{en:"CIMA Rooftop Bar, Hekelveld 10, 1012 SN Amsterdam",nl:"CIMA Rooftop Bar, Hekelveld 10, 1012 SN Amsterdam"},
-    price:{en:"€100.80",nl:"€100,80"},
-    blurb:{en:"See in 2027 high above Amsterdam at CIMA Rooftop Bar, with city views, Latin-flavoured DJ sets, cocktails and bites. A welcome drink and oliebollen are included.",
-           nl:"Luid 2027 in hoog boven Amsterdam bij CIMA Rooftop Bar, met uitzicht over de stad, Latin-getinte dj-sets, cocktails en hapjes. Een welkomstdrankje en oliebollen zijn inbegrepen."},
-    url:"https://www.eventbrite.nl/e/cima-new-years-eve-party-tickets-2004955850922",
-    org:{name:"Renaissance Amsterdam Hotel",url:"https://www.eventbrite.com/o/renaissance-amsterdam-hotel-113747953771"} },
 
   { id:"h7-warehouse-nye-festival-2026", week:"2026-12-28", cats:["nightlife","music"], recur:"oneoff", nyeTags:["club-only"], season:"nye",
     name:"H7 Warehouse | NYE Party & Indoor Festival",
@@ -10678,6 +10655,63 @@ function weekCountText(n, scope){
 /* Weekly curated picks. Keys are week ids (Monday). Hidden unless every listed id
    is in this week's live event list. Swap the array each week; leave a week out to hide it. */
 const TOP5_BY_WEEK = {
+  "2026-12-28": [
+    {
+      "id": "pendulum-painting-treehouse-1229",
+      "venue": {
+        "en": "Treehouse NDSM, an artists' studio at NDSM",
+        "nl": "Treehouse NDSM, een kunstenaarsstudio op NDSM"
+      },
+      "why": {
+        "en": "Children build a swinging paint pendulum and watch it draw loops and spirals, in a one-morning art and science workshop.",
+        "nl": "Kinderen bouwen een slingerende verfslinger en zien hoe die lussen en spiralen tekent, in een kunst- en wetenschapsworkshop van één ochtend."
+      }
+    },
+    {
+      "id": "ceuvel-nieuwjaarsduik-winterdip-0103",
+      "venue": {
+        "en": "De Ceuvel, the houseboat park in Buiksloterham",
+        "nl": "De Ceuvel, het woonbootpark in Buiksloterham"
+      },
+      "why": {
+        "en": "A New Year's dip in the canal at De Ceuvel, for anyone who wants a cold start to the year.",
+        "nl": "Een nieuwjaarsduik in het kanaal bij De Ceuvel, voor wie het jaar fris wil beginnen."
+      }
+    },
+    {
+      "id": "bunk-pakje-kunst-1228",
+      "venue": {
+        "en": "Bunk, the hotel in a former church in Noord",
+        "nl": "Bunk, het hotel in een voormalige kerk in Noord"
+      },
+      "why": {
+        "en": "Pocket-sized works by local artists, sold as souvenirs or gifts at the bar of Bunk.",
+        "nl": "Kunstwerkjes van zakformaat van lokale kunstenaars, als souvenir of cadeau aan de bar van Bunk."
+      }
+    },
+    {
+      "id": "alf-avondmarkt-amstel1-0102",
+      "venue": {
+        "en": "De Lichtstraat at Amstel1, Waterlooplein",
+        "nl": "De Lichtstraat van Amstel1, Waterlooplein"
+      },
+      "why": {
+        "en": "An indoor street-food market, a good stop before or after a walk past the Amsterdam Light Festival artworks.",
+        "nl": "Een overdekte streetfoodmarkt, een goede stop voor of na een wandeling langs de kunstwerken van het Amsterdam Light Festival."
+      }
+    },
+    {
+      "id": "pianola-nieuwjaarsconcert-beziazychna-0103",
+      "venue": {
+        "en": "The Pianola Museum in the Jordaan",
+        "nl": "Het Pianola Museum in de Jordaan"
+      },
+      "why": {
+        "en": "A New Year's piano recital by Yulianna Beziazychna in one of the city's smallest concert rooms.",
+        "nl": "Een nieuwjaarspianorecital door Yulianna Beziazychna in een van de kleinste concertzalen van de stad."
+      }
+    }
+  ],
   "2026-12-21": [
     {
       "id": "hortus-winteravonden-1221",
