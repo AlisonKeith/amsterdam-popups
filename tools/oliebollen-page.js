@@ -1150,8 +1150,8 @@ ${consentBlock(L)}
 function buildOliebollenPages(deps){
   const confirmedCount = OLIEBOLLEN_STANDS.filter(s => !s.unconfirmed).length;
   const unconfirmedCount = OLIEBOLLEN_STANDS.filter(s => s.unconfirmed).length;
-  if(confirmedCount !== 25 || unconfirmedCount !== 19){
-    throw new Error(`expected 25 confirmed and 19 unconfirmed 2026 oliebollen stands, found ${confirmedCount} confirmed and ${unconfirmedCount} unconfirmed`);
+  if(confirmedCount !== 31 || unconfirmedCount !== 13){
+    throw new Error(`expected 31 confirmed and 13 unconfirmed 2026 oliebollen stands, found ${confirmedCount} confirmed and ${unconfirmedCount} unconfirmed`);
   }
   for(const s of OLIEBOLLEN_STANDS){
     if(typeof s.lat !== "number" || typeof s.lng !== "number") throw new Error(`missing coordinates for ${s.id}`);

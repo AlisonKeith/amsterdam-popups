@@ -400,7 +400,6 @@ const OLIEBOLLEN_STANDS = [
   {
     id: "osdorpplein",
     district: "Nieuw-West",
-    unconfirmed: true,
     name: {en: "Oliebollenkraam Osdorpplein", nl: "Oliebollenkraam Osdorpplein"},
     location: {
       en: "Osdorpplein (the NVV lists it by the C&A)",
@@ -416,7 +415,6 @@ const OLIEBOLLEN_STANDS = [
   {
     id: "carrascoplein",
     district: "Nieuw-West",
-    unconfirmed: true,
     name: {en: "Oliebollenkraam Carrascoplein (Sloterdijk)", nl: "Oliebollenkraam Carrascoplein (Sloterdijk)"},
     location: {
       en: "Carrascoplein, by Station Sloterdijk, 1043",
@@ -445,7 +443,6 @@ const OLIEBOLLEN_STANDS = [
   {
     id: "gustav-mahlerplein",
     district: "Zuid",
-    unconfirmed: true,
     name: {en: "Oliebollenkraam Gustav Mahlerplein", nl: "Oliebollenkraam Gustav Mahlerplein"},
     location: {en: "Gustav Mahlerplein, Zuidas", nl: "Gustav Mahlerplein, Zuidas"},
     note: {
@@ -471,7 +468,6 @@ const OLIEBOLLEN_STANDS = [
   {
     id: "olympiaplein",
     district: "Zuid",
-    unconfirmed: true,
     name: {en: "Oliebollenkraam Olympiaplein", nl: "Oliebollenkraam Olympiaplein"},
     location: {en: "Olympiaplein", nl: "Olympiaplein"},
     note: {
@@ -523,7 +519,6 @@ const OLIEBOLLEN_STANDS = [
   {
     id: "buikslotermeerplein",
     district: "Noord",
-    unconfirmed: true,
     name: {en: "Oliebollenkraam Buikslotermeerplein", nl: "Oliebollenkraam Buikslotermeerplein"},
     location: {en: "Buikslotermeerplein", nl: "Buikslotermeerplein"},
     note: {
@@ -588,7 +583,6 @@ const OLIEBOLLEN_STANDS = [
   {
     id: "wisseloord",
     district: "Zuidoost",
-    unconfirmed: true,
     name: {en: "Oliebollenkraam Wisseloord", nl: "Oliebollenkraam Wisseloord"},
     location: {en: "Wisseloord, Gein / Driemond, 1106 MA", nl: "Wisseloord, Gein / Driemond, 1106 MA"},
     note: {
