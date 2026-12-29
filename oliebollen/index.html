@@ -231,6 +231,29 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
 
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+<!-- build-static:event-share-css:start -->
+<style>
+.event-share-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:6px 0 0}
+.event-share-row>.event-share:only-child{margin-left:auto}
+.event-share-row .more{margin-top:0}
+button.event-share{appearance:none;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;max-width:100%;padding:6px 13px;margin:0;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button.event-share:hover{color:var(--ink);border-color:var(--card-hover);background:var(--card)}
+button.event-share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.event-share-row > a:first-child{flex:1 1 0;min-width:0}
+button.event-share{flex:none}
+.also-week-card .event-share-row{justify-content:flex-end;margin-top:8px}
+[id^="e-"],[id^="stand-"],[id^="bakery-"],[id^="also-e-"]{scroll-margin-top:72px}
+.event-share-status{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center}
+.event-share-status.is-visible{padding:11px 18px;border-radius:12px;background:#1A1A1A;color:#fff;border:1px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.event-share-dialog{box-sizing:border-box;width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.event-share-dialog::backdrop{background:rgba(0,0,0,.4)}
+.event-share-dialog input{box-sizing:border-box;width:100%;min-height:44px;margin:10px 0;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted)}
+.event-share-dialog button{min-width:44px;min-height:44px;padding:6px 16px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted);border-radius:999px;cursor:pointer}
+.event-share-dialog :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media print{.event-share-row>.event-share,.event-share,.event-share-status{display:none!important}}
+</style>
+<noscript><style>button.event-share{display:none}</style></noscript>
+<!-- build-static:event-share-css:end -->
 </head>
 <body>
 <a class="skip-link" href="#stands">Skip to the list of stands</a>
@@ -1639,12 +1662,14 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Wednesday, Saturday and Sunday 11:00–18:00. On 31 December 2026 open from 10:00; closing time not published.</p>
         <p>Plain oliebol: €2</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollenkraam-westermarkt-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="westermarkt" data-share-title="Oliebollenkraam Westermarkt (Amsterdamse Gebakkraam)" data-share-text="Wednesday, Saturday and Sunday 11:00–18:00. On 31 December 2026 open from 10:00; closing time not published. · Westermarkt, beside the Westerkerk, 1016 DL" data-share-anchor="stand-westermarkt" aria-label="Share Oliebollenkraam Westermarkt (Amsterdamse Gebakkraam)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-haarlemmerplein">
         <h4>Oliebollenkraam Haarlemmerplein (Bakker&#39;s Gebakkraam)</h4>
         <p>Haarlemmerplein 3, 1013 HP</p>
         <p>A Bakker&#39;s Gebakkraam stall on Haarlemmerplein, open again this season.</p>
         <p><a href="https://oliebollenhaarlemmerplein.nl/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="haarlemmerplein" data-share-title="Oliebollenkraam Haarlemmerplein (Bakker&#39;s Gebakkraam)" data-share-text="Haarlemmerplein 3, 1013 HP" data-share-anchor="stand-haarlemmerplein" aria-label="Share Oliebollenkraam Haarlemmerplein (Bakker&#39;s Gebakkraam)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       </ul>
       <h4 class="oliebollen-unconfirmed-group" id="u-Centrum">Permit granted, not yet confirmed</h4>
@@ -1655,6 +1680,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Leidseplein</p>
         <p>A seasonal municipal pitch at Leidseplein this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="leidseplein" data-share-title="Oliebollenkraam Leidseplein" data-share-text="Leidseplein" data-share-anchor="stand-leidseplein" aria-label="Share Oliebollenkraam Leidseplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="leidseplein" data-stand-name="Oliebollenkraam Leidseplein" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1670,6 +1696,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Rembrandtplein</p>
         <p>A seasonal municipal pitch at Rembrandtplein this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="rembrandtplein" data-share-title="Oliebollenkraam Rembrandtplein" data-share-text="Rembrandtplein" data-share-anchor="stand-rembrandtplein" aria-label="Share Oliebollenkraam Rembrandtplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="rembrandtplein" data-stand-name="Oliebollenkraam Rembrandtplein" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1690,6 +1717,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: From 1 October 2026. Monday–Saturday 10:00–19:00; Sunday 11:00–19:00 (Sunday start time: ask at the stall).</p>
         <p>Plain oliebol: €1.50</p>
         <p><a href="https://oliebollengids.nl/amsterdam/bakkers-oliebollenkraam-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="bakkers" data-share-title="Bakker&#39;s Oliebollenkraam" data-share-text="From 1 October 2026. Monday–Saturday 10:00–19:00; Sunday 11:00–19:00 (Sunday start time: ask at the stall). · Spaarndammerstraat 792, 1013 TK" data-share-anchor="stand-bakkers" aria-label="Share Bakker&#39;s Oliebollenkraam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-hugo-de-grootplein">
         <h4>Hollandse Gebakkraam Hugo de Grootplein</h4>
@@ -1697,12 +1725,14 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Tuesday–Saturday 10:30–20:00; Sunday 12:00–18:00. 5 and 24 December 10:30–18:00; 25–26 December and 1 January closed; 31 December 07:00–18:00; also 2 January 10:30–20:00 and 3 January 12:00–18:00.</p>
         <p>Plain oliebol: €1.50</p>
         <p><a href="https://oliebollengids.nl/amsterdam/hollandse-gebakkraam-hugo-de-grootplein-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="hugo-de-grootplein" data-share-title="Hollandse Gebakkraam Hugo de Grootplein" data-share-text="Tuesday–Saturday 10:30–20:00; Sunday 12:00–18:00. 5 and 24 December 10:30–18:00; 25–26 December and 1 January closed; 31 December 07:00–18:00; also 2 January 10:30–20:00 and 3 January 12:00–18:00. · Hugo de Grootplein, 1052 KV" data-share-anchor="stand-hugo-de-grootplein" aria-label="Share Hollandse Gebakkraam Hugo de Grootplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-mercatorplein">
         <h4>Oliebollenkraam Mercatorplein</h4>
         <p>Mercatorplein, 1057 CC</p>
         <p>A winter stall on Mercatorplein, open again this season.</p>
         <p><a href="https://www.google.com/maps/place/?q=place_id:ChIJ-_ZmDJTjxUcRg1UnTif6_dw" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="mercatorplein" data-share-title="Oliebollenkraam Mercatorplein" data-share-text="Mercatorplein, 1057 CC" data-share-anchor="stand-mercatorplein" aria-label="Share Oliebollenkraam Mercatorplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-admiraal-de-ruijterweg">
         <h4>Bakkers Gebakkraam – Wiegbrug</h4>
@@ -1711,6 +1741,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Monday 10:00–19:00; Tuesday–Sunday 09:00–19:00. Holiday hours may vary.</p>
         <p>Plain oliebol: €1.50 each, 6 for €8, 10 for €14; luxury bollen and beignets €3.50, 4 for €12.50</p>
         <p><a href="https://www.bakkersgebakkraam.nl/contact" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="admiraal-de-ruijterweg" data-share-title="Bakkers Gebakkraam – Wiegbrug" data-share-text="Monday 10:00–19:00; Tuesday–Sunday 09:00–19:00. Holiday hours may vary. · Wiegbrug, Willem de Zwijgerlaan / Admiraal de Ruijterweg, De Baarsjes (West)" data-share-anchor="stand-admiraal-de-ruijterweg" aria-label="Share Bakkers Gebakkraam – Wiegbrug"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       </ul>
       <h4 class="oliebollen-unconfirmed-group" id="u-West">Permit granted, not yet confirmed</h4>
@@ -1721,6 +1752,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Gulden Winckelplantsoen / Bos en Lommerplein</p>
         <p>A winter stall at Gulden Winckelplantsoen, named this year as Boersma-Stuij.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="gulden-winckelplantsoen" data-share-title="Oliebollenkraam Bos en Lommer" data-share-text="Gulden Winckelplantsoen / Bos en Lommerplein" data-share-anchor="stand-gulden-winckelplantsoen" aria-label="Share Oliebollenkraam Bos en Lommer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="gulden-winckelplantsoen" data-stand-name="Oliebollenkraam Bos en Lommer" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1736,6 +1768,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Kinkerstraat / Bilderdijkkade</p>
         <p>A seasonal municipal pitch at Kinkerstraat / Bilderdijkkade this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="kinkerstraat" data-share-title="Oliebollenkraam Kinkerstraat" data-share-text="Kinkerstraat / Bilderdijkkade" data-share-anchor="stand-kinkerstraat" aria-label="Share Oliebollenkraam Kinkerstraat"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="kinkerstraat" data-stand-name="Oliebollenkraam Kinkerstraat" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1756,6 +1789,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Standing in late October 2026; season dates and hours not published.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://www.metronieuws.nl/lifestyle/eten-drinken/2026/10/durf-jij-het-aan-een-oliebol-met-pizzasmaak-gesmolten-kaas-salami/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="belgieplein" data-share-title="De Amsterdamse Oliebollenkraam (Belgiëplein)" data-share-text="Standing in late October 2026; season dates and hours not published. · Belgiëplein, 1066 RC, Nieuw Sloten" data-share-anchor="stand-belgieplein" aria-label="Share De Amsterdamse Oliebollenkraam (Belgiëplein)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-van-den-noord">
         <h4>Oliebollenkraam Van den Noord</h4>
@@ -1763,6 +1797,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: From 1 October 2026 (third season). Hours not published in the news report.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://www.at5.nl/artikelen/240728/oliebollenbakker-yessin-laat-zich-niet-uit-het-veld-slaan-ondanks-vernielingen-wil-klanten-blij-maken" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="van-den-noord" data-share-title="Oliebollenkraam Van den Noord" data-share-text="From 1 October 2026 (third season). Hours not published in the news report. · Lambertus Zijlplein, Geuzenveld" data-share-anchor="stand-van-den-noord" aria-label="Share Oliebollenkraam Van den Noord"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-sierplein">
         <h4>Oliebollenkraam Sierplein</h4>
@@ -1770,6 +1805,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: 1 October–31 December 2026. Monday–Friday 11:00–19:00; Saturday 11:00–18:00; Sunday closed. Holiday hours: ask at the stall.</p>
         <p>Plain oliebol: €1</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollenkraam-sierplein-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="sierplein" data-share-title="Oliebollenkraam Sierplein" data-share-text="1 October–31 December 2026. Monday–Friday 11:00–19:00; Saturday 11:00–18:00; Sunday closed. Holiday hours: ask at the stall. · Sierplein, 1065 LM" data-share-anchor="stand-sierplein" aria-label="Share Oliebollenkraam Sierplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-plein-40-45">
         <h4>Oliebollenkraam Plein ’40-’45 (W. Reede &amp; Zonen)</h4>
@@ -1777,6 +1813,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Monday–Saturday 10:00–18:00; Sunday 11:00–18:00. Holiday hours not confirmed.</p>
         <p>Plain oliebol: €1.50</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollenkraam-plein-40-45-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="plein-40-45" data-share-title="Oliebollenkraam Plein ’40-’45 (W. Reede &amp; Zonen)" data-share-text="Monday–Saturday 10:00–18:00; Sunday 11:00–18:00. Holiday hours not confirmed. · Plein ’40-’45, Slotermeer" data-share-anchor="stand-plein-40-45" aria-label="Share Oliebollenkraam Plein ’40-’45 (W. Reede &amp; Zonen)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-gekroonde-oliebol">
         <h4>De Gekroonde Oliebol</h4>
@@ -1784,18 +1821,21 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Almost year-round; closed in very hot weather. Monday–Saturday 10:00–17:30; Sunday 10:00–17:00.</p>
         <p>Plain oliebol: €1.75</p>
         <p><a href="https://www.degekroondeoliebol.nl/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="gekroonde-oliebol" data-share-title="De Gekroonde Oliebol" data-share-text="Almost year-round; closed in very hot weather. Monday–Saturday 10:00–17:30; Sunday 10:00–17:00. · Car park at Tuincentrum Osdorp, Osdorperweg 247, 1069 LL" data-share-anchor="stand-gekroonde-oliebol" aria-label="Share De Gekroonde Oliebol"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-osdorpplein">
         <h4>Oliebollenkraam Osdorpplein</h4>
         <p>Osdorpplein (the NVV lists it by the C&amp;A)</p>
         <p>A seasonal municipal pitch on Osdorpplein this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="osdorpplein" data-share-title="Oliebollenkraam Osdorpplein" data-share-text="Osdorpplein (the NVV lists it by the C&amp;A)" data-share-anchor="stand-osdorpplein" aria-label="Share Oliebollenkraam Osdorpplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-carrascoplein">
         <h4>Oliebollenkraam Carrascoplein (Sloterdijk)</h4>
         <p>Carrascoplein, by Station Sloterdijk, 1043</p>
         <p>A seasonal municipal pitch on Carrascoplein, by Sloterdijk station, this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="carrascoplein" data-share-title="Oliebollenkraam Carrascoplein (Sloterdijk)" data-share-text="Carrascoplein, by Station Sloterdijk, 1043" data-share-anchor="stand-carrascoplein" aria-label="Share Oliebollenkraam Carrascoplein (Sloterdijk)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       </ul>
       <h4 class="oliebollen-unconfirmed-group" id="u-Nieuw-West">Permit granted, not yet confirmed</h4>
@@ -1806,6 +1846,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Berchvliet, Sloterdijk Poort, 1046</p>
         <p>A seasonal municipal pitch at Berchvliet this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="berchvliet" data-share-title="Oliebollenkraam Berchvliet" data-share-text="Berchvliet, Sloterdijk Poort, 1046" data-share-anchor="stand-berchvliet" aria-label="Share Oliebollenkraam Berchvliet"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="berchvliet" data-stand-name="Oliebollenkraam Berchvliet" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1824,6 +1865,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <h4>Oliebollenkraam Museumplein</h4>
         <p>Van Baerlestraat side of Museumplein, opposite the Concertgebouw, by the Q-Park entrance</p>
         <p>A long-running winter stall on Museumplein, open again this season.</p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="museumplein" data-share-title="Oliebollenkraam Museumplein" data-share-text="Van Baerlestraat side of Museumplein, opposite the Concertgebouw, by the Q-Park entrance" data-share-anchor="stand-museumplein" aria-label="Share Oliebollenkraam Museumplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-van-woustraat">
         <h4>Oliebollenkraam Van Woustraat</h4>
@@ -1831,6 +1873,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: 10 October 2026–3 January. Tuesday–Saturday 10:00–19:00; Sunday 11:00–19:00; Monday closed; 24 December 10:00–17:00; 25–26 December closed; 1 January 12:00–18:00.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://oliebollenkaart.nl/kraam/amsterdam-oliebollenkraam-van-woustraat-1c5325" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="van-woustraat" data-share-title="Oliebollenkraam Van Woustraat" data-share-text="10 October 2026–3 January. Tuesday–Saturday 10:00–19:00; Sunday 11:00–19:00; Monday closed; 24 December 10:00–17:00; 25–26 December closed; 1 January 12:00–18:00. · Van Woustraat 246, 1073 NC" data-share-anchor="stand-van-woustraat" aria-label="Share Oliebollenkraam Van Woustraat"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-marie-heinekenplein">
         <h4>Oliebollenkraam Marie Heinekenplein (family Geisterfer)</h4>
@@ -1838,12 +1881,14 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: 1 October–31 December 2026. Monday 11:00–19:00; Tuesday–Friday 10:00–19:00; Saturday 10:00–18:00; Sunday 11:00–18:00.</p>
         <p>Plain oliebol: €1.40</p>
         <p><a href="https://oliebollengids.nl/amsterdam/de-hollandse-gebakkraam-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="marie-heinekenplein" data-share-title="Oliebollenkraam Marie Heinekenplein (family Geisterfer)" data-share-text="1 October–31 December 2026. Monday 11:00–19:00; Tuesday–Friday 10:00–19:00; Saturday 10:00–18:00; Sunday 11:00–18:00. · Marie Heinekenplein, 1072 MH" data-share-anchor="stand-marie-heinekenplein" aria-label="Share Oliebollenkraam Marie Heinekenplein (family Geisterfer)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-cornelis-schuytplein">
         <h4>De Oliebollenbakkerij, Cornelis Schuytplein</h4>
         <p>Cornelis Schuytplein, at Johannes Verhulststraat, 1071 JG</p>
         <p>A seasonal stall on Cornelis Schuytplein, listed this winter as De Oliebollenbakkerij.</p>
         <p><a href="https://www.google.com/maps/place/?q=place_id:ChIJNxCt_wYJxkcRKpcqjdbcpco" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="cornelis-schuytplein" data-share-title="De Oliebollenbakkerij, Cornelis Schuytplein" data-share-text="Cornelis Schuytplein, at Johannes Verhulststraat, 1071 JG" data-share-anchor="stand-cornelis-schuytplein" aria-label="Share De Oliebollenbakkerij, Cornelis Schuytplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-cornelis-troostplein">
         <h4>Oliebollenkraam JT van Gemert</h4>
@@ -1851,6 +1896,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Wednesday–Saturday 09:00–18:00; Sunday 10:00–18:00; 25–26 December closed; 31 December 03:00–17:00 (as published).</p>
         <p>Plain oliebol: €1.50</p>
         <p><a href="https://oliebollengids.nl/amsterdam/van-gemert-cornelis-troostplein-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="cornelis-troostplein" data-share-title="Oliebollenkraam JT van Gemert" data-share-text="Wednesday–Saturday 09:00–18:00; Sunday 10:00–18:00; 25–26 December closed; 31 December 03:00–17:00 (as published). · Cornelis Troostplein, 1072 JJ" data-share-anchor="stand-cornelis-troostplein" aria-label="Share Oliebollenkraam JT van Gemert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-stadionplein">
         <h4>Oliebollenkraam Stadionplein (Jan van Gemert)</h4>
@@ -1858,6 +1904,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Wednesday, Thursday, Saturday and Sunday 09:00–18:00 (Friday not listed); 25–26 December and 1 January closed; 31 December hours not published.</p>
         <p>Plain oliebol: €1.50</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollenkraam-j-c-van-gemert-en-zn-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="stadionplein" data-share-title="Oliebollenkraam Stadionplein (Jan van Gemert)" data-share-text="Wednesday, Thursday, Saturday and Sunday 09:00–18:00 (Friday not listed); 25–26 December and 1 January closed; 31 December hours not published. · Stadionplein, opposite the Olympisch Stadion, by the large Albert Heijn, 1076 CK" data-share-anchor="stand-stadionplein" aria-label="Share Oliebollenkraam Stadionplein (Jan van Gemert)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-hoofddorpplein">
         <h4>Gebakkraam Hoofddorpplein</h4>
@@ -1865,18 +1912,21 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: Monday–Friday 11:00–19:00; Saturday 11:00–18:00; Sunday closed.</p>
         <p>Plain oliebol: €1.50</p>
         <p><a href="https://oliebollengids.nl/amsterdam/gebakkraam-hoofddorpplein-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="hoofddorpplein" data-share-title="Gebakkraam Hoofddorpplein" data-share-text="Monday–Friday 11:00–19:00; Saturday 11:00–18:00; Sunday closed. · Hoofddorpplein, 1059 CV" data-share-anchor="stand-hoofddorpplein" aria-label="Share Gebakkraam Hoofddorpplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-gustav-mahlerplein">
         <h4>Oliebollenkraam Gustav Mahlerplein</h4>
         <p>Gustav Mahlerplein, Zuidas</p>
         <p>A seasonal municipal pitch on Gustav Mahlerplein this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="gustav-mahlerplein" data-share-title="Oliebollenkraam Gustav Mahlerplein" data-share-text="Gustav Mahlerplein, Zuidas" data-share-anchor="stand-gustav-mahlerplein" aria-label="Share Oliebollenkraam Gustav Mahlerplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-olympiaplein">
         <h4>Oliebollenkraam Olympiaplein</h4>
         <p>Olympiaplein</p>
         <p>A seasonal municipal pitch on Olympiaplein this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="olympiaplein" data-share-title="Oliebollenkraam Olympiaplein" data-share-text="Olympiaplein" data-share-anchor="stand-olympiaplein" aria-label="Share Oliebollenkraam Olympiaplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       </ul>
       <h4 class="oliebollen-unconfirmed-group" id="u-Zuid">Permit granted, not yet confirmed</h4>
@@ -1887,6 +1937,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Buitenveldertselaan</p>
         <p>A seasonal municipal pitch at Buitenveldertselaan this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="buitenveldertselaan" data-share-title="Oliebollenkraam Buitenveldertselaan" data-share-text="Buitenveldertselaan" data-share-anchor="stand-buitenveldertselaan" aria-label="Share Oliebollenkraam Buitenveldertselaan"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="buitenveldertselaan" data-stand-name="Oliebollenkraam Buitenveldertselaan" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1902,6 +1953,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Maasstraat, Rivierenbuurt</p>
         <p>A seasonal municipal pitch at Maasstraat this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="maasstraat" data-share-title="Oliebollenkraam Maasstraat" data-share-text="Maasstraat, Rivierenbuurt" data-share-anchor="stand-maasstraat" aria-label="Share Oliebollenkraam Maasstraat"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="maasstraat" data-stand-name="Oliebollenkraam Maasstraat" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1917,6 +1969,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Scheldeplein, Rivierenbuurt</p>
         <p>A seasonal municipal pitch on Scheldeplein this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="scheldeplein" data-share-title="Oliebollenkraam Scheldeplein" data-share-text="Scheldeplein, Rivierenbuurt" data-share-anchor="stand-scheldeplein" aria-label="Share Oliebollenkraam Scheldeplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="scheldeplein" data-stand-name="Oliebollenkraam Scheldeplein" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1937,6 +1990,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: From 5 October. Tuesday–Saturday 10:00–18:30; Sunday 11:00–18:00 (Monday not listed).</p>
         <p>Plain oliebol: €1.50</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollenkraam-w-boon-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="w-boon" data-share-title="Oliebollenkraam W. Boon, Zeeburg" data-share-text="From 5 October. Tuesday–Saturday 10:00–18:30; Sunday 11:00–18:00 (Monday not listed). · Oostelijke Handelskade, by Winkelcentrum Brazilië (near 1065)" data-share-anchor="stand-w-boon" aria-label="Share Oliebollenkraam W. Boon, Zeeburg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-de-beer">
         <h4>Oliebollenkraam De Beer</h4>
@@ -1944,6 +1998,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: From 1 November 2026. Hours not published.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://oliebollengids.nl/amsterdam/de-hollandse-gebakkraam-amsterdam-2" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="de-beer" data-share-title="Oliebollenkraam De Beer" data-share-text="From 1 November 2026. Hours not published. · Oetewalerbrug, Linnaeusstraat/Middenweg, by the Linnaeuskade" data-share-anchor="stand-de-beer" aria-label="Share Oliebollenkraam De Beer"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       </ul>
       <h4 class="oliebollen-unconfirmed-group" id="u-Oost">Permit granted, not yet confirmed</h4>
@@ -1954,6 +2009,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Javastraat</p>
         <p>A seasonal municipal pitch at Javastraat this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="javastraat" data-share-title="Oliebollenkraam Javastraat" data-share-text="Javastraat" data-share-anchor="stand-javastraat" aria-label="Share Oliebollenkraam Javastraat"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="javastraat" data-stand-name="Oliebollenkraam Javastraat" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -1973,12 +2029,14 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Bezaanjachtplein, in front of Winkelcentrum Banne Centrum (corner of IJdoornlaan and Banne Buikslootlaan), 1034 CR</p>
         <p>In its 34th year, and open seven days a week this winter.</p>
         <p><a href="https://www.rodi.nl/amsterdam-noord/nieuws/513087/willy-bakt-al-34-jaar-oliebollen-in-noord-wij-zijn-niet-anders-gewend" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="de-banne" data-share-title="Oliebollenkraam De Banne (Willy van Dam)" data-share-text="Bezaanjachtplein, in front of Winkelcentrum Banne Centrum (corner of IJdoornlaan and Banne Buikslootlaan), 1034 CR" data-share-anchor="stand-de-banne" aria-label="Share Oliebollenkraam De Banne (Willy van Dam)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-buikslotermeerplein">
         <h4>Oliebollenkraam Buikslotermeerplein</h4>
         <p>Buikslotermeerplein</p>
         <p>A seasonal municipal pitch at Buikslotermeerplein this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="buikslotermeerplein" data-share-title="Oliebollenkraam Buikslotermeerplein" data-share-text="Buikslotermeerplein" data-share-anchor="stand-buikslotermeerplein" aria-label="Share Oliebollenkraam Buikslotermeerplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       </ul>
       <h4 class="oliebollen-unconfirmed-group" id="u-Noord">Permit granted, not yet confirmed</h4>
@@ -1989,6 +2047,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Buiksloterweg (near the IJ)</p>
         <p>A seasonal municipal pitch at Buiksloterweg this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="buiksloterweg" data-share-title="Oliebollenkraam Buiksloterweg" data-share-text="Buiksloterweg (near the IJ)" data-share-anchor="stand-buiksloterweg" aria-label="Share Oliebollenkraam Buiksloterweg"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="buiksloterweg" data-stand-name="Oliebollenkraam Buiksloterweg" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -2004,6 +2063,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Winkelcentrum Molenwijk</p>
         <p>A seasonal municipal pitch at Winkelcentrum Molenwijk this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="molenwijk" data-share-title="Oliebollenkraam Winkelcentrum Molenwijk" data-share-text="Winkelcentrum Molenwijk" data-share-anchor="stand-molenwijk" aria-label="Share Oliebollenkraam Winkelcentrum Molenwijk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="molenwijk" data-stand-name="Oliebollenkraam Winkelcentrum Molenwijk" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -2024,6 +2084,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: 3 September 2026–31 March. 10:00–18:30; New Year&#39;s Eve until late; 25–26 December closed.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://oliebollenkaart.nl/kraam/amsterdam-old-dutch-bakery-10e26a/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="old-dutch-holendrecht" data-share-title="Old Dutch Bakery" data-share-text="3 September 2026–31 March. 10:00–18:30; New Year&#39;s Eve until late; 25–26 December closed. · Opposite station Holendrecht and Amsterdam UMC" data-share-anchor="stand-old-dutch-holendrecht" aria-label="Share Old Dutch Bakery"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-oliebollen-arena">
         <h4>Oliebollen Arena</h4>
@@ -2031,6 +2092,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: From 1 October 2026. Daily 11:00–19:00.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollen-arena-amsterdam" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="oliebollen-arena" data-share-title="Oliebollen Arena" data-share-text="From 1 October 2026. Daily 11:00–19:00. · Johan Cruijff Boulevard 600, 1101 DS" data-share-anchor="stand-oliebollen-arena" aria-label="Share Oliebollen Arena"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-bijlmerplein">
         <h4>Verwijk&#39;s Oliebollen Bijlmerplein</h4>
@@ -2038,6 +2100,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: 1 October–31 December 2026. Daily 10:00–17:30.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollenkraam-amsterdam-8" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="bijlmerplein" data-share-title="Verwijk&#39;s Oliebollen Bijlmerplein" data-share-text="1 October–31 December 2026. Daily 10:00–17:30. · Bijlmerplein, Zuidoost" data-share-anchor="stand-bijlmerplein" aria-label="Share Verwijk&#39;s Oliebollen Bijlmerplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-gebakkraam-bos">
         <h4>Gebakkraam Bos, Mega Praxis car park</h4>
@@ -2045,12 +2108,14 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Hours: From 1 October 2026. Daily 10:00–17:30.</p>
         <p>Plain oliebol: Plain oliebol price not published</p>
         <p><a href="https://oliebollengids.nl/amsterdam/oliebollenkraam-amsterdam-7" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="gebakkraam-bos" data-share-title="Gebakkraam Bos, Mega Praxis car park" data-share-text="From 1 October 2026. Daily 10:00–17:30. · Stekkenbergweg, Mega Praxis car park, Zuidoost" data-share-anchor="stand-gebakkraam-bos" aria-label="Share Gebakkraam Bos, Mega Praxis car park"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       <li id="stand-wisseloord">
         <h4>Oliebollenkraam Wisseloord</h4>
         <p>Wisseloord, Gein / Driemond, 1106 MA</p>
         <p>A seasonal municipal pitch at Wisseloord this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="wisseloord" data-share-title="Oliebollenkraam Wisseloord" data-share-text="Wisseloord, Gein / Driemond, 1106 MA" data-share-anchor="stand-wisseloord" aria-label="Share Oliebollenkraam Wisseloord"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
       </ul>
       <h4 class="oliebollen-unconfirmed-group" id="u-Zuidoost">Permit granted, not yet confirmed</h4>
@@ -2061,6 +2126,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Maasdrielhof, Holendrecht, 1106</p>
         <p>A seasonal municipal pitch at Maasdrielhof this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="maasdrielhof" data-share-title="Oliebollenkraam Maasdrielhof" data-share-text="Maasdrielhof, Holendrecht, 1106" data-share-anchor="stand-maasdrielhof" aria-label="Share Oliebollenkraam Maasdrielhof"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="maasdrielhof" data-stand-name="Oliebollenkraam Maasdrielhof" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -2076,6 +2142,7 @@ document.addEventListener("DOMContentLoaded", function(){
         <p>Reigersbos</p>
         <p>A seasonal municipal pitch at Reigersbos this winter.</p>
         <p><a href="https://maps.amsterdam.nl/staanplaatsen/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="reigersbos" data-share-title="Oliebollenkraam Reigersbos" data-share-text="Reigersbos" data-share-anchor="stand-reigersbos" aria-label="Share Oliebollenkraam Reigersbos"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
         <div class="oliebol-vote" data-stand-id="reigersbos" data-stand-name="Oliebollenkraam Reigersbos" data-lang="en" data-error="Something went wrong — please try again." data-thanks="Thanks — we&#39;ll take a look.">
         <p class="oliebol-vote-q">Seen it open?</p>
         <div class="oliebol-vote-actions" role="group" aria-label="Seen it open?">
@@ -2089,17 +2156,17 @@ document.addEventListener("DOMContentLoaded", function(){
     </section>
   <h2 id="bakeries">Bakeries</h2>
   <ul class="oliebollen-bakeries">
-      <li>
+      <li id="bakery-bakkerszonen-beukenplein">
         <h3>De Bakkerszonen, Beukenplein</h3>
         <p>Beukenplein 8, 1091 KG</p>
         <p>A dedicated oliebollen bakery that fries all year.</p>
-        <p><a href="https://mosveld.debakkerszonen.nl/over-ons/winkels" rel="noopener">Source</a></p>
+        <div class="event-share-row"><a href="https://mosveld.debakkerszonen.nl/over-ons/winkels" rel="noopener">Source</a><button type="button" class="event-share" data-share-id="bakery-bakkerszonen-beukenplein" data-share-title="De Bakkerszonen, Beukenplein" data-share-text="Beukenplein 8, 1091 KG" data-share-anchor="bakery-bakkerszonen-beukenplein" aria-label="Share De Bakkerszonen, Beukenplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
-      <li>
+      <li id="bakery-hartogs-volkoren">
         <h3>Hartog&#39;s Volkoren</h3>
         <p>Wibautstraat 77, 1091 GK</p>
         <p>Listed in 2026 guides as a bakery that sells oliebollen, especially around New Year&#39;s Eve. Regular shop hours on its own site: Monday–Friday 07:00–18:00, Saturday 07:00–17:00, Sunday closed.</p>
-        <p><a href="https://www.volkorenbrood.nl/" rel="noopener">Source</a></p>
+        <div class="event-share-row"><a href="https://www.volkorenbrood.nl/" rel="noopener">Source</a><button type="button" class="event-share" data-share-id="bakery-hartogs-volkoren" data-share-title="Hartog&#39;s Volkoren" data-share-text="Wibautstraat 77, 1091 GK" data-share-anchor="bakery-hartogs-volkoren" aria-label="Share Hartog&#39;s Volkoren"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </li>
   </ul>
   <section id="oliebollen-tip" aria-labelledby="form-h">
@@ -2123,31 +2190,35 @@ document.addEventListener("DOMContentLoaded", function(){
     <h2 id="also-week-h">Also this week</h2>
     <ul class="also-week-list">
     <li>
-      <article class="also-week-card">
+      <article class="also-week-card" id="also-e-le-foodwalk-winter-1228">
         <p class="also-week-cat">Food</p>
         <h3><a href="/this-week.html#e-le-foodwalk-winter-1228">Le Foodwalk Winter</a></h3>
         <p class="also-week-meta">Sat 2 Jan (Fridays &amp; Saturdays until 23 Jan; no walk on Fri 1 Jan) ·&nbsp;Centrum</p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="le-foodwalk-winter-1228" data-share-title="Le Foodwalk Winter" data-share-text="Sat 2 Jan (Fridays &amp; Saturdays until 23 Jan; no walk on Fri 1 Jan) · Starts at Vermeers Wijnkamer, Zeedijk 11, Amsterdam" data-share-anchor="e-le-foodwalk-winter-1228" data-share-path="/this-week.html#e-le-foodwalk-winter-1228" aria-label="Share Le Foodwalk Winter"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li>
-      <article class="also-week-card">
+      <article class="also-week-card" id="also-e-sunday-market-westergas-0103">
         <p class="also-week-cat">Markets</p>
         <h3><a href="/this-week.html#e-sunday-market-westergas-0103">Sunday Market Westergas</a></h3>
         <p class="also-week-meta">Sun 3 Jan ·&nbsp;Westergas, West</p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="sunday-market-westergas-0103" data-share-title="Sunday Market Westergas" data-share-text="Sun 3 Jan · Westergas, Pazzanistraat 33, Amsterdam" data-share-anchor="e-sunday-market-westergas-0103" data-share-path="/this-week.html#e-sunday-market-westergas-0103" aria-label="Share Sunday Market Westergas"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li>
-      <article class="also-week-card">
+      <article class="also-week-card" id="also-e-amsterdam-light-festival-15-1228">
         <p class="also-week-cat">Art &amp; Design</p>
         <h3><a href="/this-week.html#e-amsterdam-light-festival-15-1228">Amsterdam Light Festival — Edition 15</a></h3>
         <p class="also-week-meta">Daily, Mon 28 Dec – Sun 3 Jan (runs until 17 Jan) ·&nbsp;Centrum</p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="amsterdam-light-festival-15-1228" data-share-title="Amsterdam Light Festival — Edition 15" data-share-text="Daily, Mon 28 Dec – Sun 3 Jan (runs until 17 Jan) · Walking route through the city centre (info point at Amstel 1 / Waterlooplein 6, Amsterdam)" data-share-anchor="e-amsterdam-light-festival-15-1228" data-share-path="/this-week.html#e-amsterdam-light-festival-15-1228" aria-label="Share Amsterdam Light Festival — Edition 15"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li>
-      <article class="also-week-card">
+      <article class="also-week-card" id="also-e-bobby-rose-holiday-popup-1228">
         <p class="also-week-cat">Fashion &amp; Vintage</p>
         <h3><a href="/this-week.html#e-bobby-rose-holiday-popup-1228">Bobby Rose Jewelry holiday pop-up</a></h3>
         <p class="also-week-meta">Daily, Mon 28 Dec – Sun 3 Jan (last day Sun 3 Jan) ·&nbsp;De 9 Straatjes, Grachtengordel, Centrum</p>
+        <div class="event-share-row"><button type="button" class="event-share" data-share-id="bobby-rose-holiday-popup-1228" data-share-title="Bobby Rose Jewelry holiday pop-up" data-share-text="Daily, Mon 28 Dec – Sun 3 Jan (last day Sun 3 Jan) · Berenstraat 24, Amsterdam" data-share-anchor="e-bobby-rose-holiday-popup-1228" data-share-path="/this-week.html#e-bobby-rose-holiday-popup-1228" aria-label="Share Bobby Rose Jewelry holiday pop-up"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     </ul>
@@ -2263,5 +2334,173 @@ function initConsent(){
 }
 initConsent();
 </script>
+<!-- build-static:event-share-js:start -->
+<script>
+(function(){
+  var SITE = "https://www.amsterdampopups.com";
+  var status = document.createElement("div");
+  status.id = "event-share-status";
+  status.className = "event-share-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
+  document.body.appendChild(status);
+  var timer, announceTimer, busy = false;
+  function dutch(){ return (document.documentElement.lang || "en").slice(0, 2) === "nl"; }
+  function announce(message){
+    clearTimeout(timer);
+    clearTimeout(announceTimer);
+    status.textContent = "";
+    status.classList.remove("is-visible");
+    announceTimer = setTimeout(function(){
+      status.textContent = message;
+      var consent = document.getElementById("consent");
+      var consentOpen = consent && consent.getClientRects().length;
+      status.style.top = consentOpen ? "68px" : "";
+      status.style.bottom = consentOpen ? "auto" : "";
+      status.classList.add("is-visible");
+      timer = setTimeout(function(){
+        status.textContent = "";
+        status.classList.remove("is-visible");
+      }, 3500);
+    }, 50);
+  }
+  function mobile(){
+    var ua = navigator.userAgent || "";
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+      !!(navigator.userAgentData && navigator.userAgentData.mobile) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function linkFor(b){
+    var path = b.getAttribute("data-share-path");
+    if(path) return SITE + path;
+    var base;
+    if(b.hasAttribute("data-share-home")) base = SITE + (dutch() ? "/nl/" : "/");
+    else {
+      var canonical = document.querySelector('link[rel="canonical"]');
+      base = canonical ? canonical.getAttribute("href") : SITE + location.pathname;
+    }
+    return base.split("#")[0] + "#" + encodeURIComponent(b.getAttribute("data-share-anchor"));
+  }
+  function track(b, method){
+    try{
+      if(typeof window.gtag !== "function") return;
+      // Same consent gate as also_this_week_click.
+      if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+      if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+      window.gtag("event", "share_click", {
+        event_id: b.getAttribute("data-share-id"),
+        share_method: method,
+        page_path: window.location.pathname
+      });
+    }catch(e){}
+  }
+  function legacyCopy(url){
+    var previous = document.activeElement;
+    var area = document.createElement("textarea");
+    area.value = url;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    area.style.pointerEvents = "none";
+    document.body.appendChild(area);
+    var ok = false;
+    try{
+      area.focus({preventScroll:true});
+      area.select();
+      area.setSelectionRange(0, url.length);
+      ok = document.execCommand("copy");
+    }catch(e){}
+    area.remove();
+    if(previous && previous.focus) previous.focus({preventScroll:true});
+    return ok;
+  }
+  function manualCopy(url, b){
+    var old = document.getElementById("event-share-dialog");
+    if(old) old.remove();
+    var nl = dutch();
+    var dialog = document.createElement("dialog");
+    dialog.id = "event-share-dialog";
+    dialog.className = "event-share-dialog";
+    dialog.setAttribute("aria-labelledby", "event-share-dialog-label");
+    var label = document.createElement("label");
+    label.id = "event-share-dialog-label";
+    label.htmlFor = "event-share-manual";
+    label.textContent = nl ? "Kopiëren lukte niet. Kopieer deze link zelf:" : "Couldn't copy automatically. Copy this link:";
+    var input = document.createElement("input");
+    input.id = "event-share-manual";
+    input.readOnly = true;
+    input.value = url;
+    var close = document.createElement("button");
+    close.type = "button";
+    close.textContent = nl ? "Sluiten" : "Close";
+    dialog.appendChild(label);
+    dialog.appendChild(input);
+    dialog.appendChild(close);
+    document.body.appendChild(dialog);
+    function done(){
+      dialog.remove();
+      if(b.isConnected) b.focus({preventScroll:true});
+    }
+    close.addEventListener("click", function(){ dialog.close(); });
+    dialog.addEventListener("close", done);
+    if(typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    input.focus();
+    input.select();
+  }
+  function copy(url, b){
+    function fallback(){
+      if(legacyCopy(url)) announce(dutch() ? "Link gekopieerd" : "Link copied");
+      else manualCopy(url, b);
+    }
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(url).then(function(){
+          announce(dutch() ? "Link gekopieerd" : "Link copied");
+        }, fallback);
+      }else fallback();
+    }catch(e){ fallback(); }
+  }
+  // Capture so sharing never also opens the homepage card's map.
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(t && t.nodeType !== 1) t = t.parentElement;
+    var b = t && t.closest ? t.closest("button.event-share") : null;
+    if(!b) return;
+    ev.stopPropagation();
+    if(busy) return;
+    var url = linkFor(b);
+    var data = {
+      title:b.getAttribute("data-share-title"),
+      text:b.getAttribute("data-share-text"),
+      url:url
+    };
+    var native = mobile() && typeof navigator.share === "function";
+    try{
+      if(native && typeof navigator.canShare === "function" && !navigator.canShare(data)) native = false;
+    }catch(e){ native = false; }
+    if(native){
+      track(b, "native");
+      busy = true;
+      var result;
+      try{ result = navigator.share(data); }
+      catch(e){ result = Promise.reject(e); }
+      Promise.resolve(result).then(function(){
+        busy = false;
+      }, function(err){
+        busy = false;
+        // Closing the phone's share menu is not a request to copy.
+        if(err && err.name === "AbortError") return;
+        copy(url, b);
+      });
+    }else{
+      track(b, "copy");
+      copy(url, b);
+    }
+  }, true);
+})();
+</script>
+<!-- build-static:event-share-js:end -->
 </body>
 </html>

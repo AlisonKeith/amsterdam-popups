@@ -30,6 +30,7 @@
 "use strict";
 const fs = require("fs");
 const path = require("path");
+const eventShare = require("./event-share");
 const { buildOliebollenPages, OLIEBOLLEN_ALT } = require("./oliebollen-page");
 
 const ROOT = path.join(__dirname, "..");
@@ -354,7 +355,7 @@ ${e.org ? `          <dt>${T.org}</dt><dd>${e.org.url ? `<a href="${esc(e.org.ur
 ${e.schedule && e.schedule.length ? `        <ul class="schedule" aria-label="${L === "nl" ? "Programma" : "Programme"}">
 ${e.schedule.map(s => `          <li>${esc(s[L])}</li>`).join("\n")}
         </ul>
-` : ""}        <p><a href="${esc(eventUrl(e, L))}">${esc(T.details(eventName(e, L)))}<span class="sr-only">${T.detailsSr}</span></a></p>
+` : ""}        <div class="event-share-row"><a href="${esc(eventUrl(e, L))}">${esc(T.details(eventName(e, L)))}<span class="sr-only">${T.detailsSr}</span></a>${eventShare.eventButton(e, eventName(e, L), L)}</div>
       </article>
     </li>`; };
 
@@ -1075,10 +1076,11 @@ function alsoThisWeekHtml(L, kind, onPage){
     const cat = catBy[e.cats[0]] ? catBy[e.cats[0]].label[L] : e.cats[0];
     const hood = e.hood && e.hood[L] ? e.hood[L] : "";
     return `    <li>
-      <article class="also-week-card">
+      <article class="also-week-card" id="also-e-${esc(e.id)}">
         <p class="also-week-cat">${esc(cat)}</p>
         <h3><a href="${T.href}#e-${esc(e.id)}">${esc(eventName(e, L))}</a></h3>
         <p class="also-week-meta">${esc(e.when[L])}${hood ? " ·&nbsp;" + esc(hood) : ""}</p>
+        <div class="event-share-row">${eventShare.eventButton(e, eventName(e, L), L, T.href + "#e-" + e.id)}</div>
       </article>
     </li>`;
   }).join("\n");
@@ -1900,7 +1902,7 @@ function top5CardHtml(row, i, L){
     ? `<a href="${esc(ev.url)}" rel="noopener">${esc(C.details(name))}<span class="sr-only">${esc(C.detailsSr)}</span></a>`
     : "";
   const media = top5MediaOf(ev.id);
-  return `    <li>
+  return `    <li id="e-${esc(ev.id)}">
       <article class="top5-card">
         ${top5FigureHtml(media, L, i === 0)}
         <div class="top5-card-head">
@@ -1913,13 +1915,14 @@ function top5CardHtml(row, i, L){
           <p><span class="top5-k">${esc(C.price)}</span> ${esc(top5PriceText(ev, L))}</p>
         </div>
         <p class="top5-why">${esc(pick.why[L])}</p>
-        <p class="top5-links">${org}<a href="${esc(home)}">${esc(C.listing)}</a></p>
+        <div class="event-share-row"><p class="top5-links">${org}<a href="${esc(home)}">${esc(C.listing)}</a></p>${eventShare.button({id:ev.id, title:name, text:[ev.when[L], pick.venue[L]].filter(Boolean).join(" · ")}, L)}</div>
         ${top5SocialHtml(media)}
       </article>
     </li>`;
 }
 
-const TOP5_PAGE_JS = `function previewDateISO(){
+const TOP5_PAGE_JS = `const SHARE_ICON = ${JSON.stringify(eventShare.icon)};
+function previewDateISO(){
   try {
     var q = new URLSearchParams(location.search).get("date");
     if(q && /^\\d{4}-\\d{2}-\\d{2}$/.test(q)) return q;
@@ -2113,7 +2116,9 @@ function renderTop5Page(DATA, L, COPY){
       if(ev.instagram) socialLinks.push('<a href="' + esc(ev.instagram.url) + '" rel="noopener" target="_blank">Instagram: @' + esc(ev.instagram.handle) + "</a>");
       if(ev.tiktok) socialLinks.push('<a href="' + esc(ev.tiktok.url) + '" rel="noopener" target="_blank">TikTok: @' + esc(ev.tiktok.handle) + "</a>");
       if(socialLinks.length) social = '<p class="top5-social">' + socialLinks.join("") + "</p>";
-      return '<li><article class="top5-card">' + fig + '<div class="top5-card-head">' +
+      var shareLabel = L === "nl" ? name + " delen" : "Share " + name;
+      var share = '<button type="button" class="event-share" data-share-id="' + esc(ev.id) + '" data-share-title="' + esc(name) + '" data-share-text="' + esc(ev.when[L] + " · " + ev.venue[L]) + '" data-share-anchor="e-' + esc(ev.id) + '" aria-label="' + esc(shareLabel) + '">' + SHARE_ICON + '<span>' + (L === "nl" ? "Delen" : "Share") + '</span></button>';
+      return '<li id="e-' + esc(ev.id) + '"><article class="top5-card">' + fig + '<div class="top5-card-head">' +
         '<span class="top5-card-num" aria-hidden="true">' + (i + 1) + "</span>" +
         "<h2>" + esc(name) + "</h2></div>" +
         '<div class="top5-facts">' +
@@ -2122,7 +2127,7 @@ function renderTop5Page(DATA, L, COPY){
           "<p><span class=\\"top5-k\\">" + esc(COPY.price) + "</span> " + esc(price) + "</p>" +
         "</div>" +
         '<p class="top5-why">' + esc(ev.why[L]) + "</p>" +
-        '<p class="top5-links">' + org + '<a href="' + esc(home) + '">' + esc(COPY.listing) + "</a></p>" +
+        '<div class="event-share-row"><p class="top5-links">' + org + '<a href="' + esc(home) + '">' + esc(COPY.listing) + "</a></p>" + share + '</div>' +
         social +
         "</article></li>";
     }).join("");
@@ -2486,7 +2491,8 @@ ${[
 `;
 
 writes.push(["llms.txt", llms], ["sitemap.xml", sitemap], ["index.html", newIndex], [path.join("nl", "index.html"), nlIndex]);
-for(const [rel, content] of writes){
+for(const [rel, original] of writes){
+  const content = rel.endsWith(".html") ? eventShare.addAssets(original, rel === "index.html" || rel === path.join("nl", "index.html")) : original;
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), {recursive:true});
   fs.writeFileSync(f, content);

@@ -515,6 +515,29 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
  ]
 }
 </script>
+<!-- build-static:event-share-css:start -->
+<style>
+.event-share-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:6px 0 0}
+.event-share-row>.event-share:only-child{margin-left:auto}
+.event-share-row .more{margin-top:0}
+button.event-share{appearance:none;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;max-width:100%;padding:6px 13px;margin:0;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button.event-share:hover{color:var(--ink);border-color:var(--card-hover);background:var(--card)}
+button.event-share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.event-share-row > a:first-child{flex:1 1 0;min-width:0}
+button.event-share{flex:none}
+.also-week-card .event-share-row{justify-content:flex-end;margin-top:8px}
+[id^="e-"],[id^="stand-"],[id^="bakery-"],[id^="also-e-"]{scroll-margin-top:72px}
+.event-share-status{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center}
+.event-share-status.is-visible{padding:11px 18px;border-radius:12px;background:#1A1A1A;color:#fff;border:1px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.event-share-dialog{box-sizing:border-box;width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.event-share-dialog::backdrop{background:rgba(0,0,0,.4)}
+.event-share-dialog input{box-sizing:border-box;width:100%;min-height:44px;margin:10px 0;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted)}
+.event-share-dialog button{min-width:44px;min-height:44px;padding:6px 16px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted);border-radius:999px;cursor:pointer}
+.event-share-dialog :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media print{.event-share-row>.event-share,.event-share,.event-share-status{display:none!important}}
+</style>
+<noscript><style>button.event-share{display:none}</style></noscript>
+<!-- build-static:event-share-css:end -->
 </head>
 <body>
 <a class="skip-link" href="#list">Naar de lijst</a>
@@ -634,7 +657,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://www.ijsbaan.amsterdam/">IJsbaan Amsterdam</a></dd>
         </dl>
         <p>Houten chalets op het Leidseplein en het Kleine-Gartmanplantsoen met kerstversiering, cadeaus, kaas, oliebollen en warme snacks, plus een glühweintoren en een grote kerstboom. Tot 3 januari.</p>
-        <p><a href="https://www.ijsbaan.amsterdam/evenementen/ijsbaan-leidseplein-amsterdam/">Details en tickets voor Winter Market Leidseplein<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://www.ijsbaan.amsterdam/evenementen/ijsbaan-leidseplein-amsterdam/">Details en tickets voor Winter Market Leidseplein<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="wintermarkt-leidseplein-1228" data-share-title="Winter Market Leidseplein" data-share-text="dagelijks, ma 28 dec – zo 3 jan (laatste dag zo 3 jan) · Leidseplein &amp; Kleine-Gartmanplantsoen, Amsterdam" data-share-anchor="e-wintermarkt-leidseplein-1228" aria-label="Winter Market Leidseplein delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-amsterdam-light-festival-15-1228" data-end="2027-01-03">
@@ -648,7 +671,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://amsterdamlightfestival.com/">Amsterdam Light Festival</a></dd>
         </dl>
         <p>Het vijftiende Amsterdam Light Festival zet nieuwe lichtkunstwerken boven, langs en in de grachten, van eind november tot half januari. Je kunt de route van 4,5 km zelf lopen, of een rondleiding of cruise boeken. Op 26 november, 12 en 19 december zijn er Light Nights, met pop-upoptredens en verhalenvertellers.</p>
-        <p><a href="https://amsterdamlightfestival.com/en/edition-15">Details en tickets voor Amsterdam Light Festival — Edition 15<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://amsterdamlightfestival.com/en/edition-15">Details en tickets voor Amsterdam Light Festival — Edition 15<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="amsterdam-light-festival-15-1228" data-share-title="Amsterdam Light Festival — Edition 15" data-share-text="dagelijks, ma 28 dec – zo 3 jan (loopt t/m 17 jan) · Wandelroute door het centrum (infopunt bij Amstel 1 / Waterlooplein 6, Amsterdam)" data-share-anchor="e-amsterdam-light-festival-15-1228" aria-label="Amsterdam Light Festival — Edition 15 delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-winterparadijs-1228" data-end="2027-01-02">
@@ -662,7 +685,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://www.hetamsterdamsewinterparadijs.nl/">Het Amsterdamse Winterparadijs</a></dd>
         </dl>
         <p>Een winterfestival met ticket in en rond de RAI: schaatsbanen, een reuzenrad, een lichtbeleving, eetkramen, een muziekpodium en een après-skidorp. Op 31 december gesloten. Je komt binnen in een tijdslot en mag blijven tot sluitingstijd.</p>
-        <p><a href="https://www.hetamsterdamsewinterparadijs.nl/">Details en tickets voor Het Amsterdamse Winterparadijs<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://www.hetamsterdamsewinterparadijs.nl/">Details en tickets voor Het Amsterdamse Winterparadijs<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="winterparadijs-1228" data-share-title="Het Amsterdamse Winterparadijs" data-share-text="ma 28 – wo 30 dec &amp; vr 1 – za 2 jan (gesloten do 31 dec; laatste dag za 2 jan) · RAI Amsterdam, Europaplein 24, Amsterdam" data-share-anchor="e-winterparadijs-1228" aria-label="Het Amsterdamse Winterparadijs delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-hortus-winteravonden-1228" data-end="2027-01-03">
@@ -676,7 +699,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://www.dehortus.nl/">Hortus Botanicus Amsterdam</a></dd>
         </dl>
         <p>De tuin en kassen van de Hortus blijven op elf winteravonden t/m 3 januari open tot 19:00 uur, met een kampvuur op het terras, glühwein en warme chocolademelk. Gesloten op 24 en 25 december.</p>
-        <p><a href="https://www.dehortus.nl/activiteiten/winteravonden-in-de-hortus/">Details en tickets voor Hortus Winteravonden<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://www.dehortus.nl/activiteiten/winteravonden-in-de-hortus/">Details en tickets voor Hortus Winteravonden<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="hortus-winteravonden-1228" data-share-title="Hortus Winteravonden" data-share-text="ma 28 – wo 30 dec &amp; za 2 – zo 3 jan (laatste dag zo 3 jan) · Hortus Botanicus, Plantage Middenlaan 2A" data-share-anchor="e-hortus-winteravonden-1228" aria-label="Hortus Winteravonden delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-donker-in-artis-1228" data-end="2027-01-03">
@@ -690,7 +713,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://www.artis.nl/">ARTIS</a></dd>
         </dl>
         <p>Avondopenstellingen van ARTIS: eerst een live planetariumshow, daarna het park in het donker met nachtdieren en nachtkijkers. Tien avonden in de vakantie.</p>
-        <p><a href="https://www.artis.nl/nl/artis-park/dagagenda/donker-in-artis">Details en tickets voor Donker in ARTIS<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://www.artis.nl/nl/artis-park/dagagenda/donker-in-artis">Details en tickets voor Donker in ARTIS<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="donker-in-artis-1228" data-share-title="Donker in ARTIS" data-share-text="ma 28 – wo 30 dec &amp; za 2 – zo 3 jan · ARTIS-Park, Plantage Kerklaan 38, Amsterdam" data-share-anchor="e-donker-in-artis-1228" aria-label="Donker in ARTIS delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-alf-oyster-walk-1228" data-end="2027-01-02">
@@ -704,7 +727,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://amsterdamlightfestival.com/">Amsterdam Light Festival</a></dd>
         </dl>
         <p>Een take-awaywandeling van 4,5 km langs de lichtkunst van het Light Festival, waarbij je onderweg bij vier restaurants zes oesters en twee drankjes ophaalt. De festivalapp met audiotour is inbegrepen. Donderdag, vrijdag en zaterdag gedurende het festival.</p>
-        <p><a href="https://amsterdamlightfestival.com/en/taste">Details en tickets voor Amsterdam Light Festival — Oyster Walk<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://amsterdamlightfestival.com/en/taste">Details en tickets voor Amsterdam Light Festival — Oyster Walk<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="alf-oyster-walk-1228" data-share-title="Amsterdam Light Festival — Oyster Walk" data-share-text="do 31 dec – za 2 jan (do–za t/m 16 jan) · Wandelroute van 4,5 km langs vier restaurants in Amsterdam-centrum (details bij het ticket)" data-share-anchor="e-alf-oyster-walk-1228" aria-label="Amsterdam Light Festival — Oyster Walk delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-alf-foodsteps-1228" data-end="2027-01-02">
@@ -718,7 +741,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://amsterdamlightfestival.com/">Amsterdam Light Festival</a></dd>
         </dl>
         <p>Dezelfde Light Festival-wandelroute als de Oesterwandeling, maar dan met hapjes in plaats van oesters: vier restaurants, vier bites en twee drankjes om mee te nemen, plus de festivalapp. Donderdag, vrijdag en zaterdag gedurende het festival.</p>
-        <p><a href="https://amsterdamlightfestival.com/en/taste">Details en tickets voor Amsterdam Light Festival — Foodsteps<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://amsterdamlightfestival.com/en/taste">Details en tickets voor Amsterdam Light Festival — Foodsteps<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="alf-foodsteps-1228" data-share-title="Amsterdam Light Festival — Foodsteps" data-share-text="do 31 dec – za 2 jan (do–za t/m 16 jan) · Wandelroute van 4,5 km langs vier restaurants in Amsterdam-centrum (details bij het ticket)" data-share-anchor="e-alf-foodsteps-1228" aria-label="Amsterdam Light Festival — Foodsteps delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-nieuwjaarsduik-sloterplas-0101" data-end="2027-01-01">
@@ -732,7 +755,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://sloterplasnieuwjaarsduik.nl/">Stichting Nieuwjaarsduik Sloterplas</a></dd>
         </dl>
         <p>De 18e editie van de Amsterdamse nieuwjaarsduik: honderden mensen springen de Sloterplas in om het jaar te beginnen. Eén ochtend.</p>
-        <p><a href="https://sloterplasnieuwjaarsduik.nl/">Details en tickets voor Nieuwjaarsduik Sloterplas<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://sloterplasnieuwjaarsduik.nl/">Details en tickets voor Nieuwjaarsduik Sloterplas<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="nieuwjaarsduik-sloterplas-0101" data-share-title="Nieuwjaarsduik Sloterplas" data-share-text="vr 1 jan · Sloterplas, Amsterdam" data-share-anchor="e-nieuwjaarsduik-sloterplas-0101" aria-label="Nieuwjaarsduik Sloterplas delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-jaap-eden-nieuwjaarsduik-0101" data-end="2027-01-01">
@@ -746,7 +769,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://www.jaapeden.nl/">Jaap Eden IJsbaan</a></dd>
         </dl>
         <p>Een nieuwjaarsschaatsochtend bij Jaap Eden: na het opwarmen schaatsen deelnemers tien minuten in badkleding over de buitenbaan, daarna warme chocolademelk. Eén ochtend.</p>
-        <p><a href="https://www.jaapeden.nl/agenda/">Details en tickets voor Jaap Eden Nieuwjaarsduik<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://www.jaapeden.nl/agenda/">Details en tickets voor Jaap Eden Nieuwjaarsduik<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="jaap-eden-nieuwjaarsduik-0101" data-share-title="Jaap Eden Nieuwjaarsduik" data-share-text="vr 1 jan · Jaap Eden IJsbaan, Radioweg 64, Amsterdam" data-share-anchor="e-jaap-eden-nieuwjaarsduik-0101" aria-label="Jaap Eden Nieuwjaarsduik delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-ceuvel-nieuwjaarsduik-winterdip-0103" data-end="2027-01-03">
@@ -760,7 +783,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organisator</dt><dd><a href="https://deceuvel.nl/">De Ceuvel</a></dd>
         </dl>
         <p>Een nieuwjaarsduik in het Johan van Hasseltkanaal bij De Ceuvel, voor wie het jaar fris wil beginnen. Eén middag.</p>
-        <p><a href="https://deceuvel.nl/nl/event/nieuwjaarsduik-winterdip-2027/">Details en tickets voor Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel<span class="sr-only"> (site van de organisator)</span></a></p>
+        <div class="event-share-row"><a href="https://deceuvel.nl/nl/event/nieuwjaarsduik-winterdip-2027/">Details en tickets voor Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="ceuvel-nieuwjaarsduik-winterdip-0103" data-share-title="Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel" data-share-text="zo 3 jan · De Ceuvel, Korte Papaverweg 4, Amsterdam" data-share-anchor="e-ceuvel-nieuwjaarsduik-winterdip-0103" aria-label="Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
   </ol>
@@ -899,5 +922,173 @@ function initConsent(){
 }
 initConsent();
 </script>
+<!-- build-static:event-share-js:start -->
+<script>
+(function(){
+  var SITE = "https://www.amsterdampopups.com";
+  var status = document.createElement("div");
+  status.id = "event-share-status";
+  status.className = "event-share-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
+  document.body.appendChild(status);
+  var timer, announceTimer, busy = false;
+  function dutch(){ return (document.documentElement.lang || "en").slice(0, 2) === "nl"; }
+  function announce(message){
+    clearTimeout(timer);
+    clearTimeout(announceTimer);
+    status.textContent = "";
+    status.classList.remove("is-visible");
+    announceTimer = setTimeout(function(){
+      status.textContent = message;
+      var consent = document.getElementById("consent");
+      var consentOpen = consent && consent.getClientRects().length;
+      status.style.top = consentOpen ? "68px" : "";
+      status.style.bottom = consentOpen ? "auto" : "";
+      status.classList.add("is-visible");
+      timer = setTimeout(function(){
+        status.textContent = "";
+        status.classList.remove("is-visible");
+      }, 3500);
+    }, 50);
+  }
+  function mobile(){
+    var ua = navigator.userAgent || "";
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+      !!(navigator.userAgentData && navigator.userAgentData.mobile) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function linkFor(b){
+    var path = b.getAttribute("data-share-path");
+    if(path) return SITE + path;
+    var base;
+    if(b.hasAttribute("data-share-home")) base = SITE + (dutch() ? "/nl/" : "/");
+    else {
+      var canonical = document.querySelector('link[rel="canonical"]');
+      base = canonical ? canonical.getAttribute("href") : SITE + location.pathname;
+    }
+    return base.split("#")[0] + "#" + encodeURIComponent(b.getAttribute("data-share-anchor"));
+  }
+  function track(b, method){
+    try{
+      if(typeof window.gtag !== "function") return;
+      // Same consent gate as also_this_week_click.
+      if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+      if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+      window.gtag("event", "share_click", {
+        event_id: b.getAttribute("data-share-id"),
+        share_method: method,
+        page_path: window.location.pathname
+      });
+    }catch(e){}
+  }
+  function legacyCopy(url){
+    var previous = document.activeElement;
+    var area = document.createElement("textarea");
+    area.value = url;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    area.style.pointerEvents = "none";
+    document.body.appendChild(area);
+    var ok = false;
+    try{
+      area.focus({preventScroll:true});
+      area.select();
+      area.setSelectionRange(0, url.length);
+      ok = document.execCommand("copy");
+    }catch(e){}
+    area.remove();
+    if(previous && previous.focus) previous.focus({preventScroll:true});
+    return ok;
+  }
+  function manualCopy(url, b){
+    var old = document.getElementById("event-share-dialog");
+    if(old) old.remove();
+    var nl = dutch();
+    var dialog = document.createElement("dialog");
+    dialog.id = "event-share-dialog";
+    dialog.className = "event-share-dialog";
+    dialog.setAttribute("aria-labelledby", "event-share-dialog-label");
+    var label = document.createElement("label");
+    label.id = "event-share-dialog-label";
+    label.htmlFor = "event-share-manual";
+    label.textContent = nl ? "Kopiëren lukte niet. Kopieer deze link zelf:" : "Couldn't copy automatically. Copy this link:";
+    var input = document.createElement("input");
+    input.id = "event-share-manual";
+    input.readOnly = true;
+    input.value = url;
+    var close = document.createElement("button");
+    close.type = "button";
+    close.textContent = nl ? "Sluiten" : "Close";
+    dialog.appendChild(label);
+    dialog.appendChild(input);
+    dialog.appendChild(close);
+    document.body.appendChild(dialog);
+    function done(){
+      dialog.remove();
+      if(b.isConnected) b.focus({preventScroll:true});
+    }
+    close.addEventListener("click", function(){ dialog.close(); });
+    dialog.addEventListener("close", done);
+    if(typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    input.focus();
+    input.select();
+  }
+  function copy(url, b){
+    function fallback(){
+      if(legacyCopy(url)) announce(dutch() ? "Link gekopieerd" : "Link copied");
+      else manualCopy(url, b);
+    }
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(url).then(function(){
+          announce(dutch() ? "Link gekopieerd" : "Link copied");
+        }, fallback);
+      }else fallback();
+    }catch(e){ fallback(); }
+  }
+  // Capture so sharing never also opens the homepage card's map.
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(t && t.nodeType !== 1) t = t.parentElement;
+    var b = t && t.closest ? t.closest("button.event-share") : null;
+    if(!b) return;
+    ev.stopPropagation();
+    if(busy) return;
+    var url = linkFor(b);
+    var data = {
+      title:b.getAttribute("data-share-title"),
+      text:b.getAttribute("data-share-text"),
+      url:url
+    };
+    var native = mobile() && typeof navigator.share === "function";
+    try{
+      if(native && typeof navigator.canShare === "function" && !navigator.canShare(data)) native = false;
+    }catch(e){ native = false; }
+    if(native){
+      track(b, "native");
+      busy = true;
+      var result;
+      try{ result = navigator.share(data); }
+      catch(e){ result = Promise.reject(e); }
+      Promise.resolve(result).then(function(){
+        busy = false;
+      }, function(err){
+        busy = false;
+        // Closing the phone's share menu is not a request to copy.
+        if(err && err.name === "AbortError") return;
+        copy(url, b);
+      });
+    }else{
+      track(b, "copy");
+      copy(url, b);
+    }
+  }, true);
+})();
+</script>
+<!-- build-static:event-share-js:end -->
 </body>
 </html>

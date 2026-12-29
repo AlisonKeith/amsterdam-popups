@@ -418,6 +418,29 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
  ]
 }
 </script>
+<!-- build-static:event-share-css:start -->
+<style>
+.event-share-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:6px 0 0}
+.event-share-row>.event-share:only-child{margin-left:auto}
+.event-share-row .more{margin-top:0}
+button.event-share{appearance:none;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;max-width:100%;padding:6px 13px;margin:0;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button.event-share:hover{color:var(--ink);border-color:var(--card-hover);background:var(--card)}
+button.event-share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.event-share-row > a:first-child{flex:1 1 0;min-width:0}
+button.event-share{flex:none}
+.also-week-card .event-share-row{justify-content:flex-end;margin-top:8px}
+[id^="e-"],[id^="stand-"],[id^="bakery-"],[id^="also-e-"]{scroll-margin-top:72px}
+.event-share-status{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center}
+.event-share-status.is-visible{padding:11px 18px;border-radius:12px;background:#1A1A1A;color:#fff;border:1px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.event-share-dialog{box-sizing:border-box;width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.event-share-dialog::backdrop{background:rgba(0,0,0,.4)}
+.event-share-dialog input{box-sizing:border-box;width:100%;min-height:44px;margin:10px 0;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted)}
+.event-share-dialog button{min-width:44px;min-height:44px;padding:6px 16px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted);border-radius:999px;cursor:pointer}
+.event-share-dialog :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media print{.event-share-row>.event-share,.event-share,.event-share-status{display:none!important}}
+</style>
+<noscript><style>button.event-share{display:none}</style></noscript>
+<!-- build-static:event-share-css:end -->
 </head>
 <body>
 <a class="skip-link" href="#list">Skip to the list</a>
@@ -542,7 +565,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <li>Fri 1 Jan, 15:00</li>
           <li>Sat 2 &amp; Sun 3 Jan, 13:00 &amp; 16:00</li>
         </ul>
-        <p><a href="https://www.zanzara.nl/circustheater-tickets">Details and tickets for Circus Zanzara at Westergas: De laatste der naïeven<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.zanzara.nl/circustheater-tickets">Details and tickets for Circus Zanzara at Westergas: De laatste der naïeven<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="zanzara-circus-westergas-1228" data-share-title="Circus Zanzara at Westergas: De laatste der naïeven" data-share-text="Mon 28 – Wed 30 Dec &amp; Fri 1 – Sun 3 Jan (last day Sun 3 Jan) · Westergasfabriek grounds, Amsterdam" data-share-anchor="e-zanzara-circus-westergas-1228" aria-label="Share Circus Zanzara at Westergas: De laatste der naïeven"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-wereldkerstcircus-carre-1228" data-end="2027-01-03">
@@ -563,7 +586,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <li>21, 24, 28 and 31 Dec, 12:00 and 16:00</li>
           <li>Sun 3 Jan, 12:00 and 16:00</li>
         </ul>
-        <p><a href="https://carre.nl/voorstelling/wereldkerstcircus-2627">Details and tickets for 40th World Christmas Circus at Carré<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://carre.nl/voorstelling/wereldkerstcircus-2627">Details and tickets for 40th World Christmas Circus at Carré<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="wereldkerstcircus-carre-1228" data-share-title="40th World Christmas Circus at Carré" data-share-text="Mon 28 – Thu 31 Dec &amp; Sat 2 – Sun 3 Jan (last day Sun 3 Jan) · Koninklijk Theater Carré, Amstel 115-125, Amsterdam" data-share-anchor="e-wereldkerstcircus-carre-1228" aria-label="Share 40th World Christmas Circus at Carré"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-girl-who-wrote-the-world-1229" data-end="2026-12-30">
@@ -581,7 +604,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <li>Tue 29 Dec, 20:00</li>
           <li>Wed 30 Dec, 12:00</li>
         </ul>
-        <p><a href="https://meervaart.nl/agenda/het-meisje-dat-de-wereld-schreef-engels">Details and tickets for The Girl Who Wrote the World (English Spoken)<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://meervaart.nl/agenda/het-meisje-dat-de-wereld-schreef-engels">Details and tickets for The Girl Who Wrote the World (English Spoken)<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="girl-who-wrote-the-world-1229" data-share-title="The Girl Who Wrote the World (English Spoken)" data-share-text="Tue 29 &amp; Wed 30 Dec · De Meervaart (Blauwe Zaal), Meer en Vaart 300, Amsterdam" data-share-anchor="e-girl-who-wrote-the-world-1229" aria-label="Share The Girl Who Wrote the World (English Spoken)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-krakeling-de-kersthaas-1229" data-end="2026-12-30">
@@ -600,7 +623,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <li>Wed 30 Dec, 11:00</li>
           <li>Wed 30 Dec, 14:30</li>
         </ul>
-        <p><a href="https://krakeling.nl/programma/de-kersthaas">Details and tickets for De Kersthaas (4+)<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://krakeling.nl/programma/de-kersthaas">Details and tickets for De Kersthaas (4+)<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="krakeling-de-kersthaas-1229" data-share-title="De Kersthaas (4+)" data-share-text="Tue 29 &amp; Wed 30 Dec · Theater De Krakeling, Pazzanistraat 15, Amsterdam" data-share-anchor="e-krakeling-de-kersthaas-1229" aria-label="Share De Kersthaas (4+)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-summer-breeze-latin-night-1230" data-end="2026-12-30">
@@ -614,7 +637,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.westweelde.nl/">WestWeelde</a></dd>
         </dl>
         <p>Summer Breeze closes its year with its traditional Last Dance at WestWeelde, with separate Caribbean, bachata and salsa areas and workshops. One night.</p>
-        <p><a href="https://www.westweelde.nl/events/summer-breeze-latin-night-at-westweelde-the-last-dance-of-2026-2026-12-30">Details and tickets for Summer Breeze Latin Night: The Last Dance of 2026<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.westweelde.nl/events/summer-breeze-latin-night-at-westweelde-the-last-dance-of-2026-2026-12-30">Details and tickets for Summer Breeze Latin Night: The Last Dance of 2026<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="summer-breeze-latin-night-1230" data-share-title="Summer Breeze Latin Night: The Last Dance of 2026" data-share-text="Wed 30 Dec · WestWeelde, Klönneplein 4-6, Amsterdam" data-share-anchor="e-summer-breeze-latin-night-1230" aria-label="Share Summer Breeze Latin Night: The Last Dance of 2026"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-mezrab-nye-tropical-mezquerade-1231" data-end="2026-12-31">
@@ -628,7 +651,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://mezrab.nl/">Mezrab</a></dd>
         </dl>
         <p>Mezrab&#39;s New Year&#39;s Eve party, this year tropical: live electro-cumbia from Memo Pimiento, DJs and storytellers, dancing into 2027. One night.</p>
-        <p><a href="https://mezrab.nl/events/nye-mezquerade/">Details and tickets for NYE Tropical Mezquerade at Mezrab<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://mezrab.nl/events/nye-mezquerade/">Details and tickets for NYE Tropical Mezquerade at Mezrab<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="mezrab-nye-tropical-mezquerade-1231" data-share-title="NYE Tropical Mezquerade at Mezrab" data-share-text="Thu 31 Dec · Mezrab, Veemkade 576, Amsterdam" data-share-anchor="e-mezrab-nye-tropical-mezquerade-1231" aria-label="Share NYE Tropical Mezquerade at Mezrab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-muziekgebouw-fest-zonzo-0103" data-end="2027-01-03">
@@ -642,7 +665,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.muziekgebouw.nl/">Muziekgebouw aan &#39;t IJ</a></dd>
         </dl>
         <p>A music performance for ages 6+ by Zonzo Compagnie, mixing Congolese songs, rumba, percussion and electronic sounds. One afternoon.</p>
-        <p><a href="https://www.muziekgebouw.nl/nl/agenda/fest-6-ltcj">Details and tickets for FEST (6+) by Zonzo Compagnie<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.muziekgebouw.nl/nl/agenda/fest-6-ltcj">Details and tickets for FEST (6+) by Zonzo Compagnie<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="muziekgebouw-fest-zonzo-0103" data-share-title="FEST (6+) by Zonzo Compagnie" data-share-text="Sun 3 Jan · Muziekgebouw aan &#39;t IJ, Piet Heinkade 1, Amsterdam" data-share-anchor="e-muziekgebouw-fest-zonzo-0103" aria-label="Share FEST (6+) by Zonzo Compagnie"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
   </ol>
@@ -781,5 +804,173 @@ function initConsent(){
 }
 initConsent();
 </script>
+<!-- build-static:event-share-js:start -->
+<script>
+(function(){
+  var SITE = "https://www.amsterdampopups.com";
+  var status = document.createElement("div");
+  status.id = "event-share-status";
+  status.className = "event-share-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
+  document.body.appendChild(status);
+  var timer, announceTimer, busy = false;
+  function dutch(){ return (document.documentElement.lang || "en").slice(0, 2) === "nl"; }
+  function announce(message){
+    clearTimeout(timer);
+    clearTimeout(announceTimer);
+    status.textContent = "";
+    status.classList.remove("is-visible");
+    announceTimer = setTimeout(function(){
+      status.textContent = message;
+      var consent = document.getElementById("consent");
+      var consentOpen = consent && consent.getClientRects().length;
+      status.style.top = consentOpen ? "68px" : "";
+      status.style.bottom = consentOpen ? "auto" : "";
+      status.classList.add("is-visible");
+      timer = setTimeout(function(){
+        status.textContent = "";
+        status.classList.remove("is-visible");
+      }, 3500);
+    }, 50);
+  }
+  function mobile(){
+    var ua = navigator.userAgent || "";
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+      !!(navigator.userAgentData && navigator.userAgentData.mobile) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function linkFor(b){
+    var path = b.getAttribute("data-share-path");
+    if(path) return SITE + path;
+    var base;
+    if(b.hasAttribute("data-share-home")) base = SITE + (dutch() ? "/nl/" : "/");
+    else {
+      var canonical = document.querySelector('link[rel="canonical"]');
+      base = canonical ? canonical.getAttribute("href") : SITE + location.pathname;
+    }
+    return base.split("#")[0] + "#" + encodeURIComponent(b.getAttribute("data-share-anchor"));
+  }
+  function track(b, method){
+    try{
+      if(typeof window.gtag !== "function") return;
+      // Same consent gate as also_this_week_click.
+      if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+      if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+      window.gtag("event", "share_click", {
+        event_id: b.getAttribute("data-share-id"),
+        share_method: method,
+        page_path: window.location.pathname
+      });
+    }catch(e){}
+  }
+  function legacyCopy(url){
+    var previous = document.activeElement;
+    var area = document.createElement("textarea");
+    area.value = url;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    area.style.pointerEvents = "none";
+    document.body.appendChild(area);
+    var ok = false;
+    try{
+      area.focus({preventScroll:true});
+      area.select();
+      area.setSelectionRange(0, url.length);
+      ok = document.execCommand("copy");
+    }catch(e){}
+    area.remove();
+    if(previous && previous.focus) previous.focus({preventScroll:true});
+    return ok;
+  }
+  function manualCopy(url, b){
+    var old = document.getElementById("event-share-dialog");
+    if(old) old.remove();
+    var nl = dutch();
+    var dialog = document.createElement("dialog");
+    dialog.id = "event-share-dialog";
+    dialog.className = "event-share-dialog";
+    dialog.setAttribute("aria-labelledby", "event-share-dialog-label");
+    var label = document.createElement("label");
+    label.id = "event-share-dialog-label";
+    label.htmlFor = "event-share-manual";
+    label.textContent = nl ? "Kopiëren lukte niet. Kopieer deze link zelf:" : "Couldn't copy automatically. Copy this link:";
+    var input = document.createElement("input");
+    input.id = "event-share-manual";
+    input.readOnly = true;
+    input.value = url;
+    var close = document.createElement("button");
+    close.type = "button";
+    close.textContent = nl ? "Sluiten" : "Close";
+    dialog.appendChild(label);
+    dialog.appendChild(input);
+    dialog.appendChild(close);
+    document.body.appendChild(dialog);
+    function done(){
+      dialog.remove();
+      if(b.isConnected) b.focus({preventScroll:true});
+    }
+    close.addEventListener("click", function(){ dialog.close(); });
+    dialog.addEventListener("close", done);
+    if(typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    input.focus();
+    input.select();
+  }
+  function copy(url, b){
+    function fallback(){
+      if(legacyCopy(url)) announce(dutch() ? "Link gekopieerd" : "Link copied");
+      else manualCopy(url, b);
+    }
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(url).then(function(){
+          announce(dutch() ? "Link gekopieerd" : "Link copied");
+        }, fallback);
+      }else fallback();
+    }catch(e){ fallback(); }
+  }
+  // Capture so sharing never also opens the homepage card's map.
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(t && t.nodeType !== 1) t = t.parentElement;
+    var b = t && t.closest ? t.closest("button.event-share") : null;
+    if(!b) return;
+    ev.stopPropagation();
+    if(busy) return;
+    var url = linkFor(b);
+    var data = {
+      title:b.getAttribute("data-share-title"),
+      text:b.getAttribute("data-share-text"),
+      url:url
+    };
+    var native = mobile() && typeof navigator.share === "function";
+    try{
+      if(native && typeof navigator.canShare === "function" && !navigator.canShare(data)) native = false;
+    }catch(e){ native = false; }
+    if(native){
+      track(b, "native");
+      busy = true;
+      var result;
+      try{ result = navigator.share(data); }
+      catch(e){ result = Promise.reject(e); }
+      Promise.resolve(result).then(function(){
+        busy = false;
+      }, function(err){
+        busy = false;
+        // Closing the phone's share menu is not a request to copy.
+        if(err && err.name === "AbortError") return;
+        copy(url, b);
+      });
+    }else{
+      track(b, "copy");
+      copy(url, b);
+    }
+  }, true);
+})();
+</script>
+<!-- build-static:event-share-js:end -->
 </body>
 </html>

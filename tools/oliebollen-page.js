@@ -3,6 +3,7 @@
 // and is never added to EVENTS or the homepage map.
 
 const { OLIEBOLLEN_STANDS, OLIEBOLLEN_BAKERIES, DISTRICT_ORDER } = require("./oliebollen-stands");
+const eventShare = require("./event-share");
 
 const OLIEBOLLEN_ALT = {en: "/oliebollen/", nl: "/nl/oliebollen/"};
 
@@ -1044,6 +1045,7 @@ function pageHtml(L, deps){
       if(s.hours) rows.push(`        <p>${esc(C.hoursLabel)}: ${esc(s.hours[L])}</p>`);
       if(s.price) rows.push(`        <p>${esc(C.priceLabel)}: ${esc(s.price[L])}</p>`);
       if(s.source) rows.push(`        <p><a href="${esc(s.source)}" rel="noopener">${esc(C.sourceLabel)}</a></p>`);
+      rows.push(`        <div class="event-share-row">${eventShare.button({id:s.id, title:s.name[L], text:[s.hours && s.hours[L], s.location[L]].filter(Boolean).join(" · "), anchor:"stand-" + s.id}, L)}</div>`);
       const vote = voteWidgetHtml(s, L, C, esc);
       if(vote) rows.push(vote);
       const cls = s.unconfirmed ? ' class="oliebollen-unconfirmed"' : "";
@@ -1063,11 +1065,11 @@ function pageHtml(L, deps){
 ${body}    </section>`;
   }).join("\n");
 
-  const bakeries = OLIEBOLLEN_BAKERIES.map(b => `      <li>
+  const bakeries = OLIEBOLLEN_BAKERIES.map(b => `      <li id="bakery-${esc(b.id)}">
         <h3>${esc(b.name[L])}</h3>
         <p>${esc(b.location[L])}</p>
         <p>${esc(b.note[L])}</p>
-        <p><a href="${esc(b.source)}" rel="noopener">${esc(C.sourceLabel)}</a></p>
+        <div class="event-share-row"><a href="${esc(b.source)}" rel="noopener">${esc(C.sourceLabel)}</a>${eventShare.button({id:"bakery-" + b.id, title:b.name[L], text:b.location[L], anchor:"bakery-" + b.id}, L)}</div>
       </li>`).join("\n");
   const privacyHref = "/privacy.html";
   const privNote = C.fPriv.replace(

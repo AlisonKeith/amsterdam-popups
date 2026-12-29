@@ -913,6 +913,29 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
  ]
 }
 </script>
+<!-- build-static:event-share-css:start -->
+<style>
+.event-share-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:6px 0 0}
+.event-share-row>.event-share:only-child{margin-left:auto}
+.event-share-row .more{margin-top:0}
+button.event-share{appearance:none;position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;max-width:100%;padding:6px 13px;margin:0;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--muted);font:500 13px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;cursor:pointer;touch-action:manipulation}
+button.event-share:hover{color:var(--ink);border-color:var(--card-hover);background:var(--card)}
+button.event-share:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.event-share-row > a:first-child{flex:1 1 0;min-width:0}
+button.event-share{flex:none}
+.also-week-card .event-share-row{justify-content:flex-end;margin-top:8px}
+[id^="e-"],[id^="stand-"],[id^="bakery-"],[id^="also-e-"]{scroll-margin-top:72px}
+.event-share-status{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3000;pointer-events:none;width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;font:600 14px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:center}
+.event-share-status.is-visible{padding:11px 18px;border-radius:12px;background:#1A1A1A;color:#fff;border:1px solid #fff;box-shadow:0 4px 18px rgba(0,0,0,.22)}
+.event-share-dialog{box-sizing:border-box;width:min(420px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+.event-share-dialog::backdrop{background:rgba(0,0,0,.4)}
+.event-share-dialog input{box-sizing:border-box;width:100%;min-height:44px;margin:10px 0;padding:8px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted)}
+.event-share-dialog button{min-width:44px;min-height:44px;padding:6px 16px;font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--muted);border-radius:999px;cursor:pointer}
+.event-share-dialog :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media print{.event-share-row>.event-share,.event-share,.event-share-status{display:none!important}}
+</style>
+<noscript><style>button.event-share{display:none}</style></noscript>
+<!-- build-static:event-share-css:end -->
 </head>
 <body>
 <a class="skip-link" href="#list">Skip to the list</a>
@@ -1032,7 +1055,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.ijsbaan.amsterdam/">IJsbaan Amsterdam</a></dd>
         </dl>
         <p>Wooden chalets on Leidseplein and the Kleine-Gartmanplantsoen selling Christmas decorations, gifts, cheese, oliebollen and hot snacks, with a mulled-wine tower and a big Christmas tree. Runs until 3 January.</p>
-        <p><a href="https://www.ijsbaan.amsterdam/evenementen/ijsbaan-leidseplein-amsterdam/">Details and tickets for Winter Market Leidseplein<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.ijsbaan.amsterdam/evenementen/ijsbaan-leidseplein-amsterdam/">Details and tickets for Winter Market Leidseplein<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="wintermarkt-leidseplein-1228" data-share-title="Winter Market Leidseplein" data-share-text="Daily, Mon 28 Dec – Sun 3 Jan (last day Sun 3 Jan) · Leidseplein &amp; Kleine-Gartmanplantsoen, Amsterdam" data-share-anchor="e-wintermarkt-leidseplein-1228" aria-label="Share Winter Market Leidseplein"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-winterparadijs-1228" data-end="2027-01-02">
@@ -1046,7 +1069,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.hetamsterdamsewinterparadijs.nl/">Het Amsterdamse Winterparadijs</a></dd>
         </dl>
         <p>A ticketed indoor and outdoor winter festival at the RAI: ice rinks, a Ferris wheel, a light experience, food stalls, a music stage and an après-ski village. Closed on 31 December. Arrival is by time slot; you can stay until closing.</p>
-        <p><a href="https://www.hetamsterdamsewinterparadijs.nl/">Details and tickets for Het Amsterdamse Winterparadijs<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.hetamsterdamsewinterparadijs.nl/">Details and tickets for Het Amsterdamse Winterparadijs<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="winterparadijs-1228" data-share-title="Het Amsterdamse Winterparadijs" data-share-text="Mon 28 – Wed 30 Dec &amp; Fri 1 – Sat 2 Jan (closed Thu 31 Dec; last day Sat 2 Jan) · RAI Amsterdam, Europaplein 24, Amsterdam" data-share-anchor="e-winterparadijs-1228" aria-label="Share Het Amsterdamse Winterparadijs"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-hortus-winteravonden-1228" data-end="2027-01-03">
@@ -1060,7 +1083,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.dehortus.nl/">Hortus Botanicus Amsterdam</a></dd>
         </dl>
         <p>The Hortus gardens and glasshouses stay open after dark until 19:00 on eleven winter evenings through 3 January, with a terrace campfire, mulled wine and hot chocolate. Closed 24 and 25 December.</p>
-        <p><a href="https://www.dehortus.nl/activiteiten/winteravonden-in-de-hortus/">Details and tickets for Hortus Winter Evenings<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.dehortus.nl/activiteiten/winteravonden-in-de-hortus/">Details and tickets for Hortus Winter Evenings<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="hortus-winteravonden-1228" data-share-title="Hortus Winter Evenings" data-share-text="Mon 28 – Wed 30 Dec &amp; Sat 2 – Sun 3 Jan (last day Sun 3 Jan) · Hortus Botanicus, Plantage Middenlaan 2A" data-share-anchor="e-hortus-winteravonden-1228" aria-label="Share Hortus Winter Evenings"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-alf-oyster-walk-1228" data-end="2027-01-02">
@@ -1074,7 +1097,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://amsterdamlightfestival.com/">Amsterdam Light Festival</a></dd>
         </dl>
         <p>A 4.5 km take-away walk along this winter&#39;s Light Festival artworks, collecting six oysters and two drinks from four restaurants on the way. The festival app, with an audio guide, is included. Thursdays, Fridays and Saturdays through the festival.</p>
-        <p><a href="https://amsterdamlightfestival.com/en/taste">Details and tickets for Amsterdam Light Festival — Oyster Walk<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://amsterdamlightfestival.com/en/taste">Details and tickets for Amsterdam Light Festival — Oyster Walk<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="alf-oyster-walk-1228" data-share-title="Amsterdam Light Festival — Oyster Walk" data-share-text="Thu 31 Dec – Sat 2 Jan (Thu–Sat until 16 Jan) · 4.5 km walking route past four restaurants, Amsterdam centre (details with the ticket)" data-share-anchor="e-alf-oyster-walk-1228" aria-label="Share Amsterdam Light Festival — Oyster Walk"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-alf-foodsteps-1228" data-end="2027-01-02">
@@ -1088,7 +1111,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://amsterdamlightfestival.com/">Amsterdam Light Festival</a></dd>
         </dl>
         <p>The same Light Festival walking route as the Oyster Walk, but with bites instead of oysters: four restaurants, four bites and two drink pairings to take with you, plus the festival app. Thursdays, Fridays and Saturdays through the festival.</p>
-        <p><a href="https://amsterdamlightfestival.com/en/taste">Details and tickets for Amsterdam Light Festival — Foodsteps<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://amsterdamlightfestival.com/en/taste">Details and tickets for Amsterdam Light Festival — Foodsteps<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="alf-foodsteps-1228" data-share-title="Amsterdam Light Festival — Foodsteps" data-share-text="Thu 31 Dec – Sat 2 Jan (Thu–Sat until 16 Jan) · 4.5 km walking route past four restaurants, Amsterdam centre (details with the ticket)" data-share-anchor="e-alf-foodsteps-1228" aria-label="Share Amsterdam Light Festival — Foodsteps"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-vrijmiboot-nye-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -1102,7 +1125,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://vrijmiboot.com/">Vrijmiboot</a></dd>
         </dl>
         <p>Party boat on the IJ with DJs, oliebollen and a midnight countdown on the water.</p>
-        <p><a href="https://vrijmiboot.com/events/nye-vrijmiboot-amsterdam/">Details and tickets for NYE Vrijmiboot<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://vrijmiboot.com/events/nye-vrijmiboot-amsterdam/">Details and tickets for NYE Vrijmiboot<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="vrijmiboot-nye-2026" data-share-title="NYE Vrijmiboot" data-share-text="Thu 31 Dec · Pier 14, behind Amsterdam Centraal Station" data-share-anchor="e-vrijmiboot-nye-2026" aria-label="Share NYE Vrijmiboot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-nela-nye-drinks-dance-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -1116,7 +1139,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://nelarestaurant.com/">Nela</a></dd>
         </dl>
         <p>A late New Year&#39;s Eve drinks and dance night at Nela in Valley&#39;s South Tower, from 23:30 to 00:30. The restaurant asks you to come in festive dress. The price is not listed; for availability and bookings, email reservations@nelarestaurant.com. Nela is cashless.</p>
-        <p><a href="https://nelarestaurant.com/amsterdam/festive/">Details and tickets for Nela New Year&#39;s Eve Drinks &amp; Dance<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://nelarestaurant.com/amsterdam/festive/">Details and tickets for Nela New Year&#39;s Eve Drinks &amp; Dance<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nela-nye-drinks-dance-2026" data-share-title="Nela New Year&#39;s Eve Drinks &amp; Dance" data-share-text="Thu 31 Dec · Nela, Valley South Tower, Beethovenstraat 515, 1083 HK Amsterdam" data-share-anchor="e-nela-nye-drinks-dance-2026" aria-label="Share Nela New Year&#39;s Eve Drinks &amp; Dance"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-pllek-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1130,7 +1153,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://pllek.nl/">Pllek</a></dd>
         </dl>
         <p>New Year&#39;s Eve at Pllek on the NDSM waterfront: a dinner-and-party ticket at €129.50, with dinner slots at 18:30, 19:00 and 19:30, or a party-only ticket at €54.50 from 22:00.</p>
-        <p><a href="https://pllek.nl/en/pllek-new-years-eve-2026/">Details and tickets for Pllek New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://pllek.nl/en/pllek-new-years-eve-2026/">Details and tickets for Pllek New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="pllek-nye-2026" data-share-title="Pllek New Year&#39;s Eve" data-share-text="Thu 31 Dec · Pllek, TT Neveritaweg 59, Amsterdam" data-share-anchor="e-pllek-nye-2026" aria-label="Share Pllek New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-canvas-nye-volkshotel-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1144,7 +1167,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.volkshotel.nl/">Volkshotel</a></dd>
         </dl>
         <p>Canvas at Volkshotel marks New Year&#39;s Eve with dinner from 18:00 to 22:30 and a party from 22:30 to 04:00. Party tickets are €50; dinner and party is €95.</p>
-        <p><a href="https://www.volkshotel.nl/en/agenda/canvas/canvas-nye-2026/">Details and tickets for Canvas NYE<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.volkshotel.nl/en/agenda/canvas/canvas-nye-2026/">Details and tickets for Canvas NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="canvas-nye-volkshotel-2026" data-share-title="Canvas NYE" data-share-text="Thu 31 Dec · Canvas, Volkshotel, Wibautstraat 150, Amsterdam" data-share-anchor="e-canvas-nye-volkshotel-2026" aria-label="Share Canvas NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-pasar-makan-nye-jakarta-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1158,7 +1181,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://hoteljakarta.amsterdam/">Hotel Jakarta</a></dd>
         </dl>
         <p>Pasar Makan New Year&#39;s Eve at Hotel Jakarta, from 18:00 to 02:00. A ticket with the food market is €215; a party-only ticket from 22:00 is €145.</p>
-        <p><a href="https://hoteljakarta.amsterdam/feestdagen-2026/">Details and tickets for Pasar Makan NYE<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://hoteljakarta.amsterdam/feestdagen-2026/">Details and tickets for Pasar Makan NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="pasar-makan-nye-jakarta-2026" data-share-title="Pasar Makan NYE" data-share-text="Thu 31 Dec · Hotel Jakarta, Javakade 766, Amsterdam" data-share-anchor="e-pasar-makan-nye-jakarta-2026" aria-label="Share Pasar Makan NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-van-de-werf-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club all-inclusive">
@@ -1172,7 +1195,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://vandewerf.amsterdam/">Van de Werf</a></dd>
         </dl>
         <p>New Year&#39;s Eve at Van de Werf on the NDSM quay, from 19:00 to 03:00. Tickets are €169 all-inclusive.</p>
-        <p><a href="https://vandewerf.amsterdam/oud-en-nieuw-2026-amsterdam/">Details and tickets for Oud en Nieuw Van de Werf<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://vandewerf.amsterdam/oud-en-nieuw-2026-amsterdam/">Details and tickets for Oud en Nieuw Van de Werf<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="van-de-werf-nye-2026" data-share-title="Oud en Nieuw Van de Werf" data-share-text="Thu 31 Dec · Van de Werf, NDSM-kade 2, Amsterdam" data-share-anchor="e-van-de-werf-nye-2026" aria-label="Share Oud en Nieuw Van de Werf"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-nomad-aan-het-ij-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1186,7 +1209,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://nomadaanhetij.nl/">Nomad aan het IJ</a></dd>
         </dl>
         <p>New Year&#39;s Eve dinner at Nomad aan het IJ. Doors open at 19:30, dinner starts at 20:00, and the evening ends at 01:00. Tickets are €325.</p>
-        <p><a href="https://nomadaanhetij.nl/oud-en-nieuw/">Details and tickets for Nomad aan het IJ New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://nomadaanhetij.nl/oud-en-nieuw/">Details and tickets for Nomad aan het IJ New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nomad-aan-het-ij-nye-2026" data-share-title="Nomad aan het IJ New Year&#39;s Eve" data-share-text="Thu 31 Dec · Nomad aan het IJ, IJdok 87, Amsterdam" data-share-anchor="e-nomad-aan-het-ij-nye-2026" aria-label="Share Nomad aan het IJ New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-bridges-nye-dinner-2026" data-end="2026-12-31" data-nye-tags="dinner-only">
@@ -1200,7 +1223,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://bridgesrestaurant.nl/">Bridges</a></dd>
         </dl>
         <p>New Year&#39;s Eve dinner at Bridges in Sofitel Legend The Grand, starting from 18:30. Tickets start from €205.</p>
-        <p><a href="https://bridgesrestaurant.nl/festive-season/">Details and tickets for New Year&#39;s Eve dinner at Bridges<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://bridgesrestaurant.nl/festive-season/">Details and tickets for New Year&#39;s Eve dinner at Bridges<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="bridges-nye-dinner-2026" data-share-title="New Year&#39;s Eve dinner at Bridges" data-share-text="Thu 31 Dec · Bridges, Sofitel Legend The Grand, Oudezijds Voorburgwal 197, Amsterdam" data-share-anchor="e-bridges-nye-dinner-2026" aria-label="Share New Year&#39;s Eve dinner at Bridges"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-zoku-rooftop-nye-2026" data-end="2026-12-31" data-nye-tags="club-only all-inclusive">
@@ -1214,7 +1237,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://livezoku.com/amsterdam/">Zoku Amsterdam</a></dd>
         </dl>
         <p>Zoku&#39;s rooftop New Year&#39;s Eve, from 21:00 to 01:30. Standard tickets are €149 and Late tickets are €179, both all-inclusive for drinks and bites.</p>
-        <p><a href="https://livezoku.com/amsterdam/events/rooftop-new-years-eve-party/">Details and tickets for Zoku Rooftop NYE<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://livezoku.com/amsterdam/events/rooftop-new-years-eve-party/">Details and tickets for Zoku Rooftop NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="zoku-rooftop-nye-2026" data-share-title="Zoku Rooftop NYE" data-share-text="Thu 31 Dec · Zoku, Weesperstraat 105, Amsterdam" data-share-anchor="e-zoku-rooftop-nye-2026" aria-label="Share Zoku Rooftop NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-crowne-plaza-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1228,7 +1251,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://crowneplazaamsterdam.com/">Crowne Plaza Amsterdam-South</a></dd>
         </dl>
         <p>New Year&#39;s Eve at Crowne Plaza Amsterdam-South, in De Japanner. The party runs from 21:00 to 01:00, from €25 (later €45). Dinner and party starts from 18:00, from €100 (later €130). A €1.99 fee is added to tickets.</p>
-        <p><a href="https://crowneplazaamsterdam.com/offers/nye-party-at-crowne-plaza-amsterdam-south/">Details and tickets for NYE Party at Crowne Plaza Amsterdam-South<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://crowneplazaamsterdam.com/offers/nye-party-at-crowne-plaza-amsterdam-south/">Details and tickets for NYE Party at Crowne Plaza Amsterdam-South<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="crowne-plaza-nye-2026" data-share-title="NYE Party at Crowne Plaza Amsterdam-South" data-share-text="Thu 31 Dec · Crowne Plaza Amsterdam-South (De Japanner), George Gershwinlaan 101, Amsterdam" data-share-anchor="e-crowne-plaza-nye-2026" aria-label="Share NYE Party at Crowne Plaza Amsterdam-South"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-luminair-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1242,7 +1265,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.luminairamsterdam.com/">LuminAir Amsterdam</a></dd>
         </dl>
         <p>LuminAir New Year&#39;s Eve at The Bar Above Amsterdam, from 20:00 to 03:00. Tickets are €279–€379 per person: bar seats, Silver and Eclipse at €279, Gold at €329 and Diamond at €379, with tables for two to six. The evening includes a glass of Champagne, canapés and small plates from 20:30, two drinks, live DJs and saxophone.</p>
-        <p><a href="https://www.luminairamsterdam.com/program/new-year-s-eve">Details and tickets for LuminAir NYE at The Bar Above Amsterdam<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.luminairamsterdam.com/program/new-year-s-eve">Details and tickets for LuminAir NYE at The Bar Above Amsterdam<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="luminair-nye-2026" data-share-title="LuminAir NYE at The Bar Above Amsterdam" data-share-text="Thu 31 Dec · The Bar Above Amsterdam, DoubleTree, Oosterdoksstraat 4, Amsterdam" data-share-anchor="e-luminair-nye-2026" aria-label="Share LuminAir NYE at The Bar Above Amsterdam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-jimmy-woo-nye-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -1256,7 +1279,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://www.jimmywoo.com/">Jimmy Woo</a></dd>
         </dl>
         <p>Jimmy Woo&#39;s WOO №27 New Year&#39;s Eve starts at 21:00. Tickets are €50–€65 plus a €2.50 fee: early bird or before 22:00 €50, 22 Night €55, Regular €60 and Late €65. Two tickets with a bottle of Moët are €100.</p>
-        <p><a href="https://www.jimmywoo.com/tickets">Details and tickets for Jimmy Woo WOO №27<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://www.jimmywoo.com/tickets">Details and tickets for Jimmy Woo WOO №27<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="jimmy-woo-nye-2026" data-share-title="Jimmy Woo WOO №27" data-share-text="Thu 31 Dec · Jimmy Woo, Korte Leidsedwarsstraat 18, Amsterdam" data-share-anchor="e-jimmy-woo-nye-2026" aria-label="Share Jimmy Woo WOO №27"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-chez-van-rijn-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-only">
@@ -1270,7 +1293,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://chezvanrijn.nl/">Chez van Rijn</a></dd>
         </dl>
         <p>A four-course New Year&#39;s Eve dinner with live jazz at Chez van Rijn. The first seating is €85 per person; the second seating, which runs into midnight, is €110 per person. A deposit is required, and the minimum is two people.</p>
-        <p><a href="https://chezvanrijn.nl/nl/oud-en-nieuw-amsterdam/">Details and tickets for Chez van Rijn NYE dinner<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://chezvanrijn.nl/nl/oud-en-nieuw-amsterdam/">Details and tickets for Chez van Rijn NYE dinner<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="chez-van-rijn-nye-2026" data-share-title="Chez van Rijn NYE dinner" data-share-text="Thu 31 Dec · Chez van Rijn, Rembrandtplein 17, Amsterdam" data-share-anchor="e-chez-van-rijn-nye-2026" aria-label="Share Chez van Rijn NYE dinner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-orchid-house-night-in-red-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1284,7 +1307,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://orchid-house.nl/">Orchid House</a></dd>
         </dl>
         <p>A glamorous NYE at Orchid House: three-course dinner, live performances and a midnight countdown, then DJs and cocktails until 03:00. The dinner is sold out; party tickets are still available.</p>
-        <p><a href="https://orchid-house.nl/en/nye/">Details and tickets for A Night in Red – NYE dinner and party at Orchid House<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://orchid-house.nl/en/nye/">Details and tickets for A Night in Red – NYE dinner and party at Orchid House<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="orchid-house-night-in-red-nye-2026" data-share-title="A Night in Red – NYE dinner and party at Orchid House" data-share-text="Thu 31 Dec · Orchid House, Linnaeusstraat 2c, Amsterdam" data-share-anchor="e-orchid-house-night-in-red-nye-2026" aria-label="Share A Night in Red – NYE dinner and party at Orchid House"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-alf-avondmarkt-amstel1-0102" data-end="2027-01-02">
@@ -1298,7 +1321,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
           <dt>Organiser</dt><dd><a href="https://amstel1.nl/">Amstel1</a></dd>
         </dl>
         <p>Indoor street-food market by The Food Line-up in De Lichtstraat at Amstel1, with dishes from around the world and drinks, an easy stop before or after an Amsterdam Light Festival walk.</p>
-        <p><a href="https://amstel1.nl/agenda/avondmarkt-1-januari/">Details and tickets for ALF Avondmarkt (The Food Line-up)<span class="sr-only"> (organiser's site)</span></a></p>
+        <div class="event-share-row"><a href="https://amstel1.nl/agenda/avondmarkt-1-januari/">Details and tickets for ALF Avondmarkt (The Food Line-up)<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="alf-avondmarkt-amstel1-0102" data-share-title="ALF Avondmarkt (The Food Line-up)" data-share-text="Sat 2 Jan · De Lichtstraat, Amstel1, Waterlooplein 4C, Amsterdam" data-share-anchor="e-alf-avondmarkt-amstel1-0102" aria-label="Share ALF Avondmarkt (The Food Line-up)"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
   </ol>
@@ -1437,5 +1460,173 @@ function initConsent(){
 }
 initConsent();
 </script>
+<!-- build-static:event-share-js:start -->
+<script>
+(function(){
+  var SITE = "https://www.amsterdampopups.com";
+  var status = document.createElement("div");
+  status.id = "event-share-status";
+  status.className = "event-share-status";
+  status.setAttribute("role", "status");
+  status.setAttribute("aria-live", "polite");
+  status.setAttribute("aria-atomic", "true");
+  document.body.appendChild(status);
+  var timer, announceTimer, busy = false;
+  function dutch(){ return (document.documentElement.lang || "en").slice(0, 2) === "nl"; }
+  function announce(message){
+    clearTimeout(timer);
+    clearTimeout(announceTimer);
+    status.textContent = "";
+    status.classList.remove("is-visible");
+    announceTimer = setTimeout(function(){
+      status.textContent = message;
+      var consent = document.getElementById("consent");
+      var consentOpen = consent && consent.getClientRects().length;
+      status.style.top = consentOpen ? "68px" : "";
+      status.style.bottom = consentOpen ? "auto" : "";
+      status.classList.add("is-visible");
+      timer = setTimeout(function(){
+        status.textContent = "";
+        status.classList.remove("is-visible");
+      }, 3500);
+    }, 50);
+  }
+  function mobile(){
+    var ua = navigator.userAgent || "";
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) ||
+      !!(navigator.userAgentData && navigator.userAgentData.mobile) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  }
+  function linkFor(b){
+    var path = b.getAttribute("data-share-path");
+    if(path) return SITE + path;
+    var base;
+    if(b.hasAttribute("data-share-home")) base = SITE + (dutch() ? "/nl/" : "/");
+    else {
+      var canonical = document.querySelector('link[rel="canonical"]');
+      base = canonical ? canonical.getAttribute("href") : SITE + location.pathname;
+    }
+    return base.split("#")[0] + "#" + encodeURIComponent(b.getAttribute("data-share-anchor"));
+  }
+  function track(b, method){
+    try{
+      if(typeof window.gtag !== "function") return;
+      // Same consent gate as also_this_week_click.
+      if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+      if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+      window.gtag("event", "share_click", {
+        event_id: b.getAttribute("data-share-id"),
+        share_method: method,
+        page_path: window.location.pathname
+      });
+    }catch(e){}
+  }
+  function legacyCopy(url){
+    var previous = document.activeElement;
+    var area = document.createElement("textarea");
+    area.value = url;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    area.style.pointerEvents = "none";
+    document.body.appendChild(area);
+    var ok = false;
+    try{
+      area.focus({preventScroll:true});
+      area.select();
+      area.setSelectionRange(0, url.length);
+      ok = document.execCommand("copy");
+    }catch(e){}
+    area.remove();
+    if(previous && previous.focus) previous.focus({preventScroll:true});
+    return ok;
+  }
+  function manualCopy(url, b){
+    var old = document.getElementById("event-share-dialog");
+    if(old) old.remove();
+    var nl = dutch();
+    var dialog = document.createElement("dialog");
+    dialog.id = "event-share-dialog";
+    dialog.className = "event-share-dialog";
+    dialog.setAttribute("aria-labelledby", "event-share-dialog-label");
+    var label = document.createElement("label");
+    label.id = "event-share-dialog-label";
+    label.htmlFor = "event-share-manual";
+    label.textContent = nl ? "Kopiëren lukte niet. Kopieer deze link zelf:" : "Couldn't copy automatically. Copy this link:";
+    var input = document.createElement("input");
+    input.id = "event-share-manual";
+    input.readOnly = true;
+    input.value = url;
+    var close = document.createElement("button");
+    close.type = "button";
+    close.textContent = nl ? "Sluiten" : "Close";
+    dialog.appendChild(label);
+    dialog.appendChild(input);
+    dialog.appendChild(close);
+    document.body.appendChild(dialog);
+    function done(){
+      dialog.remove();
+      if(b.isConnected) b.focus({preventScroll:true});
+    }
+    close.addEventListener("click", function(){ dialog.close(); });
+    dialog.addEventListener("close", done);
+    if(typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+    input.focus();
+    input.select();
+  }
+  function copy(url, b){
+    function fallback(){
+      if(legacyCopy(url)) announce(dutch() ? "Link gekopieerd" : "Link copied");
+      else manualCopy(url, b);
+    }
+    try{
+      if(navigator.clipboard && typeof navigator.clipboard.writeText === "function"){
+        navigator.clipboard.writeText(url).then(function(){
+          announce(dutch() ? "Link gekopieerd" : "Link copied");
+        }, fallback);
+      }else fallback();
+    }catch(e){ fallback(); }
+  }
+  // Capture so sharing never also opens the homepage card's map.
+  document.addEventListener("click", function(ev){
+    var t = ev.target;
+    if(t && t.nodeType !== 1) t = t.parentElement;
+    var b = t && t.closest ? t.closest("button.event-share") : null;
+    if(!b) return;
+    ev.stopPropagation();
+    if(busy) return;
+    var url = linkFor(b);
+    var data = {
+      title:b.getAttribute("data-share-title"),
+      text:b.getAttribute("data-share-text"),
+      url:url
+    };
+    var native = mobile() && typeof navigator.share === "function";
+    try{
+      if(native && typeof navigator.canShare === "function" && !navigator.canShare(data)) native = false;
+    }catch(e){ native = false; }
+    if(native){
+      track(b, "native");
+      busy = true;
+      var result;
+      try{ result = navigator.share(data); }
+      catch(e){ result = Promise.reject(e); }
+      Promise.resolve(result).then(function(){
+        busy = false;
+      }, function(err){
+        busy = false;
+        // Closing the phone's share menu is not a request to copy.
+        if(err && err.name === "AbortError") return;
+        copy(url, b);
+      });
+    }else{
+      track(b, "copy");
+      copy(url, b);
+    }
+  }, true);
+})();
+</script>
+<!-- build-static:event-share-js:end -->
 </body>
 </html>
