@@ -154,6 +154,22 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
 .cookie-fab:hover{color:var(--ink); border-color:var(--card-hover)}
 @media (max-width:560px){ .cookie-fab span{display:none} .cookie-fab{padding:10px; left:12px; bottom:12px} }
 </style><style>
+/* "Also this week" strip: compact cards in the homepage card style */
+.also-week{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.also-week h2{margin:0 0 10px}
+.also-week-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.also-week-list>li{border:0;padding:0;margin:0}
+.also-week-card{position:relative;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.also-week-cat{margin:0 0 2px;font-size:.75rem;font-weight:500;color:var(--muted)}
+.also-week-card h3{margin:0 0 3px;font-size:1rem;font-weight:600;line-height:1.35}
+.also-week-card h3 a{color:var(--ink);text-decoration:none}
+.also-week-card h3 a:hover{text-decoration:underline}
+.also-week-card h3 a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.also-week-card:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.also-week-meta{margin:0;font-size:.88rem;color:var(--muted)}
+.also-week-all{margin:12px 0 0}
+@media (min-width:600px){.also-week-list{grid-template-columns:1fr 1fr}}
+</style><style>
 :root{--chip-text:#3a3733}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:2px 0 16px}
 .chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;color:var(--chip-text);cursor:pointer;white-space:nowrap;font-family:inherit}
@@ -3067,6 +3083,65 @@ setInterval(function(){ applyFromToday(); }, 60000);
     <h3>How do I know this list is current?</h3>
     <p>We check each event on the organiser's own page before listing it, and we drop events once their last day has passed. Recheck the organiser's link for the latest time and price.</p>
   </section>
+  <section class="also-week" aria-labelledby="also-week-h">
+    <h2 id="also-week-h">Also this week</h2>
+    <ul class="also-week-list">
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Art &amp; Design</p>
+        <h3><a href="/this-week.html#e-amsterdam-light-festival-15-1228">Amsterdam Light Festival — Edition 15</a></h3>
+        <p class="also-week-meta">Daily, Mon 28 Dec – Sun 3 Jan (runs until 17 Jan) ·&nbsp;Centrum</p>
+      </article>
+    </li>
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Markets</p>
+        <h3><a href="/this-week.html#e-sunday-market-westergas-0103">Sunday Market Westergas</a></h3>
+        <p class="also-week-meta">Sun 3 Jan ·&nbsp;Westergas, West</p>
+      </article>
+    </li>
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Music</p>
+        <h3><a href="/this-week.html#e-studio-k-jazz-in-k-1230">Jazz in /K</a></h3>
+        <p class="also-week-meta">Wed 30 Dec ·&nbsp;Indische Buurt, Oost</p>
+      </article>
+    </li>
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Film</p>
+        <h3><a href="/this-week.html#e-zonnehuis-cinema-big-lebowski-0102">Cinema Zonnescherm: The Big Lebowski</a></h3>
+        <p class="also-week-meta">Sat 2 Jan ·&nbsp;Tuindorp Oostzaan, Noord</p>
+      </article>
+    </li>
+    </ul>
+    <p class="also-week-all"><a href="/this-week.html">See all of this week</a></p>
+  </section>
+  <script>
+(function(){
+  var strip = document.querySelector("section.also-week");
+  if(!strip) return;
+  strip.addEventListener("click", function(ev){
+    try{
+      var t = ev.target;
+      var a = t && t.closest ? t.closest("a[href]") : null;
+      if(!a || !strip.contains(a) || typeof window.gtag !== "function") return;
+      // window.gtag always exists as a queue; GA itself loads only after cookie Accept.
+      if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+      if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+      var all = !!a.closest(".also-week-all");
+      var hash = a.hash || "";
+      window.gtag("event", "also_this_week_click", {
+        strip_page: window.location.pathname,
+        link_type: all ? "see_all" : "card",
+        event_id: !all && hash.indexOf("#e-") === 0 ? hash.slice(3) : "",
+        link_url: a.href,
+        transport_type: "beacon"
+      });
+    }catch(e){}
+  });
+})();
+  </script>
 </div>
 </main>
 <footer>

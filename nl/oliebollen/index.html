@@ -154,6 +154,22 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
 .cookie-fab:hover{color:var(--ink); border-color:var(--card-hover)}
 @media (max-width:560px){ .cookie-fab span{display:none} .cookie-fab{padding:10px; left:12px; bottom:12px} }
 </style><style>
+/* "Also this week" strip: compact cards in the homepage card style */
+.also-week{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.also-week h2{margin:0 0 10px}
+.also-week-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.also-week-list>li{border:0;padding:0;margin:0}
+.also-week-card{position:relative;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.also-week-cat{margin:0 0 2px;font-size:.75rem;font-weight:500;color:var(--muted)}
+.also-week-card h3{margin:0 0 3px;font-size:1rem;font-weight:600;line-height:1.35}
+.also-week-card h3 a{color:var(--ink);text-decoration:none}
+.also-week-card h3 a:hover{text-decoration:underline}
+.also-week-card h3 a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.also-week-card:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.also-week-meta{margin:0;font-size:.88rem;color:var(--muted)}
+.also-week-all{margin:12px 0 0}
+@media (min-width:600px){.also-week-list{grid-template-columns:1fr 1fr}}
+</style><style>
 
 .oliebollen-tips{margin:0 0 1.2rem;padding:0 0 0 1.2rem}
 .oliebollen-tips li{margin:0 0 .35rem}
@@ -2098,6 +2114,65 @@ document.addEventListener("DOMContentLoaded", function(){
       <p class="form-note">We gebruiken dit alleen om op je tip te reageren. Zie de <a href="/privacy.html">Privacy-pagina</a>.</p>
     </form>
   </section>
+  <section class="also-week" aria-labelledby="also-week-h">
+    <h2 id="also-week-h">Ook deze week</h2>
+    <ul class="also-week-list">
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Eten</p>
+        <h3><a href="/nl/deze-week.html#e-le-foodwalk-winter-1228">Le Foodwalk Winter</a></h3>
+        <p class="also-week-meta">za 2 jan (elke vr &amp; za t/m 23 jan; geen wandeling op vr 1 jan) ·&nbsp;Centrum</p>
+      </article>
+    </li>
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Markten</p>
+        <h3><a href="/nl/deze-week.html#e-sunday-market-westergas-0103">Sunday Market Westergas</a></h3>
+        <p class="also-week-meta">zo 3 jan ·&nbsp;Westergas, West</p>
+      </article>
+    </li>
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Kunst &amp; Design</p>
+        <h3><a href="/nl/deze-week.html#e-amsterdam-light-festival-15-1228">Amsterdam Light Festival — Edition 15</a></h3>
+        <p class="also-week-meta">dagelijks, ma 28 dec – zo 3 jan (loopt t/m 17 jan) ·&nbsp;Centrum</p>
+      </article>
+    </li>
+    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">Mode &amp; Vintage</p>
+        <h3><a href="/nl/deze-week.html#e-bobby-rose-holiday-popup-1228">Bobby Rose Jewelry feestdagen-pop-up</a></h3>
+        <p class="also-week-meta">dagelijks, ma 28 dec – zo 3 jan (laatste dag zo 3 jan) ·&nbsp;De 9 Straatjes, Grachtengordel, Centrum</p>
+      </article>
+    </li>
+    </ul>
+    <p class="also-week-all"><a href="/nl/deze-week.html">Bekijk alles van deze week</a></p>
+  </section>
+  <script>
+(function(){
+  var strip = document.querySelector("section.also-week");
+  if(!strip) return;
+  strip.addEventListener("click", function(ev){
+    try{
+      var t = ev.target;
+      var a = t && t.closest ? t.closest("a[href]") : null;
+      if(!a || !strip.contains(a) || typeof window.gtag !== "function") return;
+      // window.gtag always exists as a queue; GA itself loads only after cookie Accept.
+      if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+      if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+      var all = !!a.closest(".also-week-all");
+      var hash = a.hash || "";
+      window.gtag("event", "also_this_week_click", {
+        strip_page: window.location.pathname,
+        link_type: all ? "see_all" : "card",
+        event_id: !all && hash.indexOf("#e-") === 0 ? hash.slice(3) : "",
+        link_url: a.href,
+        transport_type: "beacon"
+      });
+    }catch(e){}
+  });
+})();
+  </script>
 </div>
 </main>
 <footer>

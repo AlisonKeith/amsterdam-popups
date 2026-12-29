@@ -999,7 +999,125 @@ const NYE_FILTER_JS = `(function(){
 })();
 `;
 
-function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, carry, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText, heartPins, tulipPins}){
+const ALSO_WEEK_STYLE = `<style>
+/* "Also this week" strip: compact cards in the homepage card style */
+.also-week{margin:28px 0 8px;padding-top:16px;border-top:1px solid var(--line)}
+.also-week h2{margin:0 0 10px}
+.also-week-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:10px}
+.also-week-list>li{border:0;padding:0;margin:0}
+.also-week-card{position:relative;height:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.also-week-cat{margin:0 0 2px;font-size:.75rem;font-weight:500;color:var(--muted)}
+.also-week-card h3{margin:0 0 3px;font-size:1rem;font-weight:600;line-height:1.35}
+.also-week-card h3 a{color:var(--ink);text-decoration:none}
+.also-week-card h3 a:hover{text-decoration:underline}
+.also-week-card h3 a::after{content:"";position:absolute;inset:0;border-radius:14px}
+.also-week-card:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.also-week-meta{margin:0;font-size:.88rem;color:var(--muted)}
+.also-week-all{margin:12px 0 0}
+@media (min-width:600px){.also-week-list{grid-template-columns:1fr 1fr}}
+</style>`;
+
+// ---- "Also this week" strip (29 Dec 2026) ----
+// 3-4 compact cards from the live This Week list, for the season pages that readers land on from Google.
+// Data-driven: picks come from `list` (this week's events) and are checked at build time:
+// in the live week, still on today or later, not already on the host page (same id or same name),
+// not sold out, not queer (queer events go to the owner one at a time), one event per main category.
+// ALSO_WEEK_PICKS holds this week's hand-picked ids per page; any pick that fails a check is replaced
+// by the next eligible event from a category not yet shown, so the strip can rotate with each edition.
+const ALSO_WEEK_PICKS = {
+  nye: ["amsterdam-light-festival-15-1228", "sunday-market-westergas-0103", "studio-k-jazz-in-k-1230", "zonnehuis-cinema-big-lebowski-0102"],
+  oliebollen: ["le-foodwalk-winter-1228", "sunday-market-westergas-0103", "amsterdam-light-festival-15-1228", "bobby-rose-holiday-popup-1228"]
+};
+const ALSO_WEEK_FILL_ORDER = ["markets", "art", "music", "food", "shops", "fashion", "family", "workshops", "film", "dance", "active", "comedy", "drink", "nightlife"];
+const ALSO_WEEK_TXT = {
+  en: {h: "Also this week", all: "See all of this week", href: "/this-week.html"},
+  nl: {h: "Ook deze week", all: "Bekijk alles van deze week", href: "/nl/deze-week.html"}
+};
+const alsoWeekNameKey = e => eventNameEn(e).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+function alsoWeekSoldOut(e){
+  const s = [e.price, e.blurb].map(v => !v ? "" : (typeof v === "string" ? v : [v.en, v.nl].filter(Boolean).join(" "))).join(" ").toLowerCase();
+  return (/\b(sold out|uitverkocht)\b/.test(s)) && !/early bird sold out|dinner sold out|tiers sold out|regular sold out|sold out\)|workshop is sold out/.test(s);
+}
+function alsoWeekPicks(kind, onPage){
+  const onIds = new Set((onPage || []).map(e => e.id));
+  const onNames = (onPage || []).map(alsoWeekNameKey);
+  const eligible = e => {
+    if(!e || e.week !== week.id) return false;
+    const end = lastDayOf(e);
+    if(!end || end < todayISO) return false;
+    if(onIds.has(e.id)) return false;
+    const n = alsoWeekNameKey(e);
+    if(onNames.some(o => o === n || (n.length > 12 && o.includes(n)) || (o.length > 12 && n.includes(o)))) return false;
+    if((e.cats || []).includes("queer")) return false;
+    if(alsoWeekSoldOut(e)) return false;
+    return true;
+  };
+  const picks = [], usedCats = new Set();
+  const add = e => { picks.push(e); usedCats.add(e.cats[0]); };
+  for(const id of (ALSO_WEEK_PICKS[kind] || [])){
+    const e = list.find(x => x.id === id);
+    if(e && eligible(e) && !usedCats.has(e.cats[0]) && picks.length < 4) add(e);
+    else console.warn(`also-this-week (${kind}): pick ${id} skipped (not eligible this build)`);
+  }
+  for(const cat of ALSO_WEEK_FILL_ORDER){
+    if(picks.length >= 4) break;
+    if(usedCats.has(cat)) continue;
+    const e = list.find(x => x.cats[0] === cat && eligible(x) && !picks.includes(x));
+    if(e) add(e);
+  }
+  return picks.length >= 3 ? picks : [];
+}
+function alsoThisWeekHtml(L, kind, onPage){
+  const picks = alsoWeekPicks(kind, onPage);
+  if(!picks.length) return "";
+  const T = ALSO_WEEK_TXT[L];
+  const cards = picks.map(e => {
+    const cat = catBy[e.cats[0]] ? catBy[e.cats[0]].label[L] : e.cats[0];
+    const hood = e.hood && e.hood[L] ? e.hood[L] : "";
+    return `    <li>
+      <article class="also-week-card">
+        <p class="also-week-cat">${esc(cat)}</p>
+        <h3><a href="${T.href}#e-${esc(e.id)}">${esc(eventName(e, L))}</a></h3>
+        <p class="also-week-meta">${esc(e.when[L])}${hood ? " ·&nbsp;" + esc(hood) : ""}</p>
+      </article>
+    </li>`;
+  }).join("\n");
+  return `  <section class="also-week" aria-labelledby="also-week-h">
+    <h2 id="also-week-h">${esc(T.h)}</h2>
+    <ul class="also-week-list">
+${cards}
+    </ul>
+    <p class="also-week-all"><a href="${T.href}">${esc(T.all)}</a></p>
+  </section>
+  <script>
+(function(){
+  var strip = document.querySelector("section.also-week");
+  if(!strip) return;
+  strip.addEventListener("click", function(ev){
+    try{
+      var t = ev.target;
+      var a = t && t.closest ? t.closest("a[href]") : null;
+      if(!a || !strip.contains(a) || typeof window.gtag !== "function") return;
+      // window.gtag always exists as a queue; GA itself loads only after cookie Accept.
+      if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+      if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+      var all = !!a.closest(".also-week-all");
+      var hash = a.hash || "";
+      window.gtag("event", "also_this_week_click", {
+        strip_page: window.location.pathname,
+        link_type: all ? "see_all" : "card",
+        event_id: !all && hash.indexOf("#e-") === 0 ? hash.slice(3) : "",
+        link_url: a.href,
+        transport_type: "beacon"
+      });
+    }catch(e){}
+  });
+})();
+  </script>
+`;
+}
+
+function listPage({L, alt, title, desc, robots, headerExtra, h1, lead, events, carry, ld, currentId, footerText, keywords, imageAlt, faq, showMap, nyeFilters, hideList, skipHref, skipText, heartPins, tulipPins, alsoWeek}){
 
   const T = TXT[L], url = alt[L];
   return `<!DOCTYPE html>
@@ -1014,7 +1132,7 @@ ${GENERATED}
 ${keywords ? `<meta name="keywords" content="${esc(keywords)}" />\n` : ""}${robots ? `<meta name="robots" content="${robots}" />\n` : ""}<link rel="canonical" href="${SITE}${url}" />
 ${hreflang(alt)}
 ${socialMeta({L, title, desc, url, imageAlt})}
-${GA_HEAD}${STYLE}${nyeFilters ? NYE_CHIP_STYLE : ""}${heartPins ? VAL_PIN_STYLE : ""}${tulipPins ? TULIP_PIN_STYLE : ""}
+${GA_HEAD}${STYLE}${alsoWeek ? ALSO_WEEK_STYLE : ""}${nyeFilters ? NYE_CHIP_STYLE : ""}${heartPins ? VAL_PIN_STYLE : ""}${tulipPins ? TULIP_PIN_STYLE : ""}
 ${ld}${faq ? faqLd(faq) : ""}</head>
 <body>
 ${siteChrome(L, {alt, skipHref: skipHref || "#list", skipText: skipText || T.skip})}
@@ -1030,7 +1148,7 @@ ${(carry || []).map(e => item(e, L, "h2").replace("<li ", `<li data-until="${car
   <script>
 ${FROM_TODAY_JS}
 ${nyeFilters ? NYE_FILTER_JS : ""}  </script>` : `  <p id="list">${T.empty(`<a href="${L === "nl" ? "/nl/deze-week.html" : "/this-week.html"}">`)}</p>`}
-${faq ? faqSection(L, faq) : ""}</div>
+${faq ? faqSection(L, faq) : ""}${alsoWeek ? alsoThisWeekHtml(L, alsoWeek, events) : ""}</div>
 </main>
 <footer>
 <div class="wrap">
@@ -1189,7 +1307,8 @@ const nyeEn = listPage({
   keywords:"New Year's Eve pop-ups Amsterdam, NYE Amsterdam 2026, things to do New Year's Eve Amsterdam, pop ups, popups",
   imageAlt:"Amsterdam Pop-ups — New Year's Eve popups and one-off events in Amsterdam",
   showMap:true,
-  nyeFilters:true
+  nyeFilters:true,
+  alsoWeek:"nye"
 });
 const nyeNl = listPage({
   L:"nl", alt:NYE_ALT,
@@ -1203,7 +1322,8 @@ const nyeNl = listPage({
   keywords:"oud en nieuw Amsterdam, oudejaarsavond Amsterdam uitgaan, oudjaar, NYE Amsterdam, pop-ups, pop ups, popups",
   imageAlt:"Amsterdam Pop-ups — popups en eenmalige events voor oud en nieuw in Amsterdam",
   showMap:true,
-  nyeFilters:true
+  nyeFilters:true,
+  alsoWeek:"nye"
 });
 writes.push([path.join("new-years-eve", "index.html"), nyeEn], [path.join("nl", "oud-en-nieuw", "index.html"), nyeNl]);
 
@@ -1322,7 +1442,7 @@ const valNl = listPage({
 writes.push([path.join("valentines-day", "index.html"), valEn], [path.join("nl", "valentijnsdag", "index.html"), valNl]);
 writes.push(...buildOliebollenPages({
   esc, siteChrome, STYLE, GA_HEAD, consentBlock, hreflang, socialMeta,
-  SITE, GENERATED, TXT, browseNav, path
+  SITE, GENERATED, TXT, browseNav, path, alsoThisWeekHtml, ALSO_WEEK_STYLE
 }));
 
 // ---- 5 unmissable this week: /unmissable/ and /nl/onmisbaar/ ----

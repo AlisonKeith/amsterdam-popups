@@ -1009,7 +1009,7 @@ function voteWidgetHtml(s, L, C, esc){
 function pageHtml(L, deps){
   const {
     esc, siteChrome, STYLE, GA_HEAD, consentBlock, hreflang, socialMeta,
-    SITE, GENERATED, TXT, browseNav, path
+    SITE, GENERATED, TXT, browseNav, path, alsoThisWeekHtml, ALSO_WEEK_STYLE
   } = deps;
   const C = COPY[L];
   const T = TXT[L];
@@ -1087,7 +1087,7 @@ ${GENERATED}
 <link rel="canonical" href="${SITE}${url}" />
 ${hreflang(OLIEBOLLEN_ALT)}
 ${socialMeta({L, title:C.title, desc:C.desc, url, imageAlt:C.imageAlt})}
-${GA_HEAD}${STYLE}<style>
+${GA_HEAD}${STYLE}${ALSO_WEEK_STYLE || ""}<style>
 ${EXTRA_CSS}
 </style>
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
@@ -1134,7 +1134,7 @@ ${bakeries}
       <p class="form-note">${privNote}</p>
     </form>
   </section>
-</div>
+${alsoThisWeekHtml ? alsoThisWeekHtml(L, "oliebollen", []) : ""}</div>
 </main>
 <footer>
 <div class="wrap">
