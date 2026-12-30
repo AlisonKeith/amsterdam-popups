@@ -10089,7 +10089,7 @@ const I18N = {
     aboutBody:"Amsterdam Pop-ups is a weekly guide to the city that leads with pop-ups: pop-up restaurants, shops and supper clubs, plus one-off events, markets, small gigs, film and shows. A new edition goes live every Monday.",
     hpXmasK:"Christmas season", hpXmasH:"Christmas pop-ups and events in Amsterdam", hpXmasS:"Markets, winter terraces, workshops and light walks, until early January.", hpXmasC:"See the Christmas list",
     hpNyeK:"New Year's Eve", hpNyeH:"New Year's Eve in Amsterdam", hpNyeS:"Parties, dinners and events to see in 2027.", hpNyeC:"See the NYE list",
-    hpLightK:"Last chance: ends 17 January", hpLightH:"Amsterdam Light Festival", hpLightS:"Lights are on along the canals daily, 16:30–23:00. No ticket needed to walk; boats from €29.75.", hpLightC:"See Light Festival details",
+    hpLightK:"Last chance: until 17 January", hpLightH:"Amsterdam Light Festival", hpLightS:"The canals are still glowing. Wander Amsterdam's light art after dark, on foot or by boat, every evening from 16:30 to 23:00.", hpLightC:"See Light Festival details",
     hpSintK:"Until 5 December", hpSintH:"Sinterklaas in Amsterdam this week", hpSintS:"Sint visits, family days and workshops across the city.", hpSintC:"See what's on",
     hpTipK:"Tip us", hpTipH:"Know a pop-up?", hpTipS:"Spotted one we've missed, or running one yourself? Tell us and we'll check it out.", hpTipC:"Send a tip",
     hpWeekK:"Quick read", hpWeekH:"This week in one list", hpWeekS:"Every event with time, place and price, on one simple page.", hpWeekC:"Open the list",
@@ -10119,7 +10119,7 @@ const I18N = {
     aboutBody:"Amsterdam Pop-ups is een wekelijkse gids voor de stad met pop-ups voorop: pop-uprestaurants, pop-upwinkels en supperclubs, plus eenmalige events, markten, kleine optredens, film en voorstellingen. Elke maandag staat er een nieuwe editie online.",
     hpXmasK:"Kerstseizoen", hpXmasH:"Kerst pop-ups en evenementen in Amsterdam", hpXmasS:"Markten, winterterrassen, workshops en lichtwandelingen, tot begin januari.", hpXmasC:"Bekijk de kerstlijst",
     hpNyeK:"Oud en nieuw", hpNyeH:"Oud en nieuw in Amsterdam", hpNyeS:"Feesten, diners en evenementen om 2027 in te luiden.", hpNyeC:"Bekijk de lijst",
-    hpLightK:"Laatste kans: t/m 17 januari", hpLightH:"Amsterdam Light Festival", hpLightS:"De lichten langs de grachten branden dagelijks van 16:30 tot 23:00. Wandelen kan zonder ticket; boten vanaf €29,75.", hpLightC:"Bekijk het Light Festival",
+    hpLightK:"Laatste kans: t/m 17 januari", hpLightH:"Amsterdam Light Festival", hpLightS:"De grachten gloeien nog even. Dwaal na het donker langs Amsterdamse lichtkunst, te voet of per boot, elke avond van 16:30 tot 23:00.", hpLightC:"Bekijk het Light Festival",
     hpSintK:"Tot en met 5 december", hpSintH:"Sinterklaas in Amsterdam deze week", hpSintS:"Sintbezoekjes, familiedagen en workshops in de hele stad.", hpSintC:"Bekijk wat er is",
     hpTipK:"Tip ons", hpTipH:"Ken je een pop-up?", hpTipS:"Eentje gezien die wij missen, of organiseer je er zelf een? Laat het ons weten, dan checken we het.", hpTipC:"Stuur een tip",
     hpWeekK:"Snel lezen", hpWeekH:"Deze week in één lijst", hpWeekS:"Alle events met tijd, plek en prijs, op één simpele pagina.", hpWeekC:"Open de lijst",
@@ -11290,6 +11290,27 @@ function renderHousePromos(){
   window.addEventListener("pageshow", refresh);
   timer = setTimeout(refresh, 1000);
 })();
+
+/* One delegated listener covers rendered, refreshed and dynamically added Light Festival banners. */
+document.addEventListener("click", function(ev){
+  try{
+    var target=ev.target;
+    var a=target && target.closest ? target.closest("a.house-promo.hp-light") : null;
+    var slot=a && a.closest(".ad-slot.house-promo-slot[data-promo]");
+    if(!slot || typeof window.gtag !== "function") return;
+    // Same consent gate as also_this_week_click and share_click.
+    if(!window.apGALoaded || window["ga-disable-G-3QJJ6WFJVM"]) return;
+    if(document.cookie.split("; ").indexOf("apu_consent=granted") === -1) return;
+    var place=slot.classList.contains("ad-rail") ? "sidebar" : "mobile";
+    var position=slot.getAttribute("data-promo") === "0" ? "first" : "second";
+    window.gtag("event","promo_banner_click",{
+      promo_id:"light-festival-2027",
+      page_path:window.location.pathname,
+      slot:place+"-"+position,
+      transport_type:"beacon"
+    });
+  }catch(e){}
+});
 
 /* ---- cookie settings (reopen the banner to change consent) ---- */
 function setFab(show){ const f=document.getElementById("cookiefab"); if(f) f.style.display = show ? "inline-flex" : "none"; }
