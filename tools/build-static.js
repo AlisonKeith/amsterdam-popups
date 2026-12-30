@@ -2314,7 +2314,35 @@ if(!browseRe.test(html)) throw new Error("index.html has no build-static:browse 
 const hreflangRe = /<link rel="alternate" hreflang="en" [^>]*\/>\n<link rel="alternate" hreflang="nl" [^>]*\/>\n<link rel="alternate" hreflang="x-default" [^>]*\/>/;
 if(!hreflangRe.test(html)) throw new Error("index.html has no hreflang en/nl/x-default block");
 const ROOT_ALT = {en:"/", nl:"/nl/"};
-const newIndex = html.replace(browseRe, browseBlock).replace(hreflangRe, hreflang(ROOT_ALT));
+// Keep the static homepage banners, including the no-JavaScript fallback, correct for the build date.
+function buildStaticHousePromos(src){
+  const start = src.indexOf("const PROMO_END = ");
+  const end = src.indexOf("\nfunction housePromoHtml(", start);
+  if(start < 0 || end < 0) throw new Error("index.html: house promo rules not found");
+  const result = Function("todayISO", "location",
+    src.slice(start, end) + "\nreturn {order:promoOrder(), promos:PROMOS};")(() => todayISO, {pathname:"/"});
+  const text = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const prose = v => String(v).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+  const slotRe = /(<div class="ad-slot[^"\n]*house-promo-slot"[^>]* data-promo="(\d+)">)<a class="house-promo [^>]*>[\s\S]*?<\/a><\/div>/g;
+  let count = 0;
+  const out = src.replace(slotRe, (m, open, pos) => {
+    const key = result.order[Number(pos)] || result.order[0], p = result.promos[key], k = p.k;
+    const link = p.view
+      ? 'href="#' + text(p.view) + '" onclick="switchView(\'' + text(p.view) + '\');return false"'
+      : 'href="' + text(p.href.en) + '" data-href-en="' + text(p.href.en) + '" data-href-nl="' + text(p.href.nl) + '"';
+    const span = (cls, suffix) => {
+      const name = k + suffix;
+      if(typeof I18N.en[name] !== "string") throw new Error("I18N.en." + name + " missing");
+      return '<span' + (cls ? ' class="' + cls + '"' : '') + ' data-i18n="' + name + '">' + prose(I18N.en[name]) + '</span>';
+    };
+    count++;
+    return open + '<a class="house-promo hp-' + key + '" ' + link + '>' + span("hp-kicker","K") + span("hp-head","H") +
+      span("hp-sub","S") + '<span class="hp-cta">' + span("","C") + ' <span aria-hidden="true">→</span></span></a></div>';
+  });
+  if(count !== 3) throw new Error("index.html: expected 3 static house promo slots, found " + count);
+  return out;
+}
+const newIndex = buildStaticHousePromos(html.replace(browseRe, browseBlock).replace(hreflangRe, hreflang(ROOT_ALT)));
 
 // ---- nl/index.html: the main page starting in Dutch ----
 // Same file as index.html with only these changes, each checked: lang, Dutch text in the HTML at load

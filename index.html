@@ -380,7 +380,9 @@ nav.tabs .wrap::-webkit-scrollbar{display:none}
 .house-promo:focus-visible{outline:3px solid var(--red-text); outline-offset:3px}
 .house-promo .hp-art{position:absolute; top:16px; right:16px; width:60px; height:60px}
 .hp-christmas{background:var(--hp-xmas-bg); color:#FFFFFF; border-left:6px solid var(--hp-xmas-accent)}
-.hp-nye{background:var(--hp-nye-bg); color:#FFFFFF; border-left:6px solid var(--hp-nye-accent)}
+.hp-nye,.hp-light{background:var(--hp-nye-bg); color:#FFFFFF; border-left:6px solid var(--hp-nye-accent)}
+.hp-light{padding-top:66px}
+.hp-light .hp-art{width:44px; height:44px}
 .hp-sinterklaas{background:var(--c-sinterklaas); color:#FFFFFF; border-left:6px solid #F2C14E}
 .hp-tip{background:var(--red-tint); border-color:var(--red-tint-border); color:var(--red-deep)}
 
@@ -10083,6 +10085,7 @@ const I18N = {
     aboutBody:"Amsterdam Pop-ups is a weekly guide to the city that leads with pop-ups: pop-up restaurants, shops and supper clubs, plus one-off events, markets, small gigs, film and shows. A new edition goes live every Monday.",
     hpXmasK:"Christmas season", hpXmasH:"Christmas pop-ups and events in Amsterdam", hpXmasS:"Markets, winter terraces, workshops and light walks, until early January.", hpXmasC:"See the Christmas list",
     hpNyeK:"New Year's Eve", hpNyeH:"New Year's Eve in Amsterdam", hpNyeS:"Parties, dinners and events to see in 2027.", hpNyeC:"See the NYE list",
+    hpLightK:"Last chance: ends 17 January", hpLightH:"Amsterdam Light Festival", hpLightS:"Lights are on along the canals daily, 16:30–23:00. No ticket needed to walk; boats from €29.75.", hpLightC:"See Light Festival details",
     hpSintK:"Until 5 December", hpSintH:"Sinterklaas in Amsterdam this week", hpSintS:"Sint visits, family days and workshops across the city.", hpSintC:"See what's on",
     hpTipK:"Tip us", hpTipH:"Know a pop-up?", hpTipS:"Spotted one we've missed, or running one yourself? Tell us and we'll check it out.", hpTipC:"Send a tip",
     hpWeekK:"Quick read", hpWeekH:"This week in one list", hpWeekS:"Every event with time, place and price, on one simple page.", hpWeekC:"Open the list",
@@ -10112,6 +10115,7 @@ const I18N = {
     aboutBody:"Amsterdam Pop-ups is een wekelijkse gids voor de stad met pop-ups voorop: pop-uprestaurants, pop-upwinkels en supperclubs, plus eenmalige events, markten, kleine optredens, film en voorstellingen. Elke maandag staat er een nieuwe editie online.",
     hpXmasK:"Kerstseizoen", hpXmasH:"Kerst pop-ups en evenementen in Amsterdam", hpXmasS:"Markten, winterterrassen, workshops en lichtwandelingen, tot begin januari.", hpXmasC:"Bekijk de kerstlijst",
     hpNyeK:"Oud en nieuw", hpNyeH:"Oud en nieuw in Amsterdam", hpNyeS:"Feesten, diners en evenementen om 2027 in te luiden.", hpNyeC:"Bekijk de lijst",
+    hpLightK:"Laatste kans: t/m 17 januari", hpLightH:"Amsterdam Light Festival", hpLightS:"De lichten langs de grachten branden dagelijks van 16:30 tot 23:00. Wandelen kan zonder ticket; boten vanaf €29,75.", hpLightC:"Bekijk het Light Festival",
     hpSintK:"Tot en met 5 december", hpSintH:"Sinterklaas in Amsterdam deze week", hpSintS:"Sintbezoekjes, familiedagen en workshops in de hele stad.", hpSintC:"Bekijk wat er is",
     hpTipK:"Tip ons", hpTipH:"Ken je een pop-up?", hpTipS:"Eentje gezien die wij missen, of organiseer je er zelf een? Laat het ons weten, dan checken we het.", hpTipC:"Stuur een tip",
     hpWeekK:"Snel lezen", hpWeekH:"Deze week in één lijst", hpWeekS:"Alle events met tijd, plek en prijs, op één simpele pagina.", hpWeekC:"Open de lijst",
@@ -11217,14 +11221,15 @@ function submitTip(e){
    When AdSense goes live (after consent), put the <ins class="adsbygoogle"> unit inside the same .ad-slot wrappers
    instead of calling housePromoHtml(); the wrappers keep their 250px height, so nothing shifts.
    Which banner shows where (dates are Europe/Amsterdam, via todayISO()):
-     PROMO_ORDER = Sinterklaas (through 5 Dec 2026), Christmas (through 6 Jan 2027), New Year's Eve (through 31 Dec 2026), Tip us, This week as a list,
+     PROMO_ORDER = Sinterklaas (through 5 Dec 2026), Christmas (through 6 Jan 2027), New Year's Eve (through 31 Dec 2026) or Amsterdam Light Festival (1–17 Jan 2027), Tip us, This week as a list,
      minus any banner for the page you are on. Slot data-promo="0" gets the first, data-promo="1" the second:
      mobile: top under the map = 0, in-feed = 1;  desktop rail: both (0 and 1). */
-const PROMO_END = { sinterklaas:"2026-12-05", christmas:"2027-01-06", nye:"2026-12-31" };
+const PROMO_END = { sinterklaas:"2026-12-05", christmas:"2027-01-06", nye:"2026-12-31", light:"2027-01-17" };
 const PROMOS = {
   sinterklaas:{ k:"hpSint", href:{en:"/sinterklaas/", nl:"/nl/sinterklaas/"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M16 58V30C16 17 24 9 32 4c8 5 16 13 16 26v28z" fill="#FFFFFF"/><rect x="16" y="50" width="32" height="8" fill="#F2C14E"/></svg>' },
   christmas:{ k:"hpXmas", href:{en:"/christmas/", nl:"/nl/kerst/"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 8l14 18h-7l11 14h-7l12 14H9l12-14h-7l11-14h-7z" fill="#8FDCA6"/><rect x="28" y="54" width="8" height="8" fill="#F2C14E"/><circle cx="32" cy="7" r="4" fill="#F2C14E"/></svg>' },
   nye:{ k:"hpNye", href:{en:"/new-years-eve/", nl:"/nl/oud-en-nieuw/"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="#F2C14E"><circle cx="28" cy="22" r="3"/><circle cx="28" cy="8" r="2.2"/><circle cx="28" cy="36" r="2.2"/><circle cx="14" cy="22" r="2.2"/><circle cx="42" cy="22" r="2.2"/><circle cx="18" cy="12" r="2"/><circle cx="38" cy="12" r="2"/><circle cx="18" cy="32" r="2"/><circle cx="38" cy="32" r="2"/></g><g fill="#FFFFFF"><circle cx="48" cy="44" r="2.4"/><circle cx="48" cy="36" r="1.5"/><circle cx="48" cy="52" r="1.5"/><circle cx="40" cy="44" r="1.5"/><circle cx="56" cy="44" r="1.5"/><circle cx="42.5" cy="38.5" r="1.2"/><circle cx="53.5" cy="38.5" r="1.2"/><circle cx="42.5" cy="49.5" r="1.2"/><circle cx="53.5" cy="49.5" r="1.2"/></g></svg>' },
+  light:{ k:"hpLight", href:{en:"/christmas/#e-amsterdam-light-festival-15", nl:"/nl/kerst/#e-amsterdam-light-festival-15"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M28 8l5 15 15 5-15 5-5 15-5-15-15-5 15-5z" fill="#F2C14E"/><path d="M50 40l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFFFFF"/><circle cx="52" cy="12" r="3" fill="#FFFFFF"/></svg>' },
   tip:{ k:"hpTip", view:"tip", art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 6c-11 0-20 9-20 20 0 15 20 32 20 32s20-17 20-32c0-11-9-20-20-20z" fill="currentColor"/><path d="M32 16v20M22 26h20" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/></svg>' },
   week:{ k:"hpWeek", href:{en:"/this-week.html", nl:"/nl/deze-week.html"}, art:'<svg class="hp-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="12" cy="16" r="4"/><circle cx="12" cy="32" r="4"/><circle cx="12" cy="48" r="4"/><rect x="22" y="13" width="34" height="6" rx="3"/><rect x="22" y="29" width="34" height="6" rx="3"/><rect x="22" y="45" width="34" height="6" rx="3"/></g></svg>' }
 };
@@ -11234,6 +11239,7 @@ function promoOrder(){
   if(d <= PROMO_END.sinterklaas) keys.push("sinterklaas");
   if(d <= PROMO_END.christmas) keys.push("christmas");
   if(d <= PROMO_END.nye) keys.push("nye");
+  else if(d >= "2027-01-01" && d <= PROMO_END.light) keys.push("light");
   keys.push("tip", "week");
   // never promote the page the visitor is already on
   return keys.filter(k => !PROMOS[k].href || (here !== PROMOS[k].href.en && here !== PROMOS[k].href.nl));
@@ -11253,6 +11259,33 @@ function renderHousePromos(){
     el.innerHTML = housePromoHtml(order[Number(el.dataset.promo)] || order[0]);
   });
 }
+/* Update the banners when midnight passes in an open page, or when a saved page is restored. */
+(function(){
+  let shown = promoOrder().join(","), timer;
+  function refresh(){
+    const order = promoOrder(), next = order.join(",");
+    if(next !== shown){
+      shown = next;
+      document.querySelectorAll(".ad-slot.house-promo-slot[data-promo]").forEach(el => {
+        const key = order[Number(el.dataset.promo)] || order[0];
+        const current = el.querySelector(".house-promo");
+        if(current && current.classList.contains("hp-" + key)) return;
+        const focused = el.contains(document.activeElement);
+        el.innerHTML = housePromoHtml(key);
+        const link = el.querySelector(".house-promo");
+        if(focused && link && link.getClientRects().length) link.focus({preventScroll:true});
+      });
+    }
+    clearTimeout(timer);
+    const now = Date.now();
+    const nextChange = ["2027-01-01T00:00:00+01:00", "2027-01-07T00:00:00+01:00", "2027-01-18T00:00:00+01:00"]
+      .map(Date.parse).filter(t => t > now)[0];
+    timer = setTimeout(refresh, nextChange ? Math.min(60000, nextChange - now + 50) : 60000);
+  }
+  document.addEventListener("visibilitychange", () => { if(!document.hidden) refresh(); });
+  window.addEventListener("pageshow", refresh);
+  timer = setTimeout(refresh, 1000);
+})();
 
 /* ---- cookie settings (reopen the banner to change consent) ---- */
 function setFab(show){ const f=document.getElementById("cookiefab"); if(f) f.style.display = show ? "inline-flex" : "none"; }
