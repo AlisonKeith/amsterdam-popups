@@ -230,6 +230,97 @@ button.event-share{flex:none}
 </style>
 <noscript><style>button.event-share{display:none}</style></noscript>
 <!-- build-static:event-share-css:end -->
+<!-- build-static:outbound-utm:start -->
+<script>
+(function browser(makeTagger, config, campaign, home){
+  var tagUrl = makeTagger(config);
+  function update(a, attr, name){
+    var before = a.getAttribute(attr);
+    if(before === null) return;
+    var after = tagUrl(before, name);
+    if(after !== before) a.setAttribute(attr, after);
+  }
+  function one(el){
+    if(!el || el.nodeType !== 1) return;
+    if(el.matches(".pop-item[data-href]")){ update(el, "data-href", campaign); return; }
+    if(!el.matches("a[href]")) return;
+    var allowed = false;
+    if(home){
+      allowed = !!el.closest("article.card .event-share-row > a.more") || !!el.closest(".pop-item");
+    } else {
+      if(el.closest(".top5-social, figure, nav, footer, header")) return;
+      allowed = !!el.closest("article .event-share-row, .top5-links, .also-week-card, .pop-item, #list article dd, ul.oliebollen-list, ul.oliebollen-bakeries");
+      if(campaign === "oliebollen" && el.closest(".leaflet-popup")) allowed = true;
+    }
+    if(allowed) update(el, "href", el.closest("#archive") ? "archive" : campaign);
+  }
+  function scan(root){
+    if(!root) return;
+    if(root.nodeType === 1) one(root);
+    if(root.querySelectorAll){
+      var nodes = root.querySelectorAll("a[href], .pop-item[data-href]");
+      for(var i = 0; i < nodes.length; i++) one(nodes[i]);
+    }
+  }
+  new MutationObserver(function(records){
+    for(var i = 0; i < records.length; i++){
+      var r = records[i];
+      if(r.type === "attributes") one(r.target);
+      else for(var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+    }
+  }).observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:["href", "data-href"]});
+  ["click", "auxclick", "contextmenu", "pointerdown", "focusin"].forEach(function(type){
+    window.addEventListener(type, function(ev){
+      var t = ev.target;
+      if(!t) return;
+      if(t.nodeType !== 1) t = t.parentElement;
+      if(!t || !t.closest) return;
+      one(t.closest("a[href]"));
+      one(t.closest(".pop-item[data-href]"));
+    }, true);
+  });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ scan(document); });
+  else scan(document);
+})(function makeTagger(config){
+  return function tagUrl(url, campaign){
+    if(typeof url !== "string" || !campaign) return url;
+    if(!/^(?:https?:)?\/\/[^\/?#\s]/i.test(url)) return url;
+    var parsed;
+    try { parsed = new URL(url.indexOf("//") === 0 ? "https:" + url : url); } catch(e){ return url; }
+    if(parsed.username || parsed.password) return url;
+    var host = parsed.hostname.toLowerCase().replace(/\.$/, "");
+    function on(domain){ return host === domain || host.slice(-(domain.length + 1)) === "." + domain; }
+    var i, key;
+    for(key in config.excluded){
+      var list = config.excluded[key];
+      for(i = 0; i < list.length; i++) if(on(list[i])) return url;
+    }
+    for(i = 0; i < config.denylist.length; i++) if(on(config.denylist[i])) return url;
+    if(/\.(gov|gov\.[a-z]{2})$/.test(host)) return url;
+    if(/(^|\.)google\.[a-z.]+$/.test(host) && /^\/maps(\/|$)/i.test(parsed.pathname)) return url;
+    // Direct files do not run organiser analytics, and added parameters can break signed links.
+    if(/\.(pdf|docx?|xlsx?|pptx?|zip|ics|jpe?g|png|gif|webp|mp3|mp4)$/i.test(parsed.pathname)) return url;
+
+    var hashAt = url.indexOf("#");
+    var base = hashAt === -1 ? url : url.slice(0, hashAt);
+    var fragment = hashAt === -1 ? "" : url.slice(hashAt);
+    var qAt = base.indexOf("?");
+    var query = qAt === -1 ? "" : base.slice(qAt + 1);
+    var parts = query.split(/[&;]/);
+    for(i = 0; i < parts.length; i++){
+      var name = parts[i].split("=")[0];
+      try { name = decodeURIComponent(name.replace(/\+/g, " ")); } catch(e){}
+      name = name.toLowerCase();
+      if(name.indexOf("utm_") === 0) return url;
+      if(["signature", "sig", "hmac", "x-amz-signature", "x-goog-signature"].indexOf(name) !== -1) return url;
+    }
+    var sep = "?";
+    if(qAt !== -1) sep = (query === "" || /[&;]$/.test(query)) ? "" : "&";
+    return base + sep + "utm_source=amsterdampopups&utm_medium=referral&utm_campaign=" + encodeURIComponent(campaign) + fragment;
+  };
+}, {"excluded":{"internal":["amsterdampopups.com"],"social":["instagram.com","facebook.com","fb.com","fb.me","tiktok.com","x.com","twitter.com","youtube.com","youtu.be","linkedin.com","threads.net","threads.com","bsky.app","pinterest.com","pinterest.nl","whatsapp.com","wa.me","t.me","telegram.me","linktr.ee"],"government":["amsterdam.nl","overheid.nl","rijksoverheid.nl","politie.nl","noord-holland.nl"],"maps":["maps.google.com","maps.google.nl","maps.apple.com","openstreetmap.org","goo.gl","waze.com"],"info":["iamsterdam.com","oliebollengids.nl","oliebollenkaart.nl","at5.nl","metronieuws.nl","rodi.nl"]},"denylist":["orchid-house.nl"]}, "tulips-in-amsterdam", false);
+</script>
+<!-- build-static:outbound-utm:end -->
 </head>
 <body>
 <a class="skip-link" href="#list">Skip to the list</a>
@@ -518,7 +609,7 @@ function initSeasonMap(){
           <dt>Price</dt><dd>Free (max 10 tulips pp)</dd>
         </dl>
         <p>Pick up to ten free tulips in a 200,000-flower pop-up garden on Museumplein, themed Dutch Masters for 2027, with live music while you queue.</p>
-        <div class="event-share-row"><a href="https://tulpentijd.nl/en/">Details and tickets for National Tulip Day Picking Garden<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="national-tulip-day-museumplein-0116" data-share-title="National Tulip Day Picking Garden" data-share-text="Sat 16 Jan · Museumplein, Amsterdam" data-share-anchor="e-national-tulip-day-museumplein-0116" aria-label="Share National Tulip Day Picking Garden"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://tulpentijd.nl/en/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=tulips-in-amsterdam">Details and tickets for National Tulip Day Picking Garden<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="national-tulip-day-museumplein-0116" data-share-title="National Tulip Day Picking Garden" data-share-text="Sat 16 Jan · Museumplein, Amsterdam" data-share-anchor="e-national-tulip-day-museumplein-0116" aria-label="Share National Tulip Day Picking Garden"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
   </ol>

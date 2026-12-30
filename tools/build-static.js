@@ -31,6 +31,7 @@
 const fs = require("fs");
 const path = require("path");
 const eventShare = require("./event-share");
+const outboundUtm = require("./outbound-utm");
 const { buildOliebollenPages, OLIEBOLLEN_ALT } = require("./oliebollen-page");
 
 const ROOT = path.join(__dirname, "..");
@@ -2492,7 +2493,8 @@ ${[
 
 writes.push(["llms.txt", llms], ["sitemap.xml", sitemap], ["index.html", newIndex], [path.join("nl", "index.html"), nlIndex]);
 for(const [rel, original] of writes){
-  const content = rel.endsWith(".html") ? eventShare.addAssets(original, rel === "index.html" || rel === path.join("nl", "index.html")) : original;
+  let content = rel.endsWith(".html") ? eventShare.addAssets(original, rel === "index.html" || rel === path.join("nl", "index.html")) : original;
+  if(rel.endsWith(".html")) content = outboundUtm.apply(content, rel, Object.values(CAT_PAGES).map(c => c.en.slug));
   const f = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(f), {recursive:true});
   fs.writeFileSync(f, content);

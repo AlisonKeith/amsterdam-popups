@@ -506,6 +506,97 @@ button.event-share{flex:none}
 </style>
 <noscript><style>button.event-share{display:none}</style></noscript>
 <!-- build-static:event-share-css:end -->
+<!-- build-static:outbound-utm:start -->
+<script>
+(function browser(makeTagger, config, campaign, home){
+  var tagUrl = makeTagger(config);
+  function update(a, attr, name){
+    var before = a.getAttribute(attr);
+    if(before === null) return;
+    var after = tagUrl(before, name);
+    if(after !== before) a.setAttribute(attr, after);
+  }
+  function one(el){
+    if(!el || el.nodeType !== 1) return;
+    if(el.matches(".pop-item[data-href]")){ update(el, "data-href", campaign); return; }
+    if(!el.matches("a[href]")) return;
+    var allowed = false;
+    if(home){
+      allowed = !!el.closest("article.card .event-share-row > a.more") || !!el.closest(".pop-item");
+    } else {
+      if(el.closest(".top5-social, figure, nav, footer, header")) return;
+      allowed = !!el.closest("article .event-share-row, .top5-links, .also-week-card, .pop-item, #list article dd, ul.oliebollen-list, ul.oliebollen-bakeries");
+      if(campaign === "oliebollen" && el.closest(".leaflet-popup")) allowed = true;
+    }
+    if(allowed) update(el, "href", el.closest("#archive") ? "archive" : campaign);
+  }
+  function scan(root){
+    if(!root) return;
+    if(root.nodeType === 1) one(root);
+    if(root.querySelectorAll){
+      var nodes = root.querySelectorAll("a[href], .pop-item[data-href]");
+      for(var i = 0; i < nodes.length; i++) one(nodes[i]);
+    }
+  }
+  new MutationObserver(function(records){
+    for(var i = 0; i < records.length; i++){
+      var r = records[i];
+      if(r.type === "attributes") one(r.target);
+      else for(var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+    }
+  }).observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:["href", "data-href"]});
+  ["click", "auxclick", "contextmenu", "pointerdown", "focusin"].forEach(function(type){
+    window.addEventListener(type, function(ev){
+      var t = ev.target;
+      if(!t) return;
+      if(t.nodeType !== 1) t = t.parentElement;
+      if(!t || !t.closest) return;
+      one(t.closest("a[href]"));
+      one(t.closest(".pop-item[data-href]"));
+    }, true);
+  });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ scan(document); });
+  else scan(document);
+})(function makeTagger(config){
+  return function tagUrl(url, campaign){
+    if(typeof url !== "string" || !campaign) return url;
+    if(!/^(?:https?:)?\/\/[^\/?#\s]/i.test(url)) return url;
+    var parsed;
+    try { parsed = new URL(url.indexOf("//") === 0 ? "https:" + url : url); } catch(e){ return url; }
+    if(parsed.username || parsed.password) return url;
+    var host = parsed.hostname.toLowerCase().replace(/\.$/, "");
+    function on(domain){ return host === domain || host.slice(-(domain.length + 1)) === "." + domain; }
+    var i, key;
+    for(key in config.excluded){
+      var list = config.excluded[key];
+      for(i = 0; i < list.length; i++) if(on(list[i])) return url;
+    }
+    for(i = 0; i < config.denylist.length; i++) if(on(config.denylist[i])) return url;
+    if(/\.(gov|gov\.[a-z]{2})$/.test(host)) return url;
+    if(/(^|\.)google\.[a-z.]+$/.test(host) && /^\/maps(\/|$)/i.test(parsed.pathname)) return url;
+    // Direct files do not run organiser analytics, and added parameters can break signed links.
+    if(/\.(pdf|docx?|xlsx?|pptx?|zip|ics|jpe?g|png|gif|webp|mp3|mp4)$/i.test(parsed.pathname)) return url;
+
+    var hashAt = url.indexOf("#");
+    var base = hashAt === -1 ? url : url.slice(0, hashAt);
+    var fragment = hashAt === -1 ? "" : url.slice(hashAt);
+    var qAt = base.indexOf("?");
+    var query = qAt === -1 ? "" : base.slice(qAt + 1);
+    var parts = query.split(/[&;]/);
+    for(i = 0; i < parts.length; i++){
+      var name = parts[i].split("=")[0];
+      try { name = decodeURIComponent(name.replace(/\+/g, " ")); } catch(e){}
+      name = name.toLowerCase();
+      if(name.indexOf("utm_") === 0) return url;
+      if(["signature", "sig", "hmac", "x-amz-signature", "x-goog-signature"].indexOf(name) !== -1) return url;
+    }
+    var sep = "?";
+    if(qAt !== -1) sep = (query === "" || /[&;]$/.test(query)) ? "" : "&";
+    return base + sep + "utm_source=amsterdampopups&utm_medium=referral&utm_campaign=" + encodeURIComponent(campaign) + fragment;
+  };
+}, {"excluded":{"internal":["amsterdampopups.com"],"social":["instagram.com","facebook.com","fb.com","fb.me","tiktok.com","x.com","twitter.com","youtube.com","youtu.be","linkedin.com","threads.net","threads.com","bsky.app","pinterest.com","pinterest.nl","whatsapp.com","wa.me","t.me","telegram.me","linktr.ee"],"government":["amsterdam.nl","overheid.nl","rijksoverheid.nl","politie.nl","noord-holland.nl"],"maps":["maps.google.com","maps.google.nl","maps.apple.com","openstreetmap.org","goo.gl","waze.com"],"info":["iamsterdam.com","oliebollengids.nl","oliebollenkaart.nl","at5.nl","metronieuws.nl","rodi.nl"]},"denylist":["orchid-house.nl"]}, "valentines-day", false);
+</script>
+<!-- build-static:outbound-utm:end -->
 </head>
 <body>
 <a class="skip-link" href="#list">Naar de lijst</a>
@@ -791,10 +882,10 @@ function initSeasonMap(){
           <dt>Wanneer</dt><dd>za 13 feb, Vanaf 23:30 (18+)</dd>
           <dt>Waar</dt><dd>Paradiso (Grote Zaal en Kelder), Weteringschans 6-8, Amsterdam (Leidseplein, Centrum)</dd>
           <dt>Prijs</dt><dd>€17, geen lidmaatschap nodig</dd>
-          <dt>Organisator</dt><dd><a href="https://www.paradiso.nl/">Paradiso</a></dd>
+          <dt>Organisator</dt><dd><a href="https://www.paradiso.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Paradiso</a></dd>
         </dl>
         <p>Een queer Valentijnsavond in Paradiso met pophits, liefdesliedjes en guilty pleasures. Single, verliefd of met je beste vriend(in): iedereen is welkom.</p>
-        <div class="event-share-row"><a href="https://www.paradiso.nl/en/program/fpqxl-valentine-special/2918737">Details en tickets voor FPQXL Valentine Special<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="fpqxl-valentine-special-paradiso-0213" data-share-title="FPQXL Valentine Special" data-share-text="za 13 feb · Paradiso (Grote Zaal en Kelder), Weteringschans 6-8, Amsterdam" data-share-anchor="e-fpqxl-valentine-special-paradiso-0213" aria-label="FPQXL Valentine Special delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://www.paradiso.nl/en/program/fpqxl-valentine-special/2918737?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor FPQXL Valentine Special<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="fpqxl-valentine-special-paradiso-0213" data-share-title="FPQXL Valentine Special" data-share-text="za 13 feb · Paradiso (Grote Zaal en Kelder), Weteringschans 6-8, Amsterdam" data-share-anchor="e-fpqxl-valentine-special-paradiso-0213" aria-label="FPQXL Valentine Special delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-winter-of-love-valentine-special-lofi-0213" data-end="2027-02-13" data-nye-tags="nights friends-solo">
@@ -807,7 +898,7 @@ function initSeasonMap(){
           <dt>Prijs</dt><dd>€32,50 early bird, €35 regulier, €40 laatste tickets, plus €2,95 servicekosten</dd>
         </dl>
         <p>Een Valentijnseditie van Winter of Love overdag, met housemuziek van 13:00 tot 22:00 aan de Basisweg 63. De loyalty-tickets zijn uitverkocht; andere tickets zijn nog te koop.</p>
-        <div class="event-share-row"><a href="https://shop.weeztix.com/58808472-7548-11f1-8e27-d65b0659bc31?shop_code=ftcz5kwy">Details en tickets voor Winter of Love: Valentine Special<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="winter-of-love-valentine-special-lofi-0213" data-share-title="Winter of Love: Valentine Special" data-share-text="za 13 feb · Basisweg 63, Amsterdam" data-share-anchor="e-winter-of-love-valentine-special-lofi-0213" aria-label="Winter of Love: Valentine Special delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://shop.weeztix.com/58808472-7548-11f1-8e27-d65b0659bc31?shop_code=ftcz5kwy&amp;utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor Winter of Love: Valentine Special<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="winter-of-love-valentine-special-lofi-0213" data-share-title="Winter of Love: Valentine Special" data-share-text="za 13 feb · Basisweg 63, Amsterdam" data-share-anchor="e-winter-of-love-valentine-special-lofi-0213" aria-label="Winter of Love: Valentine Special delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-paint-partner-portrait-zoku-0213" data-end="2027-02-13" data-nye-tags="creative date-night">
@@ -818,10 +909,10 @@ function initSeasonMap(){
           <dt>Wanneer</dt><dd>za 13 feb, 14:00–17:00</dd>
           <dt>Waar</dt><dd>Zoku Amsterdam (dakterras), Weesperstraat 105, Amsterdam (Weesperbuurt, Centrum)</dd>
           <dt>Prijs</dt><dd>€100–110</dd>
-          <dt>Organisator</dt><dd><a href="https://www.eventbrite.nl/o/art-sky-115591549231">Art &amp; Sky</a></dd>
+          <dt>Organisator</dt><dd><a href="https://www.eventbrite.nl/o/art-sky-115591549231?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Art &amp; Sky</a></dd>
         </dl>
         <p>Een begeleide schilderworkshop van drie uur op het dak van Zoku, waar je een portret van je partner schildert op acryldoek. Ervaring is niet nodig, en je kunt tijdens het schilderen een drankje nemen.</p>
-        <div class="event-share-row"><a href="https://www.eventbrite.nl/e/tickets-special-valentine-3h00-paint-your-partner-portrait-zoku-amsterdam-2005991244813">Details en tickets voor Paint Your Partner Portrait at Zoku<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="paint-partner-portrait-zoku-0213" data-share-title="Paint Your Partner Portrait at Zoku" data-share-text="za 13 feb · Zoku Amsterdam (dakterras), Weesperstraat 105, Amsterdam" data-share-anchor="e-paint-partner-portrait-zoku-0213" aria-label="Paint Your Partner Portrait at Zoku delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://www.eventbrite.nl/e/tickets-special-valentine-3h00-paint-your-partner-portrait-zoku-amsterdam-2005991244813?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor Paint Your Partner Portrait at Zoku<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="paint-partner-portrait-zoku-0213" data-share-title="Paint Your Partner Portrait at Zoku" data-share-text="za 13 feb · Zoku Amsterdam (dakterras), Weesperstraat 105, Amsterdam" data-share-anchor="e-paint-partner-portrait-zoku-0213" aria-label="Paint Your Partner Portrait at Zoku delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-valentine-soap-making-czaar-peterstraat-0214" data-end="2027-02-14" data-nye-tags="creative date-night friends-solo">
@@ -832,10 +923,10 @@ function initSeasonMap(){
           <dt>Wanneer</dt><dd>zo 14 feb, 11:00–13:00</dd>
           <dt>Waar</dt><dd>Czaar Peterstraat 74, Amsterdam (Czaar Peterbuurt, Centrum)</dd>
           <dt>Prijs</dt><dd>€40–45</dd>
-          <dt>Organisator</dt><dd><a href="https://www.eventbrite.nl/o/farah-79939848113">Farah</a></dd>
+          <dt>Organisator</dt><dd><a href="https://www.eventbrite.nl/o/farah-79939848113?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Farah</a></dd>
         </dl>
         <p>Een workshop van twee uur waarin je zelf twee zeepjes maakt, met keuze uit meer dan 20 geuren. Kom met je partner, een vriend(in) of alleen.</p>
-        <div class="event-share-row"><a href="https://www.eventbrite.nl/e/valentines-special-soap-making-workshop-tickets-2005080345288">Details en tickets voor Valentine&#39;s Special: Soap Making Workshop<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-soap-making-czaar-peterstraat-0214" data-share-title="Valentine&#39;s Special: Soap Making Workshop" data-share-text="zo 14 feb · Czaar Peterstraat 74, Amsterdam" data-share-anchor="e-valentine-soap-making-czaar-peterstraat-0214" aria-label="Valentine&#39;s Special: Soap Making Workshop delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://www.eventbrite.nl/e/valentines-special-soap-making-workshop-tickets-2005080345288?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor Valentine&#39;s Special: Soap Making Workshop<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-soap-making-czaar-peterstraat-0214" data-share-title="Valentine&#39;s Special: Soap Making Workshop" data-share-text="zo 14 feb · Czaar Peterstraat 74, Amsterdam" data-share-anchor="e-valentine-soap-making-czaar-peterstraat-0214" aria-label="Valentine&#39;s Special: Soap Making Workshop delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-valentine-jar-coaster-czaar-peterstraat-0214" data-end="2027-02-14" data-nye-tags="creative date-night friends-solo">
@@ -846,10 +937,10 @@ function initSeasonMap(){
           <dt>Wanneer</dt><dd>zo 14 feb, 14:00–16:00</dd>
           <dt>Waar</dt><dd>Czaar Peterstraat 74, Amsterdam (Czaar Peterbuurt, Centrum)</dd>
           <dt>Prijs</dt><dd>€35–40</dd>
-          <dt>Organisator</dt><dd><a href="https://www.eventbrite.nl/o/farah-79939848113">Farah</a></dd>
+          <dt>Organisator</dt><dd><a href="https://www.eventbrite.nl/o/farah-79939848113?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Farah</a></dd>
         </dl>
         <p>Een workshop van twee uur met Jesmonite, waarin je een gemarmerd onderzetter en een klein potje giet in kleuren naar keuze. Beginners zijn welkom en alle materialen zijn inbegrepen.</p>
-        <div class="event-share-row"><a href="https://www.eventbrite.nl/e/valentines-special-make-your-own-jar-coaster-workshop-tickets-2005080481696">Details en tickets voor Valentine&#39;s Special: Jar &amp; Coaster Workshop<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-jar-coaster-czaar-peterstraat-0214" data-share-title="Valentine&#39;s Special: Jar &amp; Coaster Workshop" data-share-text="zo 14 feb · Czaar Peterstraat 74, Amsterdam" data-share-anchor="e-valentine-jar-coaster-czaar-peterstraat-0214" aria-label="Valentine&#39;s Special: Jar &amp; Coaster Workshop delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://www.eventbrite.nl/e/valentines-special-make-your-own-jar-coaster-workshop-tickets-2005080481696?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor Valentine&#39;s Special: Jar &amp; Coaster Workshop<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-jar-coaster-czaar-peterstraat-0214" data-share-title="Valentine&#39;s Special: Jar &amp; Coaster Workshop" data-share-text="zo 14 feb · Czaar Peterstraat 74, Amsterdam" data-share-anchor="e-valentine-jar-coaster-czaar-peterstraat-0214" aria-label="Valentine&#39;s Special: Jar &amp; Coaster Workshop delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-valentine-botanical-perfume-wildernis-0214" data-end="2027-02-14" data-nye-tags="creative date-night">
@@ -860,10 +951,10 @@ function initSeasonMap(){
           <dt>Wanneer</dt><dd>zo 14 feb, 18:00–20:30</dd>
           <dt>Waar</dt><dd>Wildernis, Bilderdijkstraat 165F, Amsterdam (Oud-West, West)</dd>
           <dt>Prijs</dt><dd>€165,80 per ticket, geldig voor twee personen</dd>
-          <dt>Organisator</dt><dd><a href="https://hipsy.nl/event/274182-valentijnsspecial-samen-een-botanisch-parfum-maken">Ava Botanica</a></dd>
+          <dt>Organisator</dt><dd><a href="https://hipsy.nl/event/274182-valentijnsspecial-samen-een-botanisch-parfum-maken?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Ava Botanica</a></dd>
         </dl>
         <p>Ava Botanica begeleidt jullie bij het samen maken van een natuurlijke parfum bij Wildernis, tussen de planten, met thee en muziek. Jullie nemen allebei een flesje van 15 ml met dezelfde geur mee, of delen één fles van 30 ml.</p>
-        <div class="event-share-row"><a href="https://hipsy.nl/event/274182-valentijnsspecial-samen-een-botanisch-parfum-maken">Details en tickets voor Valentine&#39;s Special: Make a Botanical Perfume Together<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-botanical-perfume-wildernis-0214" data-share-title="Valentine&#39;s Special: Make a Botanical Perfume Together" data-share-text="zo 14 feb · Wildernis, Bilderdijkstraat 165F, Amsterdam" data-share-anchor="e-valentine-botanical-perfume-wildernis-0214" aria-label="Valentine&#39;s Special: Make a Botanical Perfume Together delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://hipsy.nl/event/274182-valentijnsspecial-samen-een-botanisch-parfum-maken?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor Valentine&#39;s Special: Make a Botanical Perfume Together<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-botanical-perfume-wildernis-0214" data-share-title="Valentine&#39;s Special: Make a Botanical Perfume Together" data-share-text="zo 14 feb · Wildernis, Bilderdijkstraat 165F, Amsterdam" data-share-anchor="e-valentine-botanical-perfume-wildernis-0214" aria-label="Valentine&#39;s Special: Make a Botanical Perfume Together delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-valentine-classics-at-the-movies-concertgebouw-0214" data-end="2027-02-14" data-nye-tags="concerts date-night">
@@ -874,10 +965,10 @@ function initSeasonMap(){
           <dt>Wanneer</dt><dd>zo 14 feb, 20:15–22:15</dd>
           <dt>Waar</dt><dd>Het Concertgebouw (Grote Zaal), Concertgebouwplein 10, Amsterdam (Museumplein, Zuid)</dd>
           <dt>Prijs</dt><dd>€29–59 inclusief drankjes, plus €5 servicekosten per bestelling</dd>
-          <dt>Organisator</dt><dd><a href="https://www.concertgebouw.nl/">Het Concertgebouw</a></dd>
+          <dt>Organisator</dt><dd><a href="https://www.concertgebouw.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Het Concertgebouw</a></dd>
         </dl>
         <p>Het Göttinger Symphonie Orchester speelt filmmuziek over de liefde in de Grote Zaal, onder leiding van Nicholas Milton. De films zelf worden niet getoond.</p>
-        <div class="event-share-row"><a href="https://www.concertgebouw.nl/en/concerts/43714220-valentine-classics-at-the-movies">Details en tickets voor Valentine Classics at the Movies<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-classics-at-the-movies-concertgebouw-0214" data-share-title="Valentine Classics at the Movies" data-share-text="zo 14 feb · Het Concertgebouw (Grote Zaal), Concertgebouwplein 10, Amsterdam" data-share-anchor="e-valentine-classics-at-the-movies-concertgebouw-0214" aria-label="Valentine Classics at the Movies delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://www.concertgebouw.nl/en/concerts/43714220-valentine-classics-at-the-movies?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor Valentine Classics at the Movies<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="valentine-classics-at-the-movies-concertgebouw-0214" data-share-title="Valentine Classics at the Movies" data-share-text="zo 14 feb · Het Concertgebouw (Grote Zaal), Concertgebouwplein 10, Amsterdam" data-share-anchor="e-valentine-classics-at-the-movies-concertgebouw-0214" aria-label="Valentine Classics at the Movies delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
     <li id="e-love-you-madly-concertgebouw-0214" data-end="2027-02-14" data-nye-tags="concerts date-night">
@@ -888,10 +979,10 @@ function initSeasonMap(){
           <dt>Wanneer</dt><dd>zo 14 feb, 20:15–22:00</dd>
           <dt>Waar</dt><dd>Het Concertgebouw (Kleine Zaal), Concertgebouwplein 10, Amsterdam (Museumplein, Zuid)</dd>
           <dt>Prijs</dt><dd>€27–29, plus €5 servicekosten per bestelling</dd>
-          <dt>Organisator</dt><dd><a href="https://www.concertgebouw.nl/">Het Concertgebouw</a></dd>
+          <dt>Organisator</dt><dd><a href="https://www.concertgebouw.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Het Concertgebouw</a></dd>
         </dl>
         <p>Drie Nederlandse jazzacts in de Kleine Zaal: het Ben van Gelder Trio, pianist Evan van der Feen met zangeres Carolina Gemmell en basklarinettist Joris Roelofs.</p>
-        <div class="event-share-row"><a href="https://www.concertgebouw.nl/en/concerts/46330238-love-you-madly---celebrate-valentine-in-the-concertgebouw">Details en tickets voor Love You Madly: Valentine&#39;s jazz at the Concertgebouw<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="love-you-madly-concertgebouw-0214" data-share-title="Love You Madly: Valentine&#39;s jazz at the Concertgebouw" data-share-text="zo 14 feb · Het Concertgebouw (Kleine Zaal), Concertgebouwplein 10, Amsterdam" data-share-anchor="e-love-you-madly-concertgebouw-0214" aria-label="Love You Madly: Valentine&#39;s jazz at the Concertgebouw delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><a href="https://www.concertgebouw.nl/en/concerts/46330238-love-you-madly---celebrate-valentine-in-the-concertgebouw?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=valentines-day">Details en tickets voor Love You Madly: Valentine&#39;s jazz at the Concertgebouw<span class="sr-only"> (site van de organisator)</span></a><button type="button" class="event-share" data-share-id="love-you-madly-concertgebouw-0214" data-share-title="Love You Madly: Valentine&#39;s jazz at the Concertgebouw" data-share-text="zo 14 feb · Het Concertgebouw (Kleine Zaal), Concertgebouwplein 10, Amsterdam" data-share-anchor="e-love-you-madly-concertgebouw-0214" aria-label="Love You Madly: Valentine&#39;s jazz at the Concertgebouw delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
       </article>
     </li>
   </ol>

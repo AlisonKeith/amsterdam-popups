@@ -196,49 +196,6 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
    "@type": "ListItem",
    "position": 1,
    "item": {
-    "@type": "EducationEvent",
-    "name": "Pendulum Painting bij Treehouse NDSM",
-    "keywords": "Workshops, Gezin & Kids, Kunst & Design",
-    "description": "Kinderen bouwen een slingerende verfslinger en zien hoe die lussen en spiralen tekent, in een kunst- en wetenschapsworkshop van één ochtend.",
-    "url": "https://www.treehousendsm.com/agenda/pendulum-painting",
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-     "@type": "Place",
-     "name": "Treehouse NDSM",
-     "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "T.T. Neveritaweg 57",
-      "addressLocality": "Amsterdam",
-      "addressCountry": "NL"
-     },
-     "geo": {
-      "@type": "GeoCoordinates",
-      "latitude": 52.4014147,
-      "longitude": 4.8955264
-     }
-    },
-    "startDate": "2026-12-29T11:00:00+01:00",
-    "endDate": "2026-12-29T12:30:00+01:00",
-    "organizer": {
-     "@type": "Organization",
-     "name": "Treehouse NDSM",
-     "url": "https://www.treehousendsm.com/"
-    },
-    "offers": {
-     "@type": "Offer",
-     "price": "30",
-     "priceCurrency": "EUR",
-     "url": "https://www.treehousendsm.com/agenda/pendulum-painting",
-     "availability": "https://schema.org/InStock",
-     "description": "€30; €5 met Stadspas"
-    }
-   }
-  },
-  {
-   "@type": "ListItem",
-   "position": 2,
-   "item": {
     "@type": "SportsEvent",
     "name": "Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel",
     "keywords": "Actief & Buiten",
@@ -280,7 +237,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
   },
   {
    "@type": "ListItem",
-   "position": 3,
+   "position": 2,
    "item": {
     "@type": "SaleEvent",
     "name": "Pakje Kunst-pop-upwinkel bij Bunk",
@@ -323,7 +280,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
   },
   {
    "@type": "ListItem",
-   "position": 4,
+   "position": 3,
    "item": {
     "@type": "SaleEvent",
     "name": "ALF Avondmarkt (The Food Line-up)",
@@ -366,7 +323,7 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
   },
   {
    "@type": "ListItem",
-   "position": 5,
+   "position": 4,
    "item": {
     "@type": "MusicEvent",
     "name": "Nieuwjaarsconcert: Yulianna Beziazychna (piano)",
@@ -405,6 +362,49 @@ p{margin:0 0 8px} footer{border-top:1px solid var(--line);margin:0;padding:16px 
      "description": "€28,50 incl. een glas prosecco"
     }
    }
+  },
+  {
+   "@type": "ListItem",
+   "position": 5,
+   "item": {
+    "@type": "VisualArtsEvent",
+    "name": "Between Here and Evermore",
+    "keywords": "Kunst & Design",
+    "description": "Buitenexpositie met foto's van negen vrouwen die een kind verloren, geopend op Wereldlichtjesdag met kaarsen om 19:00.",
+    "url": "https://amstel1.nl/agenda/between-here-and-evermore/",
+    "eventStatus": "https://schema.org/EventScheduled",
+    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+    "location": {
+     "@type": "Place",
+     "name": "De Lichtstraat",
+     "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Waterlooplein 4C",
+      "addressLocality": "Amsterdam",
+      "addressCountry": "NL"
+     },
+     "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 52.3677,
+      "longitude": 4.9002
+     }
+    },
+    "startDate": "2026-12-28",
+    "endDate": "2027-01-03",
+    "organizer": {
+     "@type": "Organization",
+     "name": "Amstel1",
+     "url": "https://amstel1.nl/"
+    },
+    "offers": {
+     "@type": "Offer",
+     "price": "0",
+     "priceCurrency": "EUR",
+     "url": "https://amstel1.nl/agenda/between-here-and-evermore/",
+     "availability": "https://schema.org/InStock",
+     "description": "Gratis"
+    }
+   }
   }
  ]
 }
@@ -432,6 +432,97 @@ button.event-share{flex:none}
 </style>
 <noscript><style>button.event-share{display:none}</style></noscript>
 <!-- build-static:event-share-css:end -->
+<!-- build-static:outbound-utm:start -->
+<script>
+(function browser(makeTagger, config, campaign, home){
+  var tagUrl = makeTagger(config);
+  function update(a, attr, name){
+    var before = a.getAttribute(attr);
+    if(before === null) return;
+    var after = tagUrl(before, name);
+    if(after !== before) a.setAttribute(attr, after);
+  }
+  function one(el){
+    if(!el || el.nodeType !== 1) return;
+    if(el.matches(".pop-item[data-href]")){ update(el, "data-href", campaign); return; }
+    if(!el.matches("a[href]")) return;
+    var allowed = false;
+    if(home){
+      allowed = !!el.closest("article.card .event-share-row > a.more") || !!el.closest(".pop-item");
+    } else {
+      if(el.closest(".top5-social, figure, nav, footer, header")) return;
+      allowed = !!el.closest("article .event-share-row, .top5-links, .also-week-card, .pop-item, #list article dd, ul.oliebollen-list, ul.oliebollen-bakeries");
+      if(campaign === "oliebollen" && el.closest(".leaflet-popup")) allowed = true;
+    }
+    if(allowed) update(el, "href", el.closest("#archive") ? "archive" : campaign);
+  }
+  function scan(root){
+    if(!root) return;
+    if(root.nodeType === 1) one(root);
+    if(root.querySelectorAll){
+      var nodes = root.querySelectorAll("a[href], .pop-item[data-href]");
+      for(var i = 0; i < nodes.length; i++) one(nodes[i]);
+    }
+  }
+  new MutationObserver(function(records){
+    for(var i = 0; i < records.length; i++){
+      var r = records[i];
+      if(r.type === "attributes") one(r.target);
+      else for(var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+    }
+  }).observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:["href", "data-href"]});
+  ["click", "auxclick", "contextmenu", "pointerdown", "focusin"].forEach(function(type){
+    window.addEventListener(type, function(ev){
+      var t = ev.target;
+      if(!t) return;
+      if(t.nodeType !== 1) t = t.parentElement;
+      if(!t || !t.closest) return;
+      one(t.closest("a[href]"));
+      one(t.closest(".pop-item[data-href]"));
+    }, true);
+  });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ scan(document); });
+  else scan(document);
+})(function makeTagger(config){
+  return function tagUrl(url, campaign){
+    if(typeof url !== "string" || !campaign) return url;
+    if(!/^(?:https?:)?\/\/[^\/?#\s]/i.test(url)) return url;
+    var parsed;
+    try { parsed = new URL(url.indexOf("//") === 0 ? "https:" + url : url); } catch(e){ return url; }
+    if(parsed.username || parsed.password) return url;
+    var host = parsed.hostname.toLowerCase().replace(/\.$/, "");
+    function on(domain){ return host === domain || host.slice(-(domain.length + 1)) === "." + domain; }
+    var i, key;
+    for(key in config.excluded){
+      var list = config.excluded[key];
+      for(i = 0; i < list.length; i++) if(on(list[i])) return url;
+    }
+    for(i = 0; i < config.denylist.length; i++) if(on(config.denylist[i])) return url;
+    if(/\.(gov|gov\.[a-z]{2})$/.test(host)) return url;
+    if(/(^|\.)google\.[a-z.]+$/.test(host) && /^\/maps(\/|$)/i.test(parsed.pathname)) return url;
+    // Direct files do not run organiser analytics, and added parameters can break signed links.
+    if(/\.(pdf|docx?|xlsx?|pptx?|zip|ics|jpe?g|png|gif|webp|mp3|mp4)$/i.test(parsed.pathname)) return url;
+
+    var hashAt = url.indexOf("#");
+    var base = hashAt === -1 ? url : url.slice(0, hashAt);
+    var fragment = hashAt === -1 ? "" : url.slice(hashAt);
+    var qAt = base.indexOf("?");
+    var query = qAt === -1 ? "" : base.slice(qAt + 1);
+    var parts = query.split(/[&;]/);
+    for(i = 0; i < parts.length; i++){
+      var name = parts[i].split("=")[0];
+      try { name = decodeURIComponent(name.replace(/\+/g, " ")); } catch(e){}
+      name = name.toLowerCase();
+      if(name.indexOf("utm_") === 0) return url;
+      if(["signature", "sig", "hmac", "x-amz-signature", "x-goog-signature"].indexOf(name) !== -1) return url;
+    }
+    var sep = "?";
+    if(qAt !== -1) sep = (query === "" || /[&;]$/.test(query)) ? "" : "&";
+    return base + sep + "utm_source=amsterdampopups&utm_medium=referral&utm_campaign=" + encodeURIComponent(campaign) + fragment;
+  };
+}, {"excluded":{"internal":["amsterdampopups.com"],"social":["instagram.com","facebook.com","fb.com","fb.me","tiktok.com","x.com","twitter.com","youtube.com","youtu.be","linkedin.com","threads.net","threads.com","bsky.app","pinterest.com","pinterest.nl","whatsapp.com","wa.me","t.me","telegram.me","linktr.ee"],"government":["amsterdam.nl","overheid.nl","rijksoverheid.nl","politie.nl","noord-holland.nl"],"maps":["maps.google.com","maps.google.nl","maps.apple.com","openstreetmap.org","goo.gl","waze.com"],"info":["iamsterdam.com","oliebollengids.nl","oliebollenkaart.nl","at5.nl","metronieuws.nl","rodi.nl"]},"denylist":["orchid-house.nl"]}, "unmissable", false);
+</script>
+<!-- build-static:outbound-utm:end -->
 </head>
 <body class="top5-page">
 <a class="skip-link" href="#unmissable">Naar de lijst</a>
@@ -539,28 +630,11 @@ button.event-share{flex:none}
   <p class="top5-week" id="top5-week">28 dec – 3 jan</p>
 
   <ol class="top5-picks" id="top5-picks">
-    <li id="e-pendulum-painting-treehouse-1229">
-      <article class="top5-card">
-        
-        <div class="top5-card-head">
-          <span class="top5-card-num" aria-hidden="true">1</span>
-          <h2>Pendulum Painting bij Treehouse NDSM</h2>
-        </div>
-        <div class="top5-facts">
-          <p><span class="top5-k">Waar</span> Treehouse NDSM, een kunstenaarsstudio op NDSM</p>
-          <p><span class="top5-k">Wanneer</span> di 29 dec · 11:00–12:30</p>
-          <p><span class="top5-k">Prijs</span> €30; €5 met Stadspas</p>
-        </div>
-        <p class="top5-why">Kinderen bouwen een slingerende verfslinger en zien hoe die lussen en spiralen tekent, in een kunst- en wetenschapsworkshop van één ochtend.</p>
-        <div class="event-share-row"><p class="top5-links"><a href="https://www.treehousendsm.com/agenda/pendulum-painting" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-pendulum-painting-treehouse-1229">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="pendulum-painting-treehouse-1229" data-share-title="Pendulum Painting bij Treehouse NDSM" data-share-text="di 29 dec · Treehouse NDSM, een kunstenaarsstudio op NDSM" data-share-anchor="e-pendulum-painting-treehouse-1229" aria-label="Pendulum Painting bij Treehouse NDSM delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
-        
-      </article>
-    </li>
     <li id="e-ceuvel-nieuwjaarsduik-winterdip-0103">
       <article class="top5-card">
         
         <div class="top5-card-head">
-          <span class="top5-card-num" aria-hidden="true">2</span>
+          <span class="top5-card-num" aria-hidden="true">1</span>
           <h2>Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel</h2>
         </div>
         <div class="top5-facts">
@@ -569,7 +643,7 @@ button.event-share{flex:none}
           <p><span class="top5-k">Prijs</span> Gratis; vooraf aanmelden</p>
         </div>
         <p class="top5-why">Een nieuwjaarsduik in het kanaal bij De Ceuvel, voor wie het jaar fris wil beginnen.</p>
-        <div class="event-share-row"><p class="top5-links"><a href="https://deceuvel.nl/nl/event/nieuwjaarsduik-winterdip-2027/" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-ceuvel-nieuwjaarsduik-winterdip-0103">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="ceuvel-nieuwjaarsduik-winterdip-0103" data-share-title="Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel" data-share-text="zo 3 jan · De Ceuvel, het woonbootpark in Buiksloterham" data-share-anchor="e-ceuvel-nieuwjaarsduik-winterdip-0103" aria-label="Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><p class="top5-links"><a href="https://deceuvel.nl/nl/event/nieuwjaarsduik-winterdip-2027/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=unmissable" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-ceuvel-nieuwjaarsduik-winterdip-0103">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="ceuvel-nieuwjaarsduik-winterdip-0103" data-share-title="Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel" data-share-text="zo 3 jan · De Ceuvel, het woonbootpark in Buiksloterham" data-share-anchor="e-ceuvel-nieuwjaarsduik-winterdip-0103" aria-label="Nieuwjaarsduik: Winterdip 2027 bij De Ceuvel delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
         
       </article>
     </li>
@@ -577,7 +651,7 @@ button.event-share{flex:none}
       <article class="top5-card">
         
         <div class="top5-card-head">
-          <span class="top5-card-num" aria-hidden="true">3</span>
+          <span class="top5-card-num" aria-hidden="true">2</span>
           <h2>Pakje Kunst-pop-upwinkel bij Bunk</h2>
         </div>
         <div class="top5-facts">
@@ -586,7 +660,7 @@ button.event-share{flex:none}
           <p><span class="top5-k">Prijs</span> Gratis kijken</p>
         </div>
         <p class="top5-why">Kunstwerkjes van zakformaat van lokale kunstenaars, als souvenir of cadeau aan de bar van Bunk.</p>
-        <div class="event-share-row"><p class="top5-links"><a href="https://wearebunk.com/events/pakje-kunst-pop-up-shop-amsterdam/" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-bunk-pakje-kunst-1228">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="bunk-pakje-kunst-1228" data-share-title="Pakje Kunst-pop-upwinkel bij Bunk" data-share-text="dagelijks, ma 28 – do 31 dec (laatste dag do 31 dec) · Bunk, het hotel in een voormalige kerk in Noord" data-share-anchor="e-bunk-pakje-kunst-1228" aria-label="Pakje Kunst-pop-upwinkel bij Bunk delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><p class="top5-links"><a href="https://wearebunk.com/events/pakje-kunst-pop-up-shop-amsterdam/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=unmissable" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-bunk-pakje-kunst-1228">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="bunk-pakje-kunst-1228" data-share-title="Pakje Kunst-pop-upwinkel bij Bunk" data-share-text="dagelijks, ma 28 – do 31 dec (laatste dag do 31 dec) · Bunk, het hotel in een voormalige kerk in Noord" data-share-anchor="e-bunk-pakje-kunst-1228" aria-label="Pakje Kunst-pop-upwinkel bij Bunk delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
         
       </article>
     </li>
@@ -594,7 +668,7 @@ button.event-share{flex:none}
       <article class="top5-card">
         
         <div class="top5-card-head">
-          <span class="top5-card-num" aria-hidden="true">4</span>
+          <span class="top5-card-num" aria-hidden="true">3</span>
           <h2>ALF Avondmarkt (The Food Line-up)</h2>
         </div>
         <div class="top5-facts">
@@ -603,7 +677,7 @@ button.event-share{flex:none}
           <p><span class="top5-k">Prijs</span> Gratis entree</p>
         </div>
         <p class="top5-why">Een overdekte streetfoodmarkt, een goede stop voor of na een wandeling langs de kunstwerken van het Amsterdam Light Festival.</p>
-        <div class="event-share-row"><p class="top5-links"><a href="https://amstel1.nl/agenda/avondmarkt-1-januari/" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-alf-avondmarkt-amstel1-0102">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="alf-avondmarkt-amstel1-0102" data-share-title="ALF Avondmarkt (The Food Line-up)" data-share-text="za 2 jan · De Lichtstraat van Amstel1, Waterlooplein" data-share-anchor="e-alf-avondmarkt-amstel1-0102" aria-label="ALF Avondmarkt (The Food Line-up) delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><p class="top5-links"><a href="https://amstel1.nl/agenda/avondmarkt-1-januari/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=unmissable" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-alf-avondmarkt-amstel1-0102">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="alf-avondmarkt-amstel1-0102" data-share-title="ALF Avondmarkt (The Food Line-up)" data-share-text="za 2 jan · De Lichtstraat van Amstel1, Waterlooplein" data-share-anchor="e-alf-avondmarkt-amstel1-0102" aria-label="ALF Avondmarkt (The Food Line-up) delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
         
       </article>
     </li>
@@ -611,7 +685,7 @@ button.event-share{flex:none}
       <article class="top5-card">
         
         <div class="top5-card-head">
-          <span class="top5-card-num" aria-hidden="true">5</span>
+          <span class="top5-card-num" aria-hidden="true">4</span>
           <h2>Nieuwjaarsconcert: Yulianna Beziazychna (piano)</h2>
         </div>
         <div class="top5-facts">
@@ -620,7 +694,24 @@ button.event-share{flex:none}
           <p><span class="top5-k">Prijs</span> €28,50 incl. een glas prosecco</p>
         </div>
         <p class="top5-why">Een nieuwjaarspianorecital door Yulianna Beziazychna in een van de kleinste concertzalen van de stad.</p>
-        <div class="event-share-row"><p class="top5-links"><a href="https://geelvinck.nl/concerten-en-events/nieuwjaarsconcert-met-pianiste-yulianna-beziazychna/" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-pianola-nieuwjaarsconcert-beziazychna-0103">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="pianola-nieuwjaarsconcert-beziazychna-0103" data-share-title="Nieuwjaarsconcert: Yulianna Beziazychna (piano)" data-share-text="zo 3 jan · Het Pianola Museum in de Jordaan" data-share-anchor="e-pianola-nieuwjaarsconcert-beziazychna-0103" aria-label="Nieuwjaarsconcert: Yulianna Beziazychna (piano) delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        <div class="event-share-row"><p class="top5-links"><a href="https://geelvinck.nl/concerten-en-events/nieuwjaarsconcert-met-pianiste-yulianna-beziazychna/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=unmissable" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-pianola-nieuwjaarsconcert-beziazychna-0103">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="pianola-nieuwjaarsconcert-beziazychna-0103" data-share-title="Nieuwjaarsconcert: Yulianna Beziazychna (piano)" data-share-text="zo 3 jan · Het Pianola Museum in de Jordaan" data-share-anchor="e-pianola-nieuwjaarsconcert-beziazychna-0103" aria-label="Nieuwjaarsconcert: Yulianna Beziazychna (piano) delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
+        
+      </article>
+    </li>
+    <li id="e-amstel1-between-here-and-evermore-1228">
+      <article class="top5-card">
+        
+        <div class="top5-card-head">
+          <span class="top5-card-num" aria-hidden="true">5</span>
+          <h2>Between Here and Evermore</h2>
+        </div>
+        <div class="top5-facts">
+          <p><span class="top5-k">Waar</span> De Lichtstraat, Amstel1, Waterlooplein 4C, Amsterdam</p>
+          <p><span class="top5-k">Wanneer</span> dagelijks, ma 28 dec – zo 3 jan (laatste dag zo 3 jan) · Tijdens de openingstijden van Amstel1</p>
+          <p><span class="top5-k">Prijs</span> Gratis</p>
+        </div>
+        <p class="top5-why">Buitenexpositie met foto&#39;s van negen vrouwen die een kind verloren, geopend op Wereldlichtjesdag met kaarsen om 19:00.</p>
+        <div class="event-share-row"><p class="top5-links"><a href="https://amstel1.nl/agenda/between-here-and-evermore/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=unmissable" rel="noopener">Details en tickets<span class="sr-only"> (pagina van de organisator)</span></a><a href="/nl/#e-amstel1-between-here-and-evermore-1228">Volledige vermelding in de gids van deze week</a></p><button type="button" class="event-share" data-share-id="amstel1-between-here-and-evermore-1228" data-share-title="Between Here and Evermore" data-share-text="dagelijks, ma 28 dec – zo 3 jan (laatste dag zo 3 jan) · De Lichtstraat, Amstel1, Waterlooplein 4C, Amsterdam" data-share-anchor="e-amstel1-between-here-and-evermore-1228" aria-label="Between Here and Evermore delen"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Delen</span></button></div>
         
       </article>
     </li>

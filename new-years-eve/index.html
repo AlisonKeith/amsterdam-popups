@@ -1581,6 +1581,97 @@ button.event-share{flex:none}
 </style>
 <noscript><style>button.event-share{display:none}</style></noscript>
 <!-- build-static:event-share-css:end -->
+<!-- build-static:outbound-utm:start -->
+<script>
+(function browser(makeTagger, config, campaign, home){
+  var tagUrl = makeTagger(config);
+  function update(a, attr, name){
+    var before = a.getAttribute(attr);
+    if(before === null) return;
+    var after = tagUrl(before, name);
+    if(after !== before) a.setAttribute(attr, after);
+  }
+  function one(el){
+    if(!el || el.nodeType !== 1) return;
+    if(el.matches(".pop-item[data-href]")){ update(el, "data-href", campaign); return; }
+    if(!el.matches("a[href]")) return;
+    var allowed = false;
+    if(home){
+      allowed = !!el.closest("article.card .event-share-row > a.more") || !!el.closest(".pop-item");
+    } else {
+      if(el.closest(".top5-social, figure, nav, footer, header")) return;
+      allowed = !!el.closest("article .event-share-row, .top5-links, .also-week-card, .pop-item, #list article dd, ul.oliebollen-list, ul.oliebollen-bakeries");
+      if(campaign === "oliebollen" && el.closest(".leaflet-popup")) allowed = true;
+    }
+    if(allowed) update(el, "href", el.closest("#archive") ? "archive" : campaign);
+  }
+  function scan(root){
+    if(!root) return;
+    if(root.nodeType === 1) one(root);
+    if(root.querySelectorAll){
+      var nodes = root.querySelectorAll("a[href], .pop-item[data-href]");
+      for(var i = 0; i < nodes.length; i++) one(nodes[i]);
+    }
+  }
+  new MutationObserver(function(records){
+    for(var i = 0; i < records.length; i++){
+      var r = records[i];
+      if(r.type === "attributes") one(r.target);
+      else for(var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+    }
+  }).observe(document, {childList:true, subtree:true, attributes:true, attributeFilter:["href", "data-href"]});
+  ["click", "auxclick", "contextmenu", "pointerdown", "focusin"].forEach(function(type){
+    window.addEventListener(type, function(ev){
+      var t = ev.target;
+      if(!t) return;
+      if(t.nodeType !== 1) t = t.parentElement;
+      if(!t || !t.closest) return;
+      one(t.closest("a[href]"));
+      one(t.closest(".pop-item[data-href]"));
+    }, true);
+  });
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ scan(document); });
+  else scan(document);
+})(function makeTagger(config){
+  return function tagUrl(url, campaign){
+    if(typeof url !== "string" || !campaign) return url;
+    if(!/^(?:https?:)?\/\/[^\/?#\s]/i.test(url)) return url;
+    var parsed;
+    try { parsed = new URL(url.indexOf("//") === 0 ? "https:" + url : url); } catch(e){ return url; }
+    if(parsed.username || parsed.password) return url;
+    var host = parsed.hostname.toLowerCase().replace(/\.$/, "");
+    function on(domain){ return host === domain || host.slice(-(domain.length + 1)) === "." + domain; }
+    var i, key;
+    for(key in config.excluded){
+      var list = config.excluded[key];
+      for(i = 0; i < list.length; i++) if(on(list[i])) return url;
+    }
+    for(i = 0; i < config.denylist.length; i++) if(on(config.denylist[i])) return url;
+    if(/\.(gov|gov\.[a-z]{2})$/.test(host)) return url;
+    if(/(^|\.)google\.[a-z.]+$/.test(host) && /^\/maps(\/|$)/i.test(parsed.pathname)) return url;
+    // Direct files do not run organiser analytics, and added parameters can break signed links.
+    if(/\.(pdf|docx?|xlsx?|pptx?|zip|ics|jpe?g|png|gif|webp|mp3|mp4)$/i.test(parsed.pathname)) return url;
+
+    var hashAt = url.indexOf("#");
+    var base = hashAt === -1 ? url : url.slice(0, hashAt);
+    var fragment = hashAt === -1 ? "" : url.slice(hashAt);
+    var qAt = base.indexOf("?");
+    var query = qAt === -1 ? "" : base.slice(qAt + 1);
+    var parts = query.split(/[&;]/);
+    for(i = 0; i < parts.length; i++){
+      var name = parts[i].split("=")[0];
+      try { name = decodeURIComponent(name.replace(/\+/g, " ")); } catch(e){}
+      name = name.toLowerCase();
+      if(name.indexOf("utm_") === 0) return url;
+      if(["signature", "sig", "hmac", "x-amz-signature", "x-goog-signature"].indexOf(name) !== -1) return url;
+    }
+    var sep = "?";
+    if(qAt !== -1) sep = (query === "" || /[&;]$/.test(query)) ? "" : "&";
+    return base + sep + "utm_source=amsterdampopups&utm_medium=referral&utm_campaign=" + encodeURIComponent(campaign) + fragment;
+  };
+}, {"excluded":{"internal":["amsterdampopups.com"],"social":["instagram.com","facebook.com","fb.com","fb.me","tiktok.com","x.com","twitter.com","youtube.com","youtu.be","linkedin.com","threads.net","threads.com","bsky.app","pinterest.com","pinterest.nl","whatsapp.com","wa.me","t.me","telegram.me","linktr.ee"],"government":["amsterdam.nl","overheid.nl","rijksoverheid.nl","politie.nl","noord-holland.nl"],"maps":["maps.google.com","maps.google.nl","maps.apple.com","openstreetmap.org","goo.gl","waze.com"],"info":["iamsterdam.com","oliebollengids.nl","oliebollenkaart.nl","at5.nl","metronieuws.nl","rodi.nl"]},"denylist":["orchid-house.nl"]}, "new-years-eve", false);
+</script>
+<!-- build-static:outbound-utm:end -->
 </head>
 <body>
 <a class="skip-link" href="#list">Skip to the list</a>
@@ -1868,10 +1959,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 20:00–04:00</dd>
           <dt>Where</dt><dd>Mezrab, Veemkade 576, Amsterdam (Oostelijk Havengebied, Oost)</dd>
           <dt>Price</dt><dd>€20 incl. a glass of bubbles (early bird sold out)</dd>
-          <dt>Organiser</dt><dd><a href="https://mezrab.nl/">Mezrab</a></dd>
+          <dt>Organiser</dt><dd><a href="https://mezrab.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Mezrab</a></dd>
         </dl>
         <p>Mezrab&#39;s New Year&#39;s Eve party, this year tropical: live electro-cumbia from Memo Pimiento, DJs and storytellers, dancing into 2027. One night.</p>
-        <div class="event-share-row"><a href="https://mezrab.nl/events/nye-mezquerade/">Details and tickets for NYE Tropical Mezquerade at Mezrab<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="mezrab-nye-tropical-mezquerade-1231" data-share-title="NYE Tropical Mezquerade at Mezrab" data-share-text="Thu 31 Dec · Mezrab, Veemkade 576, Amsterdam" data-share-anchor="e-mezrab-nye-tropical-mezquerade-1231" aria-label="Share NYE Tropical Mezquerade at Mezrab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://mezrab.nl/events/nye-mezquerade/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for NYE Tropical Mezquerade at Mezrab<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="mezrab-nye-tropical-mezquerade-1231" data-share-title="NYE Tropical Mezquerade at Mezrab" data-share-text="Thu 31 Dec · Mezrab, Veemkade 576, Amsterdam" data-share-anchor="e-mezrab-nye-tropical-mezquerade-1231" aria-label="Share NYE Tropical Mezquerade at Mezrab"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-vrijmiboot-nye-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -1882,10 +1973,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 21:00–03:00 (sails 22:00–02:00)</dd>
           <dt>Where</dt><dd>Pier 14, behind Amsterdam Centraal Station (Centraal Station, Centrum)</dd>
           <dt>Price</dt><dd>€45–€55 incl. a glass of bubbles; groups of 6 from €40 pp</dd>
-          <dt>Organiser</dt><dd><a href="https://vrijmiboot.com/">Vrijmiboot</a></dd>
+          <dt>Organiser</dt><dd><a href="https://vrijmiboot.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Vrijmiboot</a></dd>
         </dl>
         <p>Party boat on the IJ with DJs, oliebollen and a midnight countdown on the water.</p>
-        <div class="event-share-row"><a href="https://vrijmiboot.com/events/nye-vrijmiboot-amsterdam/">Details and tickets for NYE Vrijmiboot<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="vrijmiboot-nye-2026" data-share-title="NYE Vrijmiboot" data-share-text="Thu 31 Dec · Pier 14, behind Amsterdam Centraal Station" data-share-anchor="e-vrijmiboot-nye-2026" aria-label="Share NYE Vrijmiboot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://vrijmiboot.com/events/nye-vrijmiboot-amsterdam/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for NYE Vrijmiboot<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="vrijmiboot-nye-2026" data-share-title="NYE Vrijmiboot" data-share-text="Thu 31 Dec · Pier 14, behind Amsterdam Centraal Station" data-share-anchor="e-vrijmiboot-nye-2026" aria-label="Share NYE Vrijmiboot"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-nela-nye-drinks-dance-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -1896,10 +1987,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 23:30–00:30</dd>
           <dt>Where</dt><dd>Nela, Valley South Tower, Beethovenstraat 515, 1083 HK Amsterdam (Zuidas, Zuid)</dd>
           <dt>Price</dt><dd>Price on request</dd>
-          <dt>Organiser</dt><dd><a href="https://nelarestaurant.com/">Nela</a></dd>
+          <dt>Organiser</dt><dd><a href="https://nelarestaurant.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Nela</a></dd>
         </dl>
         <p>A late New Year&#39;s Eve drinks and dance night at Nela in Valley&#39;s South Tower, from 23:30 to 00:30. The restaurant asks you to come in festive dress. The price is not listed; for availability and bookings, email reservations@nelarestaurant.com. Nela is cashless.</p>
-        <div class="event-share-row"><a href="https://nelarestaurant.com/amsterdam/festive/">Details and tickets for Nela New Year&#39;s Eve Drinks &amp; Dance<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nela-nye-drinks-dance-2026" data-share-title="Nela New Year&#39;s Eve Drinks &amp; Dance" data-share-text="Thu 31 Dec · Nela, Valley South Tower, Beethovenstraat 515, 1083 HK Amsterdam" data-share-anchor="e-nela-nye-drinks-dance-2026" aria-label="Share Nela New Year&#39;s Eve Drinks &amp; Dance"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://nelarestaurant.com/amsterdam/festive/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Nela New Year&#39;s Eve Drinks &amp; Dance<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nela-nye-drinks-dance-2026" data-share-title="Nela New Year&#39;s Eve Drinks &amp; Dance" data-share-text="Thu 31 Dec · Nela, Valley South Tower, Beethovenstraat 515, 1083 HK Amsterdam" data-share-anchor="e-nela-nye-drinks-dance-2026" aria-label="Share Nela New Year&#39;s Eve Drinks &amp; Dance"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-pllek-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -1910,10 +2001,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, dinner 18:30, 19:00 or 19:30; party from 22:00</dd>
           <dt>Where</dt><dd>Pllek, TT Neveritaweg 59, Amsterdam (NDSM, Noord)</dd>
           <dt>Price</dt><dd>Dinner and party €129.50; party only €54.50 from 22:00 (Dinner on waitlist; party tickets left)</dd>
-          <dt>Organiser</dt><dd><a href="https://pllek.nl/">Pllek</a></dd>
+          <dt>Organiser</dt><dd><a href="https://pllek.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Pllek</a></dd>
         </dl>
         <p>New Year&#39;s Eve at Pllek on the NDSM waterfront: a dinner-and-party ticket at €129.50, with dinner slots at 18:30, 19:00 and 19:30, or a party-only ticket at €54.50 from 22:00.</p>
-        <div class="event-share-row"><a href="https://pllek.nl/en/pllek-new-years-eve-2026/">Details and tickets for Pllek New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="pllek-nye-2026" data-share-title="Pllek New Year&#39;s Eve" data-share-text="Thu 31 Dec · Pllek, TT Neveritaweg 59, Amsterdam" data-share-anchor="e-pllek-nye-2026" aria-label="Share Pllek New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://pllek.nl/en/pllek-new-years-eve-2026/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Pllek New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="pllek-nye-2026" data-share-title="Pllek New Year&#39;s Eve" data-share-text="Thu 31 Dec · Pllek, TT Neveritaweg 59, Amsterdam" data-share-anchor="e-pllek-nye-2026" aria-label="Share Pllek New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-we-love-80s-nye-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -1924,10 +2015,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, doors 22:00</dd>
           <dt>Where</dt><dd>Paradiso, main hall, Weteringschans 6-8, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>€45.40</dd>
-          <dt>Organiser</dt><dd><a href="https://www.paradiso.nl/">Paradiso</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.paradiso.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Paradiso</a></dd>
         </dl>
         <p>We Love 80s spends New Year&#39;s Eve in Paradiso&#39;s main hall. Doors open at 22:00. Tickets are €45.40. 18+.</p>
-        <div class="event-share-row"><a href="https://www.paradiso.nl/en/program/we-love-80s-oud-nieuw/2932040">Details and tickets for We Love 80s New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="we-love-80s-nye-2026" data-share-title="We Love 80s New Year&#39;s Eve" data-share-text="Thu 31 Dec · Paradiso, main hall, Weteringschans 6-8, Amsterdam" data-share-anchor="e-we-love-80s-nye-2026" aria-label="Share We Love 80s New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.paradiso.nl/en/program/we-love-80s-oud-nieuw/2932040?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for We Love 80s New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="we-love-80s-nye-2026" data-share-title="We Love 80s New Year&#39;s Eve" data-share-text="Thu 31 Dec · Paradiso, main hall, Weteringschans 6-8, Amsterdam" data-share-anchor="e-we-love-80s-nye-2026" aria-label="Share We Love 80s New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-electric-fireworks-museumplein-2026" data-end="2026-12-31" data-nye-tags="free-fireworks family">
@@ -2022,10 +2113,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 21:00–04:00</dd>
           <dt>Where</dt><dd>Paradiso, upstairs hall, Weteringschans 6-8, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>€45.40</dd>
-          <dt>Organiser</dt><dd><a href="https://www.paradiso.nl/">Paradiso</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.paradiso.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Paradiso</a></dd>
         </dl>
         <p>Amsterdam BeatClub&#39;s Stardust New Year&#39;s Eve in Paradiso&#39;s upstairs hall, from 21:00 to 04:00. Tickets are €45.40.</p>
-        <div class="event-share-row"><a href="https://www.paradiso.nl/programma/amsterdam-beatclub-stardust-nye/2943006">Details and tickets for Amsterdam BeatClub Stardust NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="beatclub-stardust-nye-2026" data-share-title="Amsterdam BeatClub Stardust NYE" data-share-text="Thu 31 Dec · Paradiso, upstairs hall, Weteringschans 6-8, Amsterdam" data-share-anchor="e-beatclub-stardust-nye-2026" aria-label="Share Amsterdam BeatClub Stardust NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.paradiso.nl/programma/amsterdam-beatclub-stardust-nye/2943006?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Amsterdam BeatClub Stardust NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="beatclub-stardust-nye-2026" data-share-title="Amsterdam BeatClub Stardust NYE" data-share-text="Thu 31 Dec · Paradiso, upstairs hall, Weteringschans 6-8, Amsterdam" data-share-anchor="e-beatclub-stardust-nye-2026" aria-label="Share Amsterdam BeatClub Stardust NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-encore-nye-melkweg-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -2036,10 +2127,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 22:00–06:00</dd>
           <dt>Where</dt><dd>Melkweg, Lijnbaansgracht 234A, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>€51.75; door €65; group of 4 €180 (Early and regular tickets sold out; late and group tickets left)</dd>
-          <dt>Organiser</dt><dd><a href="https://www.melkweg.nl/">Melkweg</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.melkweg.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Melkweg</a></dd>
         </dl>
         <p>Encore&#39;s New Year&#39;s Eve at Melkweg, from 22:00 to 06:00. Regular tickets are €51.75, door tickets €65, or €180 for a group of four.</p>
-        <div class="event-share-row"><a href="https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026/">Details and tickets for Encore New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="encore-nye-melkweg-2026" data-share-title="Encore New Year&#39;s Eve" data-share-text="Thu 31 Dec · Melkweg, Lijnbaansgracht 234A, Amsterdam" data-share-anchor="e-encore-nye-melkweg-2026" aria-label="Share Encore New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.melkweg.nl/nl/agenda/encore-new-years-eve-2026-31-12-2026/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Encore New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="encore-nye-melkweg-2026" data-share-title="Encore New Year&#39;s Eve" data-share-text="Thu 31 Dec · Melkweg, Lijnbaansgracht 234A, Amsterdam" data-share-anchor="e-encore-nye-melkweg-2026" aria-label="Share Encore New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-vunzige-deuntjes-nye-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -2050,10 +2141,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 22:00–05:00</dd>
           <dt>Where</dt><dd>WestWeelde, Klönneplein 4, Amsterdam (Westerpark, West)</dd>
           <dt>Price</dt><dd>Vroege Entree €42 + €4.20, Regular €46.50 + €4.65, Final €55 + €5.50 (Group tickets sold out; single tickets on sale)</dd>
-          <dt>Organiser</dt><dd><a href="https://www.westweelde.nl/">WestWeelde</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.westweelde.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">WestWeelde</a></dd>
         </dl>
         <p>Vunzige Deuntjes spends New Year&#39;s Eve at WestWeelde, from 22:00 to 05:00. Vroege Entree is €42 plus a €4.20 fee, Regular €46.50 plus €4.65, and Final €55 plus €5.50.</p>
-        <div class="event-share-row"><a href="https://www.westweelde.nl/events/vunzige-deuntjes-nye-2026-2026-12-31">Details and tickets for Vunzige Deuntjes NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="vunzige-deuntjes-nye-2026" data-share-title="Vunzige Deuntjes NYE" data-share-text="Thu 31 Dec · WestWeelde, Klönneplein 4, Amsterdam" data-share-anchor="e-vunzige-deuntjes-nye-2026" aria-label="Share Vunzige Deuntjes NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.westweelde.nl/events/vunzige-deuntjes-nye-2026-2026-12-31?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Vunzige Deuntjes NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="vunzige-deuntjes-nye-2026" data-share-title="Vunzige Deuntjes NYE" data-share-text="Thu 31 Dec · WestWeelde, Klönneplein 4, Amsterdam" data-share-anchor="e-vunzige-deuntjes-nye-2026" aria-label="Share Vunzige Deuntjes NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-q-factory-nye-festival-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -2064,10 +2155,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, from 22:00</dd>
           <dt>Where</dt><dd>Q-Factory, Atlantisplein 1, Amsterdam (Oost)</dd>
           <dt>Price</dt><dd>Regular €35 + €1.99, Late €45 (Last tickets)</dd>
-          <dt>Organiser</dt><dd><a href="https://q-factory.com/">Q-Factory</a></dd>
+          <dt>Organiser</dt><dd><a href="https://q-factory.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Q-Factory</a></dd>
         </dl>
         <p>Q-Factory&#39;s indoor New Year&#39;s Eve festival starts at 22:00. Regular tickets are €35 plus a €1.99 fee; Late tickets are €45.</p>
-        <div class="event-share-row"><a href="https://q-factory.com/en/events/amsterdam-s-biggest-indoor-new-year-s-eve-festival">Details and tickets for Q-Factory Indoor NYE Festival<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="q-factory-nye-festival-2026" data-share-title="Q-Factory Indoor NYE Festival" data-share-text="Thu 31 Dec · Q-Factory, Atlantisplein 1, Amsterdam" data-share-anchor="e-q-factory-nye-festival-2026" aria-label="Share Q-Factory Indoor NYE Festival"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://q-factory.com/en/events/amsterdam-s-biggest-indoor-new-year-s-eve-festival?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Q-Factory Indoor NYE Festival<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="q-factory-nye-festival-2026" data-share-title="Q-Factory Indoor NYE Festival" data-share-text="Thu 31 Dec · Q-Factory, Atlantisplein 1, Amsterdam" data-share-anchor="e-q-factory-nye-festival-2026" aria-label="Share Q-Factory Indoor NYE Festival"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-escape-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club club-only">
@@ -2078,10 +2169,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 21:00–06:00</dd>
           <dt>Where</dt><dd>Escape, Rembrandtplein 11, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>Regular €85, before 22:00 €65, after 02:00 €55, each + €4.50 admin; Dine &amp;amp; Dance €160 (Early bird and Dine &amp; Dance bar stools sold out; other tickets on sale)</dd>
-          <dt>Organiser</dt><dd><a href="https://escape.nl/">Escape</a></dd>
+          <dt>Organiser</dt><dd><a href="https://escape.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Escape</a></dd>
         </dl>
         <p>Escape&#39;s New Year&#39;s Eve on Rembrandtplein runs from 21:00 to 06:00. Regular tickets are €85, tickets before 22:00 are €65, and tickets after 02:00 are €55, each plus a €4.50 admin fee. A Dine &amp;amp; Dance ticket is €160. Men 21+, women 18+.</p>
-        <div class="event-share-row"><a href="https://escape.nl/en/2026-12-31_nye-2026-2027/">Details and tickets for Escape NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="escape-nye-2026" data-share-title="Escape NYE" data-share-text="Thu 31 Dec · Escape, Rembrandtplein 11, Amsterdam" data-share-anchor="e-escape-nye-2026" aria-label="Share Escape NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://escape.nl/en/2026-12-31_nye-2026-2027/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Escape NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="escape-nye-2026" data-share-title="Escape NYE" data-share-text="Thu 31 Dec · Escape, Rembrandtplein 11, Amsterdam" data-share-anchor="e-escape-nye-2026" aria-label="Share Escape NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-canvas-nye-volkshotel-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -2092,10 +2183,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, dinner 18:00–22:30; party 22:30–04:00</dd>
           <dt>Where</dt><dd>Canvas, Volkshotel, Wibautstraat 150, Amsterdam (Oost)</dd>
           <dt>Price</dt><dd>Party €50; with dinner €95 (Dinner sold out; party tickets left)</dd>
-          <dt>Organiser</dt><dd><a href="https://www.volkshotel.nl/">Volkshotel</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.volkshotel.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Volkshotel</a></dd>
         </dl>
         <p>Canvas at Volkshotel marks New Year&#39;s Eve with dinner from 18:00 to 22:30 and a party from 22:30 to 04:00. Party tickets are €50; dinner and party is €95.</p>
-        <div class="event-share-row"><a href="https://www.volkshotel.nl/en/agenda/canvas/canvas-nye-2026/">Details and tickets for Canvas NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="canvas-nye-volkshotel-2026" data-share-title="Canvas NYE" data-share-text="Thu 31 Dec · Canvas, Volkshotel, Wibautstraat 150, Amsterdam" data-share-anchor="e-canvas-nye-volkshotel-2026" aria-label="Share Canvas NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.volkshotel.nl/en/agenda/canvas/canvas-nye-2026/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Canvas NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="canvas-nye-volkshotel-2026" data-share-title="Canvas NYE" data-share-text="Thu 31 Dec · Canvas, Volkshotel, Wibautstraat 150, Amsterdam" data-share-anchor="e-canvas-nye-volkshotel-2026" aria-label="Share Canvas NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-pasar-makan-nye-jakarta-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -2106,10 +2197,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 18:00–02:00; party only from 22:00</dd>
           <dt>Where</dt><dd>Hotel Jakarta, Javakade 766, Amsterdam (Oostelijk Havengebied, Oost)</dd>
           <dt>Price</dt><dd>With food market €215; party only €145 from 22:00</dd>
-          <dt>Organiser</dt><dd><a href="https://hoteljakarta.amsterdam/">Hotel Jakarta</a></dd>
+          <dt>Organiser</dt><dd><a href="https://hoteljakarta.amsterdam/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Hotel Jakarta</a></dd>
         </dl>
         <p>Pasar Makan New Year&#39;s Eve at Hotel Jakarta, from 18:00 to 02:00. A ticket with the food market is €215; a party-only ticket from 22:00 is €145.</p>
-        <div class="event-share-row"><a href="https://hoteljakarta.amsterdam/feestdagen-2026/">Details and tickets for Pasar Makan NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="pasar-makan-nye-jakarta-2026" data-share-title="Pasar Makan NYE" data-share-text="Thu 31 Dec · Hotel Jakarta, Javakade 766, Amsterdam" data-share-anchor="e-pasar-makan-nye-jakarta-2026" aria-label="Share Pasar Makan NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://hoteljakarta.amsterdam/feestdagen-2026/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Pasar Makan NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="pasar-makan-nye-jakarta-2026" data-share-title="Pasar Makan NYE" data-share-text="Thu 31 Dec · Hotel Jakarta, Javakade 766, Amsterdam" data-share-anchor="e-pasar-makan-nye-jakarta-2026" aria-label="Share Pasar Makan NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-van-de-werf-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club all-inclusive">
@@ -2120,10 +2211,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 19:00–03:00</dd>
           <dt>Where</dt><dd>Van de Werf, NDSM-kade 2, Amsterdam (NDSM, Noord)</dd>
           <dt>Price</dt><dd>€169 all-inclusive</dd>
-          <dt>Organiser</dt><dd><a href="https://vandewerf.amsterdam/">Van de Werf</a></dd>
+          <dt>Organiser</dt><dd><a href="https://vandewerf.amsterdam/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Van de Werf</a></dd>
         </dl>
         <p>New Year&#39;s Eve at Van de Werf on the NDSM quay, from 19:00 to 03:00. Tickets are €169 all-inclusive.</p>
-        <div class="event-share-row"><a href="https://vandewerf.amsterdam/oud-en-nieuw-2026-amsterdam/">Details and tickets for Oud en Nieuw Van de Werf<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="van-de-werf-nye-2026" data-share-title="Oud en Nieuw Van de Werf" data-share-text="Thu 31 Dec · Van de Werf, NDSM-kade 2, Amsterdam" data-share-anchor="e-van-de-werf-nye-2026" aria-label="Share Oud en Nieuw Van de Werf"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://vandewerf.amsterdam/oud-en-nieuw-2026-amsterdam/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Oud en Nieuw Van de Werf<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="van-de-werf-nye-2026" data-share-title="Oud en Nieuw Van de Werf" data-share-text="Thu 31 Dec · Van de Werf, NDSM-kade 2, Amsterdam" data-share-anchor="e-van-de-werf-nye-2026" aria-label="Share Oud en Nieuw Van de Werf"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-wereldkerstcircus-carre-31-dec-2026" data-end="2026-12-31" data-nye-tags="family concerts">
@@ -2134,10 +2225,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 12:00 and 16:00</dd>
           <dt>Where</dt><dd>Koninklijk Theater Carré, Amstel 115-125, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>€26.50–€78.50 (12:00 show nearly sold out; 16:00 has tickets)</dd>
-          <dt>Organiser</dt><dd><a href="https://carre.nl/">Koninklijk Theater Carré</a></dd>
+          <dt>Organiser</dt><dd><a href="https://carre.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Koninklijk Theater Carré</a></dd>
         </dl>
         <p>The 40th World Christmas Circus at Carré on 31 December, with performances at 12:00 and 16:00. Tickets range from €26.50 to €78.50.</p>
-        <div class="event-share-row"><a href="https://carre.nl/voorstelling/wereldkerstcircus-2627">Details and tickets for 40th World Christmas Circus<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="wereldkerstcircus-carre-31-dec-2026" data-share-title="40th World Christmas Circus" data-share-text="Thu 31 Dec · Koninklijk Theater Carré, Amstel 115-125, Amsterdam" data-share-anchor="e-wereldkerstcircus-carre-31-dec-2026" aria-label="Share 40th World Christmas Circus"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://carre.nl/voorstelling/wereldkerstcircus-2627?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for 40th World Christmas Circus<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="wereldkerstcircus-carre-31-dec-2026" data-share-title="40th World Christmas Circus" data-share-text="Thu 31 Dec · Koninklijk Theater Carré, Amstel 115-125, Amsterdam" data-share-anchor="e-wereldkerstcircus-carre-31-dec-2026" aria-label="Share 40th World Christmas Circus"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-nomad-aan-het-ij-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -2148,10 +2239,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, doors 19:30, dinner 20:00, ends 01:00</dd>
           <dt>Where</dt><dd>Nomad aan het IJ, IJdok 87, Amsterdam (Westerdok, Centrum)</dd>
           <dt>Price</dt><dd>€325</dd>
-          <dt>Organiser</dt><dd><a href="https://nomadaanhetij.nl/">Nomad aan het IJ</a></dd>
+          <dt>Organiser</dt><dd><a href="https://nomadaanhetij.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Nomad aan het IJ</a></dd>
         </dl>
         <p>New Year&#39;s Eve dinner at Nomad aan het IJ. Doors open at 19:30, dinner starts at 20:00, and the evening ends at 01:00. Tickets are €325.</p>
-        <div class="event-share-row"><a href="https://nomadaanhetij.nl/oud-en-nieuw/">Details and tickets for Nomad aan het IJ New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nomad-aan-het-ij-nye-2026" data-share-title="Nomad aan het IJ New Year&#39;s Eve" data-share-text="Thu 31 Dec · Nomad aan het IJ, IJdok 87, Amsterdam" data-share-anchor="e-nomad-aan-het-ij-nye-2026" aria-label="Share Nomad aan het IJ New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://nomadaanhetij.nl/oud-en-nieuw/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Nomad aan het IJ New Year&#39;s Eve<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nomad-aan-het-ij-nye-2026" data-share-title="Nomad aan het IJ New Year&#39;s Eve" data-share-text="Thu 31 Dec · Nomad aan het IJ, IJdok 87, Amsterdam" data-share-anchor="e-nomad-aan-het-ij-nye-2026" aria-label="Share Nomad aan het IJ New Year&#39;s Eve"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-bridges-nye-dinner-2026" data-end="2026-12-31" data-nye-tags="dinner-only">
@@ -2162,10 +2253,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, from 18:30</dd>
           <dt>Where</dt><dd>Bridges, Sofitel Legend The Grand, Oudezijds Voorburgwal 197, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>from €205</dd>
-          <dt>Organiser</dt><dd><a href="https://bridgesrestaurant.nl/">Bridges</a></dd>
+          <dt>Organiser</dt><dd><a href="https://bridgesrestaurant.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Bridges</a></dd>
         </dl>
         <p>New Year&#39;s Eve dinner at Bridges in Sofitel Legend The Grand, starting from 18:30. Tickets start from €205.</p>
-        <div class="event-share-row"><a href="https://bridgesrestaurant.nl/festive-season/">Details and tickets for New Year&#39;s Eve dinner at Bridges<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="bridges-nye-dinner-2026" data-share-title="New Year&#39;s Eve dinner at Bridges" data-share-text="Thu 31 Dec · Bridges, Sofitel Legend The Grand, Oudezijds Voorburgwal 197, Amsterdam" data-share-anchor="e-bridges-nye-dinner-2026" aria-label="Share New Year&#39;s Eve dinner at Bridges"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://bridgesrestaurant.nl/festive-season/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for New Year&#39;s Eve dinner at Bridges<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="bridges-nye-dinner-2026" data-share-title="New Year&#39;s Eve dinner at Bridges" data-share-text="Thu 31 Dec · Bridges, Sofitel Legend The Grand, Oudezijds Voorburgwal 197, Amsterdam" data-share-anchor="e-bridges-nye-dinner-2026" aria-label="Share New Year&#39;s Eve dinner at Bridges"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-zoku-rooftop-nye-2026" data-end="2026-12-31" data-nye-tags="club-only all-inclusive">
@@ -2176,10 +2267,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 21:00–01:30</dd>
           <dt>Where</dt><dd>Zoku, Weesperstraat 105, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>Standard €149, Late €179, all-inclusive drinks and bites (Early and standard tickets sold out; late tickets on sale)</dd>
-          <dt>Organiser</dt><dd><a href="https://livezoku.com/amsterdam/">Zoku Amsterdam</a></dd>
+          <dt>Organiser</dt><dd><a href="https://livezoku.com/amsterdam/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Zoku Amsterdam</a></dd>
         </dl>
         <p>Zoku&#39;s rooftop New Year&#39;s Eve, from 21:00 to 01:30. Standard tickets are €149 and Late tickets are €179, both all-inclusive for drinks and bites.</p>
-        <div class="event-share-row"><a href="https://livezoku.com/amsterdam/events/rooftop-new-years-eve-party/">Details and tickets for Zoku Rooftop NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="zoku-rooftop-nye-2026" data-share-title="Zoku Rooftop NYE" data-share-text="Thu 31 Dec · Zoku, Weesperstraat 105, Amsterdam" data-share-anchor="e-zoku-rooftop-nye-2026" aria-label="Share Zoku Rooftop NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://livezoku.com/amsterdam/events/rooftop-new-years-eve-party/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Zoku Rooftop NYE<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="zoku-rooftop-nye-2026" data-share-title="Zoku Rooftop NYE" data-share-text="Thu 31 Dec · Zoku, Weesperstraat 105, Amsterdam" data-share-anchor="e-zoku-rooftop-nye-2026" aria-label="Share Zoku Rooftop NYE"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-crowne-plaza-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -2190,10 +2281,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, dinner from 18:00; party 21:00–01:00</dd>
           <dt>Where</dt><dd>Crowne Plaza Amsterdam-South (De Japanner), George Gershwinlaan 101, Amsterdam (Zuidas, Zuid)</dd>
           <dt>Price</dt><dd>Party from €25 (then €45); dinner and party from €100 (then €130); plus €1.99 fee (Last tickets)</dd>
-          <dt>Organiser</dt><dd><a href="https://crowneplazaamsterdam.com/">Crowne Plaza Amsterdam-South</a></dd>
+          <dt>Organiser</dt><dd><a href="https://crowneplazaamsterdam.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Crowne Plaza Amsterdam-South</a></dd>
         </dl>
         <p>New Year&#39;s Eve at Crowne Plaza Amsterdam-South, in De Japanner. The party runs from 21:00 to 01:00, from €25 (later €45). Dinner and party starts from 18:00, from €100 (later €130). A €1.99 fee is added to tickets.</p>
-        <div class="event-share-row"><a href="https://crowneplazaamsterdam.com/offers/nye-party-at-crowne-plaza-amsterdam-south/">Details and tickets for NYE Party at Crowne Plaza Amsterdam-South<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="crowne-plaza-nye-2026" data-share-title="NYE Party at Crowne Plaza Amsterdam-South" data-share-text="Thu 31 Dec · Crowne Plaza Amsterdam-South (De Japanner), George Gershwinlaan 101, Amsterdam" data-share-anchor="e-crowne-plaza-nye-2026" aria-label="Share NYE Party at Crowne Plaza Amsterdam-South"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://crowneplazaamsterdam.com/offers/nye-party-at-crowne-plaza-amsterdam-south/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for NYE Party at Crowne Plaza Amsterdam-South<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="crowne-plaza-nye-2026" data-share-title="NYE Party at Crowne Plaza Amsterdam-South" data-share-text="Thu 31 Dec · Crowne Plaza Amsterdam-South (De Japanner), George Gershwinlaan 101, Amsterdam" data-share-anchor="e-crowne-plaza-nye-2026" aria-label="Share NYE Party at Crowne Plaza Amsterdam-South"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-baila-dembow-ijland-nye-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -2204,10 +2295,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 23:00–05:00</dd>
           <dt>Where</dt><dd>IJLAND, Tt. Vasumweg 171, Amsterdam (Noord)</dd>
           <dt>Price</dt><dd>Check price and availability with the venue (Early tickets sold out; later tickets on sale)</dd>
-          <dt>Organiser</dt><dd><a href="https://ijland.nl/">IJLAND</a></dd>
+          <dt>Organiser</dt><dd><a href="https://ijland.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">IJLAND</a></dd>
         </dl>
         <p>Baila Dembow brings a reggaeton and dembow New Year&#39;s Eve to IJLAND, from 23:00 to 05:00. Check price and availability with the venue.</p>
-        <div class="event-share-row"><a href="https://ijland.nl/agenda/baila-dembow-2/">Details and tickets for Baila Dembow<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="baila-dembow-ijland-nye-2026" data-share-title="Baila Dembow" data-share-text="Thu 31 Dec · IJLAND, Tt. Vasumweg 171, Amsterdam" data-share-anchor="e-baila-dembow-ijland-nye-2026" aria-label="Share Baila Dembow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://ijland.nl/agenda/baila-dembow-2/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Baila Dembow<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="baila-dembow-ijland-nye-2026" data-share-title="Baila Dembow" data-share-text="Thu 31 Dec · IJLAND, Tt. Vasumweg 171, Amsterdam" data-share-anchor="e-baila-dembow-ijland-nye-2026" aria-label="Share Baila Dembow"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-luminair-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -2218,10 +2309,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 20:00–03:00</dd>
           <dt>Where</dt><dd>The Bar Above Amsterdam, DoubleTree, Oosterdoksstraat 4, Amsterdam (Oosterdok, Centrum)</dd>
           <dt>Price</dt><dd>€279–€379 per person (bar seats/Silver/Eclipse €279, Gold €329, Diamond €379; tables for 2–6)</dd>
-          <dt>Organiser</dt><dd><a href="https://www.luminairamsterdam.com/">LuminAir Amsterdam</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.luminairamsterdam.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">LuminAir Amsterdam</a></dd>
         </dl>
         <p>LuminAir New Year&#39;s Eve at The Bar Above Amsterdam, from 20:00 to 03:00. Tickets are €279–€379 per person: bar seats, Silver and Eclipse at €279, Gold at €329 and Diamond at €379, with tables for two to six. The evening includes a glass of Champagne, canapés and small plates from 20:30, two drinks, live DJs and saxophone.</p>
-        <div class="event-share-row"><a href="https://www.luminairamsterdam.com/program/new-year-s-eve">Details and tickets for LuminAir NYE at The Bar Above Amsterdam<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="luminair-nye-2026" data-share-title="LuminAir NYE at The Bar Above Amsterdam" data-share-text="Thu 31 Dec · The Bar Above Amsterdam, DoubleTree, Oosterdoksstraat 4, Amsterdam" data-share-anchor="e-luminair-nye-2026" aria-label="Share LuminAir NYE at The Bar Above Amsterdam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.luminairamsterdam.com/program/new-year-s-eve?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for LuminAir NYE at The Bar Above Amsterdam<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="luminair-nye-2026" data-share-title="LuminAir NYE at The Bar Above Amsterdam" data-share-text="Thu 31 Dec · The Bar Above Amsterdam, DoubleTree, Oosterdoksstraat 4, Amsterdam" data-share-anchor="e-luminair-nye-2026" aria-label="Share LuminAir NYE at The Bar Above Amsterdam"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-jimmy-woo-nye-2026" data-end="2026-12-31" data-nye-tags="club-only">
@@ -2232,10 +2323,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, from 21:00</dd>
           <dt>Where</dt><dd>Jimmy Woo, Korte Leidsedwarsstraat 18, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>€50–€65 + €2.50 fee (early bird/before 22:00 €50, 22 Night €55, Regular €60, Late €65; 2 tickets + Moët €100)</dd>
-          <dt>Organiser</dt><dd><a href="https://www.jimmywoo.com/">Jimmy Woo</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.jimmywoo.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Jimmy Woo</a></dd>
         </dl>
         <p>Jimmy Woo&#39;s WOO №27 New Year&#39;s Eve starts at 21:00. Tickets are €50–€65 plus a €2.50 fee: early bird or before 22:00 €50, 22 Night €55, Regular €60 and Late €65. Two tickets with a bottle of Moët are €100.</p>
-        <div class="event-share-row"><a href="https://www.jimmywoo.com/tickets">Details and tickets for Jimmy Woo WOO №27<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="jimmy-woo-nye-2026" data-share-title="Jimmy Woo WOO №27" data-share-text="Thu 31 Dec · Jimmy Woo, Korte Leidsedwarsstraat 18, Amsterdam" data-share-anchor="e-jimmy-woo-nye-2026" aria-label="Share Jimmy Woo WOO №27"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.jimmywoo.com/tickets?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Jimmy Woo WOO №27<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="jimmy-woo-nye-2026" data-share-title="Jimmy Woo WOO №27" data-share-text="Thu 31 Dec · Jimmy Woo, Korte Leidsedwarsstraat 18, Amsterdam" data-share-anchor="e-jimmy-woo-nye-2026" aria-label="Share Jimmy Woo WOO №27"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-chez-van-rijn-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-only">
@@ -2246,10 +2337,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, two seatings; second runs into midnight</dd>
           <dt>Where</dt><dd>Chez van Rijn, Rembrandtplein 17, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>1st seating €85 pp, 2nd seating €110 pp; deposit, minimum 2</dd>
-          <dt>Organiser</dt><dd><a href="https://chezvanrijn.nl/">Chez van Rijn</a></dd>
+          <dt>Organiser</dt><dd><a href="https://chezvanrijn.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Chez van Rijn</a></dd>
         </dl>
         <p>A four-course New Year&#39;s Eve dinner with live jazz at Chez van Rijn. The first seating is €85 per person; the second seating, which runs into midnight, is €110 per person. A deposit is required, and the minimum is two people.</p>
-        <div class="event-share-row"><a href="https://chezvanrijn.nl/nl/oud-en-nieuw-amsterdam/">Details and tickets for Chez van Rijn NYE dinner<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="chez-van-rijn-nye-2026" data-share-title="Chez van Rijn NYE dinner" data-share-text="Thu 31 Dec · Chez van Rijn, Rembrandtplein 17, Amsterdam" data-share-anchor="e-chez-van-rijn-nye-2026" aria-label="Share Chez van Rijn NYE dinner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://chezvanrijn.nl/nl/oud-en-nieuw-amsterdam/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Chez van Rijn NYE dinner<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="chez-van-rijn-nye-2026" data-share-title="Chez van Rijn NYE dinner" data-share-text="Thu 31 Dec · Chez van Rijn, Rembrandtplein 17, Amsterdam" data-share-anchor="e-chez-van-rijn-nye-2026" aria-label="Share Chez van Rijn NYE dinner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-flore-nye-dinner-2026" data-end="2026-12-31" data-nye-tags="dinner-only">
@@ -2260,10 +2351,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 16:45–20:45</dd>
           <dt>Where</dt><dd>Flore, De L&#39;Europe, Nieuwe Doelenstraat 2-14, Amsterdam (Centrum)</dd>
           <dt>Price</dt><dd>€150 pp</dd>
-          <dt>Organiser</dt><dd><a href="https://restaurantflore.com/">Flore</a></dd>
+          <dt>Organiser</dt><dd><a href="https://restaurantflore.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Flore</a></dd>
         </dl>
         <p>A six-course New Year&#39;s Eve tasting menu at Flore in De L&#39;Europe, by chef Bas van Kranen, from 16:45 to 20:45. Tickets are €150 per person.</p>
-        <div class="event-share-row"><a href="https://restaurantflore.com/">Details and tickets for Flore NYE dinner<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="flore-nye-dinner-2026" data-share-title="Flore NYE dinner" data-share-text="Thu 31 Dec · Flore, De L&#39;Europe, Nieuwe Doelenstraat 2-14, Amsterdam" data-share-anchor="e-flore-nye-dinner-2026" aria-label="Share Flore NYE dinner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://restaurantflore.com/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Flore NYE dinner<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="flore-nye-dinner-2026" data-share-title="Flore NYE dinner" data-share-text="Thu 31 Dec · Flore, De L&#39;Europe, Nieuwe Doelenstraat 2-14, Amsterdam" data-share-anchor="e-flore-nye-dinner-2026" aria-label="Share Flore NYE dinner"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-orchid-house-night-in-red-nye-2026" data-end="2026-12-31" data-nye-tags="dinner-club">
@@ -2288,10 +2379,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Thu 31 Dec, 22:00–05:00, 18+</dd>
           <dt>Where</dt><dd>H7 Warehouse, Humberweg 7, 1043 AC Amsterdam (Westpoort, Nieuw-West)</dd>
           <dt>Price</dt><dd>Final release €32.65 incl. €2.65 fee; 3-course dinner add-on €75</dd>
-          <dt>Organiser</dt><dd><a href="https://www.eventbrite.co.uk/o/amsterdam-nightlife-18281033692">Amsterdam Nightlife</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.eventbrite.co.uk/o/amsterdam-nightlife-18281033692?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Amsterdam Nightlife</a></dd>
         </dl>
         <p>Dance into 2027 at H7 Warehouse, an industrial venue turned indoor festival for the night, with urban, Afro, house and Latin sets until 05:00. A 3-course dinner nearby can be added.</p>
-        <div class="event-share-row"><a href="https://www.eventbrite.co.uk/e/tickets-h7-warehouse-nye-party-indoor-festival-1999359825058">Details and tickets for H7 Warehouse | NYE Party &amp; Indoor Festival<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="h7-warehouse-nye-festival-2026" data-share-title="H7 Warehouse | NYE Party &amp; Indoor Festival" data-share-text="Thu 31 Dec · H7 Warehouse, Humberweg 7, 1043 AC Amsterdam" data-share-anchor="e-h7-warehouse-nye-festival-2026" aria-label="Share H7 Warehouse | NYE Party &amp; Indoor Festival"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.eventbrite.co.uk/e/tickets-h7-warehouse-nye-party-indoor-festival-1999359825058?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for H7 Warehouse | NYE Party &amp; Indoor Festival<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="h7-warehouse-nye-festival-2026" data-share-title="H7 Warehouse | NYE Party &amp; Indoor Festival" data-share-text="Thu 31 Dec · H7 Warehouse, Humberweg 7, 1043 AC Amsterdam" data-share-anchor="e-h7-warehouse-nye-festival-2026" aria-label="Share H7 Warehouse | NYE Party &amp; Indoor Festival"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-teletech-nyd-afas-2027" data-end="2027-01-01" data-nye-tags="club-only new-years-day">
@@ -2302,10 +2393,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Fri 1 Jan, doors 16:00, ends around 01:00</dd>
           <dt>Where</dt><dd>AFAS Live, Johan Cruijff Boulevard 590, Amsterdam (Zuidoost)</dd>
           <dt>Price</dt><dd>€50.50 (Combi tickets sold out; New Year&#39;s Day tickets on sale)</dd>
-          <dt>Organiser</dt><dd><a href="https://www.afaslive.nl/">AFAS Live</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.afaslive.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">AFAS Live</a></dd>
         </dl>
         <p>Teletech&#39;s New Year&#39;s Day show at AFAS Live. Doors open at 16:00 and the night ends around 01:00. Tickets are €50.50. A combi with the New Year&#39;s Eve show is €95.50.</p>
-        <div class="event-share-row"><a href="https://www.afaslive.nl/agenda/teletech-new-years">Details and tickets for Teletech New Year&#39;s Day<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="teletech-nyd-afas-2027" data-share-title="Teletech New Year&#39;s Day" data-share-text="Fri 1 Jan · AFAS Live, Johan Cruijff Boulevard 590, Amsterdam" data-share-anchor="e-teletech-nyd-afas-2027" aria-label="Share Teletech New Year&#39;s Day"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.afaslive.nl/agenda/teletech-new-years?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Teletech New Year&#39;s Day<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="teletech-nyd-afas-2027" data-share-title="Teletech New Year&#39;s Day" data-share-text="Fri 1 Jan · AFAS Live, Johan Cruijff Boulevard 590, Amsterdam" data-share-anchor="e-teletech-nyd-afas-2027" aria-label="Share Teletech New Year&#39;s Day"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-bibi-shelter-1-jan-2027" data-end="2027-01-01" data-nye-tags="club-only new-years-day">
@@ -2316,10 +2407,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Fri 1 Jan, 23:00–06:00</dd>
           <dt>Where</dt><dd>Shelter, Overhoeksplein 3, under A&#39;DAM Toren, Amsterdam (Noord)</dd>
           <dt>Price</dt><dd>from €28.50 incl. fees (later rounds €33.50 / €38.50 / €44.50) (Early tickets sold out; later tickets on sale)</dd>
-          <dt>Organiser</dt><dd><a href="https://shelteramsterdam.nl/">Shelter</a></dd>
+          <dt>Organiser</dt><dd><a href="https://shelteramsterdam.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Shelter</a></dd>
         </dl>
         <p>BiBi at Shelter on New Year&#39;s Day, with Ryan Elliott and more, from 23:00 to 06:00. 18+. Tickets start from €28.50 including fees; later rounds are €33.50, €38.50 and €44.50.</p>
-        <div class="event-share-row"><a href="https://shelteramsterdam.nl/">Details and tickets for BiBi at Shelter<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="bibi-shelter-1-jan-2027" data-share-title="BiBi at Shelter" data-share-text="Fri 1 Jan · Shelter, Overhoeksplein 3, under A&#39;DAM Toren, Amsterdam" data-share-anchor="e-bibi-shelter-1-jan-2027" aria-label="Share BiBi at Shelter"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://shelteramsterdam.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for BiBi at Shelter<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="bibi-shelter-1-jan-2027" data-share-title="BiBi at Shelter" data-share-text="Fri 1 Jan · Shelter, Overhoeksplein 3, under A&#39;DAM Toren, Amsterdam" data-share-anchor="e-bibi-shelter-1-jan-2027" aria-label="Share BiBi at Shelter"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-rose-ringed-ijland-2027" data-end="2027-01-01" data-nye-tags="club-only new-years-day">
@@ -2330,10 +2421,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Fri 1 Jan, 16:00–23:59</dd>
           <dt>Where</dt><dd>IJLAND, Tt. Vasumweg 171, Amsterdam (Noord)</dd>
           <dt>Price</dt><dd>€29 + €1.50 fee (Early tickets sold out; general tickets on sale)</dd>
-          <dt>Organiser</dt><dd><a href="https://watt-events.nl/">WATT Events</a></dd>
+          <dt>Organiser</dt><dd><a href="https://watt-events.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">WATT Events</a></dd>
         </dl>
         <p>Rose Ringed plays a six-hour set for the first dance of the year at IJLAND on 1 January, from 16:00 to 23:59. Tickets are €29 plus a €1.50 fee.</p>
-        <div class="event-share-row"><a href="https://watt-events.nl/events/rose-ringed-6hrs-the-new-year-dance/">Details and tickets for Rose Ringed 6hrs: first dance of the year<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="rose-ringed-ijland-2027" data-share-title="Rose Ringed 6hrs: first dance of the year" data-share-text="Fri 1 Jan · IJLAND, Tt. Vasumweg 171, Amsterdam" data-share-anchor="e-rose-ringed-ijland-2027" aria-label="Share Rose Ringed 6hrs: first dance of the year"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://watt-events.nl/events/rose-ringed-6hrs-the-new-year-dance/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for Rose Ringed 6hrs: first dance of the year<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="rose-ringed-ijland-2027" data-share-title="Rose Ringed 6hrs: first dance of the year" data-share-text="Fri 1 Jan · IJLAND, Tt. Vasumweg 171, Amsterdam" data-share-anchor="e-rose-ringed-ijland-2027" aria-label="Share Rose Ringed 6hrs: first dance of the year"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
     <li id="e-nbe-nieuwjaarsconcert-2027" data-end="2027-01-01" data-nye-tags="family concerts new-years-day">
@@ -2344,10 +2435,10 @@ function initSeasonMap(){
           <dt>When</dt><dd>Fri 1 Jan, 13:30 and 16:30</dd>
           <dt>Where</dt><dd>Concertgebouw, Concertgebouwplein 10, Amsterdam (Museumplein, Zuid)</dd>
           <dt>Price</dt><dd>from €51.50, children €37.50, plus €5 booking fee</dd>
-          <dt>Organiser</dt><dd><a href="https://www.concertgebouw.nl/">Het Concertgebouw</a></dd>
+          <dt>Organiser</dt><dd><a href="https://www.concertgebouw.nl/?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Het Concertgebouw</a></dd>
         </dl>
         <p>The Netherlands Wind Ensemble&#39;s New Year&#39;s Concert at the Concertgebouw on 1 January, at 13:30 and 16:30. Tickets start from €51.50, or €37.50 for children, plus a €5 booking fee.</p>
-        <div class="event-share-row"><a href="https://www.concertgebouw.nl/concerten/46174444-nieuwjaarsconcert-2027---nederlands-blazers-ensemble">Details and tickets for NBE New Year&#39;s Concert<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nbe-nieuwjaarsconcert-2027" data-share-title="NBE New Year&#39;s Concert" data-share-text="Fri 1 Jan · Concertgebouw, Concertgebouwplein 10, Amsterdam" data-share-anchor="e-nbe-nieuwjaarsconcert-2027" aria-label="Share NBE New Year&#39;s Concert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
+        <div class="event-share-row"><a href="https://www.concertgebouw.nl/concerten/46174444-nieuwjaarsconcert-2027---nederlands-blazers-ensemble?utm_source=amsterdampopups&amp;utm_medium=referral&amp;utm_campaign=new-years-eve">Details and tickets for NBE New Year&#39;s Concert<span class="sr-only"> (organiser's site)</span></a><button type="button" class="event-share" data-share-id="nbe-nieuwjaarsconcert-2027" data-share-title="NBE New Year&#39;s Concert" data-share-text="Fri 1 Jan · Concertgebouw, Concertgebouwplein 10, Amsterdam" data-share-anchor="e-nbe-nieuwjaarsconcert-2027" aria-label="Share NBE New Year&#39;s Concert"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 15V3m-4 4 4-4 4 4"/><path d="M8 10H5v10h14V10h-3"/></svg><span>Share</span></button></div>
       </article>
     </li>
   </ol>
